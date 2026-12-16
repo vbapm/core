@@ -61,6 +61,10 @@ describe("encoding validation", () => {
 	// Replace \n with \r\n for Windows-style line endings
 	const nonAsciiSourceWindows = nonAsciiSource.replace(/\n/g, "\r\n");
 	const utf16leSource = Buffer.from(nonAsciiSourceWindows, "utf16le");
+	const explicitUtf16Cases = [
+		["UTF-16 LE", "utf-16le", utf16leSource],
+		["UTF-16 BE", "utf-16be", Buffer.from(utf16leSource).swap16()]
+	] as const;
 
 	// Array<[description, expected encoding, source buffer]>
 	const certainBomCases: Array<[string, string, Buffer]> = [
@@ -111,6 +115,35 @@ describe("encoding validation", () => {
 			// Making sure that jschardet.detectAll was not called
 			// since the encoding should be certain from the BOM
 			expect(detectAllSpy).not.toHaveBeenCalled();
+		}
+	);
+
+	test.each(explicitUtf16Cases)(
+		"BOM-less %s source with an explicit encoding is decoded correctly",
+		async (_name, encoding, sourceBuffer) => {
+			const toml = dedent`
+			[package]
+			name = "non-ascii-utf16"
+			version = "1.0.0"
+			authors = ["Test"]
+
+			[source]
+			encoding = "${encoding}"
+
+			[src]
+			Module1 = "src/Module1.bas"
+			`;
+
+			const srcPath = join(fixtureDir, "src", "Module1.bas");
+			const manifestPath = join(fixtureDir, "vbaproject.toml");
+
+			writeFileSync(srcPath, sourceBuffer);
+			writeFileSync(manifestPath, toml);
+
+			const { project, dependencies } = await setup(fixtureDir);
+			const graph = await loadFromProject(project, dependencies);
+			expect(graph.components[0].code).toContain("' Déjà vu – naïve façade");
+			expect(graph.components[0].details.sourceEncoding).toBe(encoding);
 		}
 	);
 

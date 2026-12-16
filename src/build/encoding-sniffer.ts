@@ -30,6 +30,8 @@ import { execSync } from "node:child_process";
 export enum Codepage {
 	Unknown = 0,
 	Ascii = 20127,
+	UTF16LE = 1200,
+	UTF16BE = 1201,
 
 	// ANSI codepages (used by VBA's Component.Export on different locales)
 	Windows1250 = 1250, // Central European
@@ -86,6 +88,8 @@ const LABEL_TO_CODEPAGE: Record<string, Codepage> = {};
 // These are the labels passed to iconv-lite's encode/decode functions.
 const CODEPAGE_LABELS: Record<number, string> = {
 	[Codepage.Ascii]: "strict-ascii",
+	[Codepage.UTF16LE]: "utf-16le",
+	[Codepage.UTF16BE]: "utf-16be",
 	[Codepage.UTF8]: "utf-8",
 	[Codepage.Windows1250]: "windows-1250", // Central European
 	[Codepage.Windows1251]: "windows-1251", // Cyrillic
@@ -128,15 +132,20 @@ LABEL_TO_CODEPAGE["x-mac-cyrillic"] = Codepage.Windows1251;
  * `"cp932"`).
  *
  * This set includes all Windows ANSI / DBCS codepages known to the
- * sniffer, excluding UTF-8 (which the sniffer already handles via BOM
- * and multi-byte detection).
+ * sniffer, excluding ASCII and Unicode encodings handled separately.
  *
  * Used by callers that filter jschardet's `detectAll` results to only
  * relevant encodings.
  */
 export const SUPPORTED_WINDOWS_CODEPAGE_LABELS: ReadonlySet<string> = new Set(
 	Object.keys(CODEPAGE_LABELS)
-		.filter(cp => Number(cp) !== Codepage.UTF8 && Number(cp) !== Codepage.Ascii)
+		.filter(
+			cp =>
+				Number(cp) !== Codepage.UTF8 &&
+				Number(cp) !== Codepage.Ascii &&
+				Number(cp) !== Codepage.UTF16LE &&
+				Number(cp) !== Codepage.UTF16BE
+		)
 		.flatMap(cp => ["CP" + cp, "cp" + cp, "windows-" + cp])
 );
 

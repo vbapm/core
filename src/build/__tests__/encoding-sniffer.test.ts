@@ -237,6 +237,14 @@ describe("codepageToLabel", () => {
 		expect(codepageToLabel(Codepage.UTF8)).toBe("utf-8");
 	});
 
+	test("UTF16LE → utf-16le", () => {
+		expect(codepageToLabel(Codepage.UTF16LE)).toBe("utf-16le");
+	});
+
+	test("UTF16BE → utf-16be", () => {
+		expect(codepageToLabel(Codepage.UTF16BE)).toBe("utf-16be");
+	});
+
 	test("Windows932 → windows-932", () => {
 		expect(codepageToLabel(Codepage.Windows932)).toBe("windows-932");
 	});
@@ -265,6 +273,13 @@ describe("labelToCodepage", () => {
 		for (const label of ["strict-ascii", "ascii", "us-ascii", "cp20127"]) {
 			expect(labelToCodepage(label)).toBe(Codepage.Ascii);
 		}
+	});
+
+	test("UTF-16 labels and codepage aliases → UTF-16 codepages", () => {
+		expect(labelToCodepage("utf-16le")).toBe(Codepage.UTF16LE);
+		expect(labelToCodepage("cp1200")).toBe(Codepage.UTF16LE);
+		expect(labelToCodepage("utf-16be")).toBe(Codepage.UTF16BE);
+		expect(labelToCodepage("cp1201")).toBe(Codepage.UTF16BE);
 	});
 
 	test("windows-1252 → Windows1252", () => {
