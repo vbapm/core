@@ -118,6 +118,29 @@ describe("encoding validation", () => {
 		}
 	);
 
+	test("non-ASCII UTF-8 source without BOM suggests UTF-8 without jschardet", async () => {
+		const toml = dedent`
+		[package]
+		name = "non-ascii-utf8-no-bom"
+		version = "1.0.0"
+		authors = ["Test"]
+
+		[src]
+		Module1 = "src/Module1.bas"
+		`;
+
+		const srcPath = join(fixtureDir, "src", "Module1.bas");
+		const manifestPath = join(fixtureDir, "vbaproject.toml");
+
+		writeFileSync(srcPath, Buffer.from(nonAsciiSourceWindows, "utf8"));
+		writeFileSync(manifestPath, toml);
+
+		const detectAllSpy = jest.spyOn(jschardet, "detectAll");
+		const { project, dependencies } = await setup(fixtureDir);
+		await expect(loadFromProject(project, dependencies)).rejects.toThrow('encoding = "utf-8"');
+		expect(detectAllSpy).not.toHaveBeenCalled();
+	});
+
 	test.each(explicitUtf16Cases)(
 		"BOM-less %s source with an explicit encoding is decoded correctly",
 		async (_name, encoding, sourceBuffer) => {
