@@ -61,7 +61,8 @@ export interface SniffResult {
 /**
  * Map a Windows codepage number to an encoding label accepted by iconv-lite.
  * The returned labels are for iconv-lite conversions; they are not necessarily
- * the same aliases returned by encoding detectors.
+ * the same aliases returned by encoding detectors. ASCII uses iconv-lite's
+ * `strict-ascii` label to preserve strict 7-bit behavior.
  *
  * Returns `""` for {@link Codepage.Unknown} (caller must sniff instead).
  */
@@ -84,7 +85,7 @@ const LABEL_TO_CODEPAGE: Record<string, Codepage> = {};
 
 // These are the labels passed to iconv-lite's encode/decode functions.
 const CODEPAGE_LABELS: Record<number, string> = {
-	[Codepage.Ascii]: "cp20127",
+	[Codepage.Ascii]: "strict-ascii",
 	[Codepage.UTF8]: "utf-8",
 	[Codepage.Windows1250]: "windows-1250", // Central European
 	[Codepage.Windows1251]: "windows-1251", // Cyrillic

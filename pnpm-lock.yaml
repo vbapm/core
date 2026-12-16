@@ -203,8 +203,8 @@ importers:
         specifier: ^11
         version: 11.4.1
       iconv-lite:
-        specifier: 1.0.0-beta.1
-        version: 1.0.0-beta.1
+        specifier: 1.0.0-beta.4
+        version: 1.0.0-beta.4
       isomorphic-git:
         specifier: ^1.37.1
         version: 1.43.2
@@ -2083,8 +2083,8 @@ packages:
     resolution: {integrity: sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==}
     engines: {node: '>=10.17.0'}
 
-  iconv-lite@1.0.0-beta.1:
-    resolution: {integrity: sha512-Jn+jT79aZH6CGhkKIUzuIF1WTFInWntKOMCcCDiiUC94x7oOOrDnl7uroWpDG4NgkneXjhfkKHAWkC5MQi8ZjA==}
+  iconv-lite@1.0.0-beta.4:
+    resolution: {integrity: sha512-f0/ZURgejAqnfUZljjXQjVi3lv3DEF/WgwR6gwR3HFQtuTUEitav2KsW0Hj/tzH5S4qr9bINxduHe0pkjFyMxg==}
     engines: {node: '>=22'}
 
   ieee754@1.1.13:
@@ -4851,7 +4851,7 @@ snapshots:
 
   human-signals@2.1.0: {}
 
-  iconv-lite@1.0.0-beta.1: {}
+  iconv-lite@1.0.0-beta.4: {}
 
   ieee754@1.1.13: {}
 

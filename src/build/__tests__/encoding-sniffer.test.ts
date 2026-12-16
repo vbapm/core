@@ -212,8 +212,8 @@ describe("codepageToLabel", () => {
 		expect(codepageToLabel(Codepage.Unknown)).toBe("");
 	});
 
-	test("Ascii → cp20127 with strict 7-bit encoding", () => {
-		expect(codepageToLabel(Codepage.Ascii)).toBe("cp20127");
+	test("Ascii → strict-ascii with strict 7-bit encoding", () => {
+		expect(codepageToLabel(Codepage.Ascii)).toBe("strict-ascii");
 		expect([...encodeForCodepage("Aé", Codepage.Ascii)]).toEqual([0x41, 0x3f]);
 	});
 
@@ -261,10 +261,10 @@ describe("codepageToLabel", () => {
 // ── labelToCodepage ──────────────────────────────────────────────
 
 describe("labelToCodepage", () => {
-	test("ascii → Ascii", () => {
-		expect(labelToCodepage("ascii")).toBe(Codepage.Ascii);
-		expect(labelToCodepage("us-ascii")).toBe(Codepage.Ascii);
-		expect(labelToCodepage("cp20127")).toBe(Codepage.Ascii);
+	test("strict-ascii and ASCII aliases → Ascii", () => {
+		for (const label of ["strict-ascii", "ascii", "us-ascii", "cp20127"]) {
+			expect(labelToCodepage(label)).toBe(Codepage.Ascii);
+		}
 	});
 
 	test("windows-1252 → Windows1252", () => {
