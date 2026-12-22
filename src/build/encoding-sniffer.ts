@@ -30,6 +30,8 @@ import { execSync } from "node:child_process";
 export enum Codepage {
 	Unknown = 0,
 	Ascii = 20127,
+	UTF16LE = 1200,
+	UTF16BE = 1201,
 
 	// ANSI codepages (used by VBA's Component.Export on different locales)
 	Windows1250 = 1250, // Central European
@@ -59,7 +61,11 @@ export interface SniffResult {
 }
 
 /**
- * Map a {@link Codepage} to a {@link TextDecoder} label.
+ * Map a Windows codepage number to an encoding label accepted by iconv-lite.
+ * The returned labels are for iconv-lite conversions; they are not necessarily
+ * the same aliases returned by encoding detectors. ASCII uses iconv-lite's
+ * `strict-ascii` label to preserve strict 7-bit behavior.
+ *
  * Returns `""` for {@link Codepage.Unknown} (caller must sniff instead).
  */
 export function codepageToLabel(codepage: Codepage): string {
@@ -67,9 +73,11 @@ export function codepageToLabel(codepage: Codepage): string {
 }
 
 /**
- * Reverse of {@link codepageToLabel}: map an encoding label back to
- * a {@link Codepage}. Returns {@link Codepage.Unknown} if the label
- * is not recognised.
+ * Map a recognized encoding label or alias back to a {@link Codepage}.
+ * This accepts aliases from encoding detectors and project configuration, not
+ * just the labels returned by {@link codepageToLabel}.
+ *
+ * Returns {@link Codepage.Unknown} if the label is not recognised.
  */
 export function labelToCodepage(label: string): Codepage {
 	return LABEL_TO_CODEPAGE[label.toLowerCase()] ?? Codepage.Unknown;
@@ -77,8 +85,11 @@ export function labelToCodepage(label: string): Codepage {
 
 const LABEL_TO_CODEPAGE: Record<string, Codepage> = {};
 
+// These are the labels passed to iconv-lite's encode/decode functions.
 const CODEPAGE_LABELS: Record<number, string> = {
-	[Codepage.Ascii]: "ascii",
+	[Codepage.Ascii]: "strict-ascii",
+	[Codepage.UTF16LE]: "utf-16le",
+	[Codepage.UTF16BE]: "utf-16be",
 	[Codepage.UTF8]: "utf-8",
 	[Codepage.Windows1250]: "windows-1250", // Central European
 	[Codepage.Windows1251]: "windows-1251", // Cyrillic
@@ -94,7 +105,7 @@ const CODEPAGE_LABELS: Record<number, string> = {
 	// Namely, 0x5C → ¥ and 0x7E → ‾, while the
 	// Windows codepage maps them to \ and ~ respectively.
 	// READ MORE: https://en.wikipedia.org/wiki/Code_page_932_(Microsoft_Windows)#Differences_from_standard_Shift_JIS
-	[Codepage.Windows932]: "windows-932", // Japanese (Windows-31J, not Shift_JIS)
+	[Codepage.Windows932]: "windows-932", // Japanese (Windows-31J)
 	[Codepage.Windows936]: "windows-936", // Simplified Chinese (GBK)
 	[Codepage.Windows874]: "windows-874", // Thai
 	[Codepage.Windows949]: "windows-949", // Korean (ks_c_5601-1987)
@@ -108,6 +119,7 @@ for (const [cp, label] of Object.entries(CODEPAGE_LABELS)) {
 	const short = "cp" + cp;
 	LABEL_TO_CODEPAGE[short] = Number(cp) as Codepage;
 }
+LABEL_TO_CODEPAGE["ascii"] = Codepage.Ascii;
 LABEL_TO_CODEPAGE["us-ascii"] = Codepage.Ascii;
 // jschardet may return "SHIFT_JIS" for Windows-932 content
 LABEL_TO_CODEPAGE["shift_jis"] = Codepage.Windows932;
@@ -120,15 +132,20 @@ LABEL_TO_CODEPAGE["x-mac-cyrillic"] = Codepage.Windows1251;
  * `"cp932"`).
  *
  * This set includes all Windows ANSI / DBCS codepages known to the
- * sniffer, excluding UTF-8 (which the sniffer already handles via BOM
- * and multi-byte detection).
+ * sniffer, excluding ASCII and Unicode encodings handled separately.
  *
  * Used by callers that filter jschardet's `detectAll` results to only
  * relevant encodings.
  */
 export const SUPPORTED_WINDOWS_CODEPAGE_LABELS: ReadonlySet<string> = new Set(
 	Object.keys(CODEPAGE_LABELS)
-		.filter(cp => Number(cp) !== Codepage.UTF8 && Number(cp) !== Codepage.Ascii)
+		.filter(
+			cp =>
+				Number(cp) !== Codepage.UTF8 &&
+				Number(cp) !== Codepage.Ascii &&
+				Number(cp) !== Codepage.UTF16LE &&
+				Number(cp) !== Codepage.UTF16BE
+		)
 		.flatMap(cp => ["CP" + cp, "cp" + cp, "windows-" + cp])
 );
 

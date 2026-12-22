@@ -3,6 +3,7 @@ import {
 	Codepage,
 	codepageToLabel,
 	labelToCodepage,
+	encodeForCodepage,
 	decodeBuffer,
 	getSystemCodepage,
 	sniffEncoding
@@ -211,6 +212,11 @@ describe("codepageToLabel", () => {
 		expect(codepageToLabel(Codepage.Unknown)).toBe("");
 	});
 
+	test("Ascii → strict-ascii with strict 7-bit encoding", () => {
+		expect(codepageToLabel(Codepage.Ascii)).toBe("strict-ascii");
+		expect([...encodeForCodepage("Aé", Codepage.Ascii)]).toEqual([0x41, 0x3f]);
+	});
+
 	for (const cp of [
 		Codepage.Windows1250,
 		Codepage.Windows1251,
@@ -229,6 +235,14 @@ describe("codepageToLabel", () => {
 
 	test("UTF8 → utf-8", () => {
 		expect(codepageToLabel(Codepage.UTF8)).toBe("utf-8");
+	});
+
+	test("UTF16LE → utf-16le", () => {
+		expect(codepageToLabel(Codepage.UTF16LE)).toBe("utf-16le");
+	});
+
+	test("UTF16BE → utf-16be", () => {
+		expect(codepageToLabel(Codepage.UTF16BE)).toBe("utf-16be");
 	});
 
 	test("Windows932 → windows-932", () => {
@@ -255,9 +269,17 @@ describe("codepageToLabel", () => {
 // ── labelToCodepage ──────────────────────────────────────────────
 
 describe("labelToCodepage", () => {
-	test("ascii → Ascii", () => {
-		expect(labelToCodepage("ascii")).toBe(Codepage.Ascii);
-		expect(labelToCodepage("us-ascii")).toBe(Codepage.Ascii);
+	test("strict-ascii and ASCII aliases → Ascii", () => {
+		for (const label of ["strict-ascii", "ascii", "us-ascii", "cp20127"]) {
+			expect(labelToCodepage(label)).toBe(Codepage.Ascii);
+		}
+	});
+
+	test("UTF-16 labels and codepage aliases → UTF-16 codepages", () => {
+		expect(labelToCodepage("utf-16le")).toBe(Codepage.UTF16LE);
+		expect(labelToCodepage("cp1200")).toBe(Codepage.UTF16LE);
+		expect(labelToCodepage("utf-16be")).toBe(Codepage.UTF16BE);
+		expect(labelToCodepage("cp1201")).toBe(Codepage.UTF16BE);
 	});
 
 	test("windows-1252 → Windows1252", () => {
