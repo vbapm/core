@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ### Fixed
+- `vba build` now fails with a clear error when a declared source or target encoding is not supported, instead of silently guessing the source encoding. ([#179])
 - `vba build` now prefers BOM-detected UTF-8/UTF-16 and valid multibyte UTF-8 over statistical codepage guesses when suggesting source encodings, preventing incorrect Windows-codepage suggestions. ([#179])
 - `vba build` and `vba extract` now preserve non-ASCII comment characters and literal HTML entities across round-trips. ([#176])
 - `vba config --global <key> <value>` now saves the requested setting instead of consuming the key as an option value. ([#166](https://github.com/vbapm/core/issues/166))

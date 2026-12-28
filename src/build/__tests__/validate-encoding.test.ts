@@ -2,6 +2,8 @@ import { loadFromProject } from "../load-from-project";
 import { reset, setup } from "../../../tests/__helpers__/project";
 import { dir } from "../../../tests/__fixtures__";
 import { join } from "../../utils/path";
+import { Target } from "../../manifest/target";
+import { importTarget } from "../../targets/build-target";
 import { writeFileSync, mkdirSync, rmSync } from "fs";
 import dedent from "@timhall/dedent";
 import jschardet from "jschardet";
@@ -224,5 +226,57 @@ describe("encoding validation", () => {
 		const graph = await loadFromProject(project, dependencies);
 		expect(graph.components.length).toBe(1);
 		expect(graph.components[0].details.sourceEncoding).toBe("cp932");
+	});
+
+	test.each([
+		["[source]", 'encoding = "cp1525"', 'Module1 = "src/Module1.bas"', '[source] of "bad-enc"'],
+		[
+			"[source.files]",
+			'encoding = "cp1252"',
+			'Module1 = { path = "src/Module1.bas", encoding = "cp1525" }',
+			'[source.files] "Module1" of "bad-enc"'
+		]
+	])(
+		"unsupported encoding label in %s → fails even for ASCII sources",
+		async (_name, sourceEncoding, sourceEntry, location) => {
+			const toml = dedent`
+			[package]
+			name = "bad-enc"
+			version = "1.0.0"
+			authors = ["Test"]
+
+			[source]
+			${sourceEncoding}
+
+			[source.files]
+			${sourceEntry}
+			`;
+
+			writeFileSync(
+				join(fixtureDir, "src", "Module1.bas"),
+				'Attribute VB_Name = "Module1"\r\nPublic Sub Hello()\r\nEnd Sub\r\n'
+			);
+			writeFileSync(join(fixtureDir, "vbaproject.toml"), toml);
+
+			const { project, dependencies } = await setup(fixtureDir);
+			await expect(loadFromProject(project, dependencies)).rejects.toThrow(
+				`Unsupported encoding "cp1525" in ${location}`
+			);
+		}
+	);
+
+	test("unsupported target encoding label → fails", async () => {
+		const { project, dependencies } = await setup(fixtureDir);
+		const target: Target = {
+			name: "bad-target",
+			type: "xlsm",
+			path: join(fixtureDir, "target"),
+			filename: "bad-target.xlsm",
+			encoding: "cp1525"
+		};
+
+		await expect(importTarget(target, { project, dependencies }, "unused.xlsm")).rejects.toThrow(
+			'Unsupported encoding "cp1525" in target "bad-target"'
+		);
 	});
 });

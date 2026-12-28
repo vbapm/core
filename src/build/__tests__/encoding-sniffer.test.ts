@@ -3,6 +3,7 @@ import {
 	Codepage,
 	codepageToLabel,
 	labelToCodepage,
+	resolveDeclaredCodepage,
 	encodeForCodepage,
 	decodeBuffer,
 	getSystemCodepage,
@@ -313,6 +314,27 @@ describe("labelToCodepage", () => {
 });
 
 // ── getSystemCodepage ────────────────────────────────────────────
+
+describe("resolveDeclaredCodepage", () => {
+	test.each([
+		["cp1252", Codepage.Windows1252],
+		["UTF8", Codepage.UTF8],
+		["utf16le", Codepage.UTF16LE],
+		["utf16be", Codepage.UTF16BE]
+	])("resolves supported label %s", (label, codepage) => {
+		expect(resolveDeclaredCodepage(label, "[source]")).toBe(codepage);
+	});
+
+	test("returns Unknown when no encoding is declared", () => {
+		expect(resolveDeclaredCodepage(undefined, "[source]")).toBe(Codepage.Unknown);
+	});
+
+	test.each(["cp1525", "", 1252 as unknown as string])("throws for unsupported label %p", label => {
+		expect(() => resolveDeclaredCodepage(label, "[source]")).toThrow(
+			`Unsupported encoding "${label}" in [source]`
+		);
+	});
+});
 
 describe("getSystemCodepage", () => {
 	test("returns a known Codepage (reads ACP from registry)", () => {

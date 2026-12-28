@@ -17,7 +17,7 @@ import { loadPowerQueries } from "./load-power-queries";
 import {
 	Codepage,
 	codepageToLabel,
-	labelToCodepage,
+	resolveDeclaredCodepage,
 	sniffEncoding,
 	SUPPORTED_WINDOWS_CODEPAGE_LABELS
 } from "./encoding-sniffer";
@@ -51,7 +51,10 @@ export async function loadFromProject(
 
 			// Resolve encoding: per-source override > project-level > Unknown
 			const declaredLabel = source.encoding ?? manifest.srcProperties?.encoding;
-			const codepage = declaredLabel ? labelToCodepage(declaredLabel) : Codepage.Unknown;
+			const codepage = resolveDeclaredCodepage(
+				declaredLabel,
+				`${source.encoding === undefined ? "[source]" : `[source.files] "${source.name}"`} of "${manifest.name}"`
+			);
 
 			// Expand wildcards against the project directory
 			if (source.path.includes("*")) {

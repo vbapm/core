@@ -15,6 +15,7 @@
 
 import * as iconv from "iconv-lite";
 import { execSync } from "node:child_process";
+import { CliError, ErrorCode } from "../errors";
 
 /**
  * Known codepage for a VBA source buffer.
@@ -83,6 +84,32 @@ export function labelToCodepage(label: string): Codepage {
 	return LABEL_TO_CODEPAGE[label.toLowerCase()] ?? Codepage.Unknown;
 }
 
+/**
+ * Resolve an encoding label declared in a manifest, failing if vbapm does not
+ * support it. Use this instead of {@link labelToCodepage} for user-provided
+ * labels, so that a typo is reported instead of being treated as undeclared.
+ *
+ * @param label - Declared label, or `undefined` when no encoding is declared.
+ * @param location - Where the label was declared, for the error message.
+ * @returns The codepage, or {@link Codepage.Unknown} if no label is declared.
+ * @throws {CliError} If a label is declared but not supported.
+ */
+export function resolveDeclaredCodepage(label: string | undefined, location: string): Codepage {
+	if (label === undefined) return Codepage.Unknown;
+
+	// TOML values are not type-checked, so the label may not be a string (e.g. 1252)
+	const codepage = labelToCodepage(String(label));
+	if (codepage !== Codepage.Unknown) return codepage;
+
+	const supported = Object.values(CODEPAGE_LABELS)
+		.map(name => (name === "strict-ascii" ? "ascii" : name))
+		.join(", ");
+	throw new CliError(
+		ErrorCode.BuildInvalid,
+		`Unsupported encoding "${label}" in ${location}.\n\nSupported encodings: ${supported}`
+	);
+}
+
 const LABEL_TO_CODEPAGE: Record<string, Codepage> = {};
 
 // These are the labels passed to iconv-lite's encode/decode functions.
@@ -119,6 +146,9 @@ for (const [cp, label] of Object.entries(CODEPAGE_LABELS)) {
 	const short = "cp" + cp;
 	LABEL_TO_CODEPAGE[short] = Number(cp) as Codepage;
 }
+LABEL_TO_CODEPAGE["utf8"] = Codepage.UTF8;
+LABEL_TO_CODEPAGE["utf16le"] = Codepage.UTF16LE;
+LABEL_TO_CODEPAGE["utf16be"] = Codepage.UTF16BE;
 LABEL_TO_CODEPAGE["ascii"] = Codepage.Ascii;
 LABEL_TO_CODEPAGE["us-ascii"] = Codepage.Ascii;
 // jschardet may return "SHIFT_JIS" for Windows-932 content
