@@ -187,6 +187,76 @@ test.each([
 	}
 );
 
+// The comment starts with a space, so 1018 more characters leave room for only half of
+// a surrogate pair. The pair moves to the next line and the continued line is one short.
+test.each([
+	["across the first split", "x".repeat(1018) + "\u{1F600}" + "y".repeat(50), [1022, 53]],
+	[
+		"across every split",
+		"x".repeat(1018) + ("\u{1F600}" + "x".repeat(1017)).repeat(3) + "\u{1F600}",
+		[1022, 1022, 1022, 1022]
+	],
+	["across some splits", "\u{1F600}".repeat(1500), [1022, 1023, 963]]
+])("round-trips a long UTF-8 comment with an emoji %s", async (_description, comment, lengths) => {
+	const { commentLines, extractedCode, originalCode } = await roundTripComment(
+		comment,
+		Codepage.UTF8
+	);
+
+	expect(commentLines.map(line => line.length)).toEqual(lengths);
+	expect(extractedCode).toBe(originalCode);
+});
+
+test.each([
+	["many unmapped characters", "é".repeat(1000), Codepage.Ascii, 8],
+	["a near-limit line with one unmapped character", "x".repeat(1020) + "é", Codepage.Ascii, 2],
+	["a wrapped line with unmapped characters", "é" + "x".repeat(1500) + "é", Codepage.Ascii, 2],
+	["an emoji across the split point", "x".repeat(1019) + "\u{1F600}yy", Codepage.Ascii, 2],
+	["a multi-character entity", "x".repeat(1018) + "\u2242\u0338".repeat(5), Codepage.Ascii, 2],
+	["mapped and unmapped characters", "é\uac00".repeat(500), Codepage.Windows1252, 5],
+	["mapped double-byte characters", "あé".repeat(500), Codepage.Windows932, 5]
+])(
+	"wraps after replacing unmapped characters, with %s",
+	async (_description, comment, codepage, lineCount) => {
+		const { commentLines, extractedCode, originalCode } = await roundTripComment(comment, codepage);
+
+		expect(commentLines).toHaveLength(lineCount);
+		expect(commentLines.every(line => line.length <= 1023)).toBe(true);
+		expect(extractedCode).toBe(originalCode);
+	}
+);
+
+async function roundTripComment(comment: string, codepage: Codepage) {
+	const stagingDir = join(dir, "projects", "comment-round-trip-stage");
+	await ensureDir(stagingDir);
+
+	const originalCode = `Attribute VB_Name = "RoundTrip"\n' ${comment}\nPublic Value As Long\n`;
+	const graph = {
+		name: "comment-round-trip-test",
+		components: [new Component("module", originalCode, Codepage.Unknown)],
+		references: [],
+		fromDependencies: { components: new Map(), references: new Map() }
+	};
+
+	try {
+		const importGraph = await stageBuildGraph(graph, stagingDir, codepage);
+		const staged = new Component(
+			"module",
+			await readFile(importGraph.components[0].path),
+			codepage
+		);
+		const commentLines = staged.code.split("\n").filter(line => line.startsWith("'"));
+		const extracted = await toSrc({ ...graph, components: [staged] });
+
+		// Extraction applies the line ending set in .editorconfig, which is CRLF by default.
+		const extractedCode = extracted.components[0].code.replace(/\r\n/g, "\n");
+
+		return { commentLines, extractedCode, originalCode };
+	} finally {
+		rmSync(stagingDir, { recursive: true, force: true });
+	}
+}
+
 test("rejects comments that exceed VBA's line-continuation limit", async () => {
 	const stagingDir = join(dir, "projects", "oversized-comment-stage");
 	await ensureDir(stagingDir);

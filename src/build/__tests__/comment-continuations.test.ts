@@ -34,3 +34,17 @@ describe.each([2, 3, 25])("comment wrapped onto %i physical lines", lineCount =>
 		);
 	});
 });
+
+test("rejoins a line shortened to keep a surrogate pair whole", () => {
+	const comment = `${"x".repeat(1019)}\u{1F600}${"y".repeat(50)}`;
+	const wrapped = wrap(comment);
+
+	expect(wrapped.split("\n").map(line => line.length)).toEqual([1022, 53]);
+	expect(unwrapVbaCommentContinuations(wrapped)).toBe(`${prefix}${comment}`);
+});
+
+test("leaves a one-short line alone when the next line does not start with a surrogate pair", () => {
+	const code = `${prefix}${"x".repeat(1019)} _\n${prefix}next comment\n`;
+
+	expect(unwrapVbaCommentContinuations(code)).toBe(code);
+});

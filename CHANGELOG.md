@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - `vba build` and `vba extract` now preserve non-ASCII comment characters and literal HTML entities across round-trips. ([#176])
 - `vba extract` no longer leaves stray ` _` continuation markers in long comments that `vba build` wrapped onto three or more lines.
+- `vba extract` now rejoins long comments that `vba build` wrapped just before an emoji or another character outside the Basic Multilingual Plane.
+- `vba build` now wraps comments after replacing characters missing from the target codepage with HTML entities, so the replacements no longer push lines past VBA's 1,023-character limit or prevent `vba extract` from rejoining them.
 - `vba config --global <key> <value>` now saves the requested setting instead of consuming the key as an option value. ([#166](https://github.com/vbapm/core/issues/166))
 - `vba extract` now handles a missing target directory by treating the previous worksheet-selection baseline as empty. ([#165](https://github.com/vbapm/core/issues/165))
 - `vba build` and `vba update` now pass Power Query formulas to Excel through staged UTF-8 files, avoiding command-line length failures with large query sets.

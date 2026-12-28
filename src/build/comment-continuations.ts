@@ -49,7 +49,7 @@ export function unwrapVbaCommentContinuations(code: string): string {
 	for (let index = 0; index < lines.length; index++) {
 		const first = lines[index];
 		const prefix = getCommentPrefix(first.text);
-		if (!prefix || !isWrappedContinuation(first.text)) {
+		if (!prefix) {
 			output.push(`${first.text}${first.lineEnding}`);
 			continue;
 		}
@@ -58,9 +58,7 @@ export function unwrapVbaCommentContinuations(code: string): string {
 		let endIndex = index;
 		let continuationCount = 0;
 
-		while (isWrappedContinuation(lines[endIndex].text)) {
-			const next = lines[endIndex + 1];
-			if (!next || getCommentPrefix(next.text) !== prefix) break;
+		while (isWrappedContinuation(lines[endIndex].text, lines[endIndex + 1]?.text, prefix)) {
 			if (continuationCount >= maxPhysicalLinesPerLogicalLine - 1) {
 				throw new Error("Cannot reassemble a VBA comment with more than 24 line continuations");
 			}
@@ -121,6 +119,15 @@ function getCommentPrefix(line: string): string | undefined {
 	return /^[ \t]*'/.exec(line)?.[0];
 }
 
-function isWrappedContinuation(line: string): boolean {
-	return line.length === maxPhysicalLineLength && line.endsWith(continuationMarker);
+function isWrappedContinuation(line: string, next: string | undefined, prefix: string): boolean {
+	if (!line.endsWith(continuationMarker)) return false;
+	if (next === undefined || getCommentPrefix(next) !== prefix) return false;
+	if (line.length === maxPhysicalLineLength) return true;
+
+	// `takePrefix` never splits a surrogate pair, so a line is one short when the
+	// pair that did not fit starts the next line.
+	return (
+		line.length === maxPhysicalLineLength - 1 &&
+		/^[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(next.slice(prefix.length))
+	);
 }
