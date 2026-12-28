@@ -1,14 +1,21 @@
+import { yellowBright } from "@timhall/ansi-colors";
 import { ensureDir, writeFile } from "../utils/fs";
 import { parallel } from "../utils/parallel";
 import { basename, join } from "../utils/path";
 import * as iconv from "iconv-lite";
 import { env } from "../env";
+import { Message } from "../messages";
 import { createNamedHtmlEntityHandler, escapeHtmlEntities } from "./named-html-entities";
 import { wrapVbaComment } from "./comment-continuations";
 import { BuildGraph, ImportGraph } from "./build-graph";
+import { Component } from "./component";
 import { Codepage, codepageToLabel, getSystemCodepage } from "./encoding-sniffer";
 
 const debug = env.debug("vbapm:build.encoding");
+const debugLineEndings = env.debug("vbapm:build.line-endings");
+
+/** Matches a CR or LF that is not part of a CRLF line ending. */
+const LONE_LINE_ENDING = /\r(?!\n)|(?<!\r)\n/g;
 
 export async function stageBuildGraph(
 	graph: BuildGraph,
@@ -23,7 +30,8 @@ export async function stageBuildGraph(
 
 	const components = await parallel(graph.components, async component => {
 		const path = join(staging, component.filename);
-		const stagedText = component.code.replace(
+		// Normalize first: comment wrapping reuses each line's existing ending.
+		const stagedText = normalizeLineEndings(component).replace(
 			/^([ \t]*')([^\r\n]*)(\r\n|\r|\n|$)/gm,
 			(_line, prefix: string, comment: string, lineEnding: string) =>
 				`${wrapVbaComment(prefix, escapeHtmlEntities(comment), lineEnding, component.name)}${lineEnding}`
@@ -79,4 +87,35 @@ export async function stageBuildGraph(
 		references: graph.references,
 		...(powerQueries ? { powerQueries } : {})
 	};
+}
+
+/**
+ * Get a component's code with CRLF line endings, as VBA expects on import.
+ * The component itself is left unchanged.
+ */
+function normalizeLineEndings(component: Component): string {
+	const { code } = component;
+	const normalized = code.replace(LONE_LINE_ENDING, "\r\n");
+
+	// Each converted line ending adds exactly one character
+	const converted = normalized.length - code.length;
+	if (converted === 0) return normalized;
+
+	const path = component.details.path ?? component.filename;
+	debugLineEndings("Converted %d line ending(s) to CRLF in %s", converted, path);
+
+	// A file that only uses LF can be a deliberate choice, but mixed line endings
+	// usually mean that a tool rewrote part of the file.
+	if (code.includes("\r\n")) {
+		env.reporter.log(
+			Message.MixedLineEndings,
+			yellowBright(
+				`WARN: Mixed line endings in "${path}" ` +
+					`(${converted} not CRLF). They were converted to CRLF for the build only.\n` +
+					`  Save the file with consistent line endings to remove this warning.`
+			)
+		);
+	}
+
+	return normalized;
 }

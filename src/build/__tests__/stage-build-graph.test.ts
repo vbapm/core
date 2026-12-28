@@ -4,6 +4,8 @@ import { pathExists, readFile, ensureDir } from "../../utils/fs";
 import { join, relative } from "../../utils/path";
 import { writeFileSync, mkdirSync, rmSync } from "fs";
 import iconv from "iconv-lite";
+import { env } from "../../env";
+import { Message } from "../../messages";
 import { ImportGraph } from "../build-graph";
 import { Component } from "../component";
 import { Codepage } from "../encoding-sniffer";
@@ -203,4 +205,91 @@ test("rejects comments that exceed VBA's line-continuation limit", async () => {
 	} finally {
 		rmSync(stagingDir, { recursive: true, force: true });
 	}
+});
+
+describe("line endings", () => {
+	const stagingDir = join(dir, "projects", "line-endings-stage");
+	const longComment = `' ${"&eacute;".repeat(200)}`;
+	const lines = [
+		'Attribute VB_Name = "LineEndings"',
+		"' 日本語",
+		longComment,
+		"",
+		"Public Sub Run()",
+		"End Sub",
+		""
+	];
+	const crlf = lines.join("\r\n");
+	const lf = lines.join("\n");
+	const cr = lines.join("\r");
+	// Only the first line ending is CRLF
+	const mixed = lf.replace("\n", "\r\n");
+
+	let log: jest.SpyInstance;
+
+	beforeEach(async () => {
+		await ensureDir(stagingDir);
+		log = jest.spyOn(env.reporter, "log").mockImplementation(() => {});
+	});
+
+	afterEach(() => {
+		log.mockRestore();
+		rmSync(stagingDir, { recursive: true, force: true });
+	});
+
+	async function stage(code: string | Buffer, codepage = Codepage.Windows932, path?: string) {
+		const component = new Component("module", code, Codepage.Unknown, { path });
+		const before = component.code;
+		const graph = {
+			name: "line-endings",
+			components: [component],
+			references: [],
+			fromDependencies: { components: new Map(), references: new Map() }
+		};
+		const importGraph = await stageBuildGraph(graph, stagingDir, codepage);
+
+		expect(component.code).toBe(before);
+		return (await readFile(importGraph.components[0].path)) as Buffer;
+	}
+
+	test.each([
+		["LF", lf],
+		["lone CR", cr],
+		["mixed", mixed],
+		["UTF-16 LF", Buffer.from(`\ufeff${lf}`, "utf16le")]
+	])("stages %s source with the same bytes as CRLF source", async (_name, code) => {
+		for (const codepage of [Codepage.Windows932, Codepage.Windows1252]) {
+			const expected = await stage(crlf, codepage);
+			const actual = await stage(code, codepage);
+
+			expect(actual.equals(expected)).toBe(true);
+			expect(actual.toString("latin1").replace(/\r\n/g, "")).not.toMatch(/[\r\n]/);
+		}
+
+		// Ensure that the long comment was wrapped
+		const staged = iconv.decode(await stage(code), "cp932");
+		expect(staged.split("\r\n").length).toBeGreaterThan(lines.length);
+	});
+
+	test("warns once for a file with mixed line endings", async () => {
+		await stage(mixed, Codepage.Windows932, "src/LineEndings.bas");
+
+		expect(log).toHaveBeenCalledTimes(1);
+		expect(log).toHaveBeenCalledWith(
+			Message.MixedLineEndings,
+			expect.stringContaining(
+				`Mixed line endings in "src/LineEndings.bas" (${lines.length - 2} not CRLF)`
+			)
+		);
+	});
+
+	test.each([
+		["CRLF", crlf],
+		["LF", lf],
+		["no", 'Attribute VB_Name = "LineEndings"']
+	])("does not warn for a file with only %s line endings", async (_name, code) => {
+		await stage(code);
+
+		expect(log).not.toHaveBeenCalled();
+	});
 });
