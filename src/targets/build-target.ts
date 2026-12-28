@@ -1,7 +1,7 @@
 import dedent from "@timhall/dedent";
 import { createDocument, importGraph } from "../addin";
 import { loadFromProject, stageBuildGraph } from "../build";
-import { labelToCodepage } from "../build/encoding-sniffer";
+import { Codepage, resolveDeclaredCodepage } from "../build/encoding-sniffer";
 import { CliError, ErrorCode } from "../errors";
 import { Target } from "../manifest/target";
 import { Project } from "../project";
@@ -134,13 +134,15 @@ export async function importTarget(
 ) {
 	const { project, dependencies } = info;
 
+	const declaredCodepage = resolveDeclaredCodepage(target.encoding, `target "${target.name}"`);
+	const targetCodepage = declaredCodepage === Codepage.Unknown ? undefined : declaredCodepage;
+
 	const staging = join(project.paths.staging, "import");
 	await ensureDir(staging);
 	await emptyDir(staging);
 
 	const build_graph = await loadFromProject(project, dependencies, options);
 
-	const targetCodepage = target.encoding ? labelToCodepage(target.encoding) : undefined;
 	const import_graph = await stageBuildGraph(build_graph, staging, targetCodepage);
 
 	try {
