@@ -9,26 +9,29 @@ import {
 	sniffEncoding
 } from "../encoding-sniffer";
 
-const ASCII_REPLACEMENT_BYTE = "?".charCodeAt(0);
+const ASCII_REPLACEMENT_BYTE = "?".charCodeAt(0); // 0x3F
+const UTF8_REPLACEMENT_CHAR = "\uFFFD"; // Unicode replacement character for invalid UTF-8 sequences
 
 // ── helpers ──────────────────────────────────────────────────────
 
 /** Build a CP1252-encoded buffer from a JS string with French accents. */
 function cp1252(text: string): Buffer {
+	// Keep all character keys quoted for consistency.
+	// oxfmt-ignore
 	const MAP: Record<string, number> = {
 		"€": 0x80,
 		"‚": 0x82,
-		ƒ: 0x83,
+		"ƒ": 0x83,
 		"„": 0x84,
 		"…": 0x85,
 		"†": 0x86,
 		"‡": 0x87,
-		ˆ: 0x88,
+		"ˆ": 0x88,
 		"‰": 0x89,
-		Š: 0x8a,
+		"Š": 0x8a,
 		"‹": 0x8b,
-		Œ: 0x8c,
-		Ž: 0x8e,
+		"Œ": 0x8c,
+		"Ž": 0x8e,
 		"‘": 0x91,
 		"’": 0x92,
 		"“": 0x93,
@@ -38,37 +41,37 @@ function cp1252(text: string): Buffer {
 		"—": 0x97,
 		"˜": 0x98,
 		"™": 0x99,
-		š: 0x9a,
+		"š": 0x9a,
 		"›": 0x9b,
-		œ: 0x9c,
-		ž: 0x9e,
-		Ÿ: 0x9f,
-		é: 0xe9,
-		è: 0xe8,
-		ê: 0xea,
-		ë: 0xeb,
-		à: 0xe0,
-		â: 0xe2,
-		ä: 0xe4,
-		ù: 0xf9,
-		û: 0xfb,
-		ü: 0xfc,
-		ç: 0xe7,
-		É: 0xc9,
-		È: 0xc8,
-		Ê: 0xca,
-		Ë: 0xcb,
-		À: 0xc0,
-		Â: 0xc2,
-		Ä: 0xc4,
-		Ù: 0xd9,
-		Û: 0xdb,
-		Ü: 0xdc,
-		Ç: 0xc7,
-		ô: 0xf4,
-		î: 0xee,
-		ï: 0xef,
-		ñ: 0xf1
+		"œ": 0x9c,
+		"ž": 0x9e,
+		"Ÿ": 0x9f,
+		"é": 0xe9,
+		"è": 0xe8,
+		"ê": 0xea,
+		"ë": 0xeb,
+		"à": 0xe0,
+		"â": 0xe2,
+		"ä": 0xe4,
+		"ù": 0xf9,
+		"û": 0xfb,
+		"ü": 0xfc,
+		"ç": 0xe7,
+		"É": 0xc9,
+		"È": 0xc8,
+		"Ê": 0xca,
+		"Ë": 0xcb,
+		"À": 0xc0,
+		"Â": 0xc2,
+		"Ä": 0xc4,
+		"Ù": 0xd9,
+		"Û": 0xdb,
+		"Ü": 0xdc,
+		"Ç": 0xc7,
+		"ô": 0xf4,
+		"î": 0xee,
+		"ï": 0xef,
+		"ñ": 0xf1
 	};
 
 	const bytes: number[] = [];
@@ -164,28 +167,28 @@ describe("decodeBuffer", () => {
 		const buf = cp1252("é è ê à ç ù É È Ê À Ç Ù");
 		const result = decodeBuffer(buf);
 		expect(result).toBe("é è ê à ç ù É È Ê À Ç Ù");
-		expect(result).not.toContain("\uFFFD");
+		expect(result).not.toContain(UTF8_REPLACEMENT_CHAR);
 	});
 
 	test("CP1252 VBA module-like content → correct", () => {
 		const buf = cp1252('\' Module de démonstration\nMsgBox "Voilà !"');
 		const result = decodeBuffer(buf);
 		expect(result).toBe('\' Module de démonstration\nMsgBox "Voilà !"');
-		expect(result).not.toContain("\uFFFD");
+		expect(result).not.toContain(UTF8_REPLACEMENT_CHAR);
 	});
 
 	test("CP1252 œ (0x9C) and Œ (0x8C) → correct", () => {
 		const buf = Buffer.from([0x9c, 0x8c]); // œ Œ
 		const result = decodeBuffer(buf);
 		expect(result).toBe("œŒ");
-		expect(result).not.toContain("\uFFFD");
+		expect(result).not.toContain(UTF8_REPLACEMENT_CHAR);
 	});
 
 	test("CP1252 Euro sign (0x80) and bullet (0x95) → correct", () => {
 		const buf = Buffer.from([0x80, 0x95]); // € •
 		const result = decodeBuffer(buf);
 		expect(result).toBe("€•");
-		expect(result).not.toContain("\uFFFD");
+		expect(result).not.toContain(UTF8_REPLACEMENT_CHAR);
 	});
 
 	test("pre-computed SniffResult skips sniffing", () => {
@@ -349,6 +352,6 @@ describe("sniff → decode roundtrip", () => {
 		const buf = cp1252(vba);
 		const result = decodeBuffer(buf);
 		expect(result).toBe(vba);
-		expect(result).not.toContain("\uFFFD");
+		expect(result).not.toContain(UTF8_REPLACEMENT_CHAR);
 	});
 });
