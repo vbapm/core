@@ -54,6 +54,9 @@ export enum Codepage {
 	UTF8 = 65001
 }
 
+/** Encoding of source files when neither the manifest nor the existing files decide otherwise. */
+export const DEFAULT_SOURCE_ENCODING = "utf-8";
+
 export type SniffedEncoding = "utf8" | "utf16le" | "utf16be" | "unknown";
 
 export interface SniffResult {

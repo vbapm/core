@@ -4,7 +4,7 @@ import { CliError, ErrorCode } from "../errors";
 import { Manifest, formatManifest, formatManifestToToml } from "../manifest";
 import { TargetType } from "../manifest/target";
 import { initProject as init } from "../project";
-import { codepageToLabel, getSystemCodepage } from "../build/encoding-sniffer";
+import { DEFAULT_SOURCE_ENCODING } from "../build/encoding-sniffer";
 import { addTarget } from "../targets/add-target";
 import { copy, ensureDir, pathExists, writeFile } from "../utils/fs";
 import { init as git_init } from "../utils/git";
@@ -100,7 +100,7 @@ export async function initProject(options: InitOptions) {
 		type: asPackage ? "package" : "project"
 	});
 	project.manifest.srcProperties = {
-		encoding: codepageToLabel(getSystemCodepage())
+		encoding: DEFAULT_SOURCE_ENCODING
 	};
 
 	// When importing from a workbook at the project root, default build-dir to "."

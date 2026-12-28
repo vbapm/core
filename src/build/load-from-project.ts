@@ -180,7 +180,12 @@ function validateDeclaredEncodings(manifest: Manifest, devSrc: Source[]): void {
 	check(devSrc, "[dev-src]");
 }
 
-function expandManifestSources(sources: Source[], projectDir: string): Map<string, Source> {
+/**
+ * List the source files of a manifest section with the entry that applies to
+ * each of them. An individual entry takes precedence over a wildcard. Power Query
+ * files are left out.
+ */
+export function expandManifestSources(sources: Source[], projectDir: string): Map<string, Source> {
 	const paths = new Map<string, Source>();
 
 	for (const source of sources) {
