@@ -1,5 +1,6 @@
 const maxPhysicalLineLength = 1023;
 const maxPhysicalLinesPerLogicalLine = 25;
+const continuationMarker = " _";
 
 export function wrapVbaComment(
 	prefix: string,
@@ -11,7 +12,7 @@ export function wrapVbaComment(
 		return `${prefix}${comment}`;
 	}
 
-	const continuationBodyLength = maxPhysicalLineLength - prefix.length - 2;
+	const continuationBodyLength = maxPhysicalLineLength - prefix.length - continuationMarker.length;
 	const finalBodyLength = maxPhysicalLineLength - prefix.length;
 	const lines: string[] = [];
 	let remainder = comment;
@@ -24,7 +25,7 @@ export function wrapVbaComment(
 		}
 
 		const [chunk, next] = takePrefix(remainder, continuationBodyLength);
-		lines.push(`${prefix}${chunk} _`);
+		lines.push(`${prefix}${chunk}${continuationMarker}`);
 		remainder = next;
 	}
 
@@ -53,7 +54,7 @@ export function unwrapVbaCommentContinuations(code: string): string {
 			continue;
 		}
 
-		let body = first.text.slice(prefix.length, -2);
+		let body = first.text.slice(prefix.length);
 		let endIndex = index;
 		let continuationCount = 0;
 
@@ -66,7 +67,9 @@ export function unwrapVbaCommentContinuations(code: string): string {
 
 			continuationCount++;
 			endIndex++;
-			body += lines[endIndex].text.slice(prefix.length);
+			// The marker is only removed once a line is known to be continued, so that
+			// a final line that naturally ends in ` _` keeps its text.
+			body = body.slice(0, -continuationMarker.length) + lines[endIndex].text.slice(prefix.length);
 		}
 
 		if (endIndex === index) {
@@ -119,5 +122,5 @@ function getCommentPrefix(line: string): string | undefined {
 }
 
 function isWrappedContinuation(line: string): boolean {
-	return line.length === maxPhysicalLineLength && line.endsWith(" _");
+	return line.length === maxPhysicalLineLength && line.endsWith(continuationMarker);
 }

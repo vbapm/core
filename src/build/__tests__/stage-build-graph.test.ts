@@ -146,39 +146,46 @@ test("uses named HTML entities, then hex references for unmapped characters in A
 	}
 });
 
-test("wraps escaped comments within VBA's physical-line limit and reassembles them on extraction", async () => {
-	const stagingDir = join(dir, "projects", "long-comment-stage");
-	await ensureDir(stagingDir);
+test.each([
+	[86, 2],
+	[200, 3],
+	[2125, 25]
+])(
+	"wraps %i escaped entities onto %i physical lines and reassembles them on extraction",
+	async (entityCount, lineCount) => {
+		const stagingDir = join(dir, "projects", "long-comment-stage");
+		await ensureDir(stagingDir);
 
-	const originalComment = "&eacute;".repeat(86);
-	const originalCode = `Attribute VB_Name = "LongComment"\n' ${originalComment}\n`;
-	const component = new Component("module", originalCode, Codepage.Unknown);
-	const graph = {
-		name: "long-comment-test",
-		components: [component],
-		references: [],
-		fromDependencies: { components: new Map(), references: new Map() }
-	};
+		const originalComment = "&eacute;".repeat(entityCount);
+		const originalCode = `Attribute VB_Name = "LongComment"\n' ${originalComment}\n`;
+		const component = new Component("module", originalCode, Codepage.Unknown);
+		const graph = {
+			name: "long-comment-test",
+			components: [component],
+			references: [],
+			fromDependencies: { components: new Map(), references: new Map() }
+		};
 
-	try {
-		const importGraph = await stageBuildGraph(graph, stagingDir, Codepage.Ascii);
-		const output = await readFile(importGraph.components[0].path);
-		const encodedText = output.toString("ascii");
-		const commentLines = encodedText.split(/\r?\n/).filter(line => line.startsWith("'"));
+		try {
+			const importGraph = await stageBuildGraph(graph, stagingDir, Codepage.Ascii);
+			const output = await readFile(importGraph.components[0].path);
+			const encodedText = output.toString("ascii");
+			const commentLines = encodedText.split(/\r?\n/).filter(line => line.startsWith("'"));
 
-		expect(commentLines).toHaveLength(2);
-		expect(commentLines.every(line => line.length <= 1023)).toBe(true);
-		expect(commentLines[0]).toMatch(/ _$/);
+			expect(commentLines).toHaveLength(lineCount);
+			expect(commentLines.every(line => line.length <= 1023)).toBe(true);
+			expect(commentLines.slice(0, -1).every(line => line.endsWith(" _"))).toBe(true);
 
-		const extracted = await toSrc({
-			...graph,
-			components: [new Component("module", output, Codepage.Ascii)]
-		});
-		expect(extracted.components[0].code).toContain(`' ${originalComment}`);
-	} finally {
-		rmSync(stagingDir, { recursive: true, force: true });
+			const extracted = await toSrc({
+				...graph,
+				components: [new Component("module", output, Codepage.Ascii)]
+			});
+			expect(extracted.components[0].code).toContain(`' ${originalComment}`);
+		} finally {
+			rmSync(stagingDir, { recursive: true, force: true });
+		}
 	}
-});
+);
 
 test("rejects comments that exceed VBA's line-continuation limit", async () => {
 	const stagingDir = join(dir, "projects", "oversized-comment-stage");
