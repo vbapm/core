@@ -9,16 +9,20 @@ pre-commit:
     # ---- oxfmt (format check) ----
     format:
       glob: "**/*.[tj]s"
-      # The `if test -n` guard prevents oxfmt from reading stdin when {staged_files}
-      # is empty (no matching staged files). Without this guard, oxfmt hangs indefinitely
-      # waiting for stdin input, which blocks the commit with no error message.
-      run: if test -n "{staged_files}"; then npx oxfmt --check {staged_files} > /dev/null 2>&1; fi
+      # The `set --` / `$#` guard counts the staged files and prevents oxfmt from reading
+      # stdin when {staged_files} is empty (no matching staged files). Without this guard,
+      # oxfmt hangs indefinitely waiting for stdin input, which blocks the commit with no
+      # error message.
+      # --no-error-on-unmatched-pattern accepts commits where every staged file is excluded
+      # by ignorePatterns in .oxfmtrc.json (e.g. only scripts/lib/*.js, matched by "lib").
+      run: set -- {staged_files}; if test $# -gt 0; then node node_modules/oxfmt/bin/oxfmt --check --no-error-on-unmatched-pattern {staged_files} > /dev/null 2>&1; fi
       # Do NOT auto-stage formatting fixes — let the contributor review and stage manually.
       stage_fixed: false
       fail_text: |
         ❌ Formatting issues found. To fix:
           pnpm run format
         Then try committing again.
+        If nothing changes, run pnpm install: oxfmt may be missing from node_modules.
 
     # ---- oxlint (lint check) ----
     lint:
@@ -26,14 +30,23 @@ pre-commit:
       # Same stdin guard as format above — oxlint also reads stdin when given no files.
       # --deny-warnings makes warnings fail the hook, preventing new warnings from being
       # committed while allowing pre-existing warnings (on unchanged files) through.
-      run: if test -n "{staged_files}"; then npx oxlint --deny-warnings {staged_files} > /dev/null 2>&1; fi
+      run: set -- {staged_files}; if test $# -gt 0; then node node_modules/oxlint/bin/oxlint --deny-warnings {staged_files} > /dev/null 2>&1; fi
       fail_text: |
         ❌ Lint issues found in staged files. To view them:
           pnpm run lint
         Fix the warnings before committing.
+        If there are none, run pnpm install: oxlint may be missing from node_modules.
 
 # Design notes:
-# - Use npx (not pnpm) — pnpm may hang in the git hook shell context on Windows.
+# - Run the tools with node directly, not through pnpm or npx:
+#   - pnpm may hang in the git hook shell context on Windows.
+#   - npx fails on Windows with "Cannot find module ...\oxfmt\bin\oxfmt". It runs the
+#     quoted command name through cmd.exe, which makes %~dp0 in pnpm's .cmd shims resolve
+#     to the current directory instead of node_modules/.bin.
+#   Each worktree therefore needs its own `pnpm install` (see CONTRIBUTING.md).
+# - Do NOT use double quotes in run, not even around {staged_files} or $@. On Windows,
+#   lefthook does not escape them when it calls sh.exe, so they are lost or cut the command
+#   short. Lefthook already quotes paths with spaces in an unquoted {staged_files}.
 # - Do NOT wrap commands in sh -c '...' — lefthook wraps the run command in sh.exe -c
 #   automatically, and nesting another sh -c causes {staged_files} to be passed as
 #   positional arguments ($0) rather than substituted, leading the shell to attempt
