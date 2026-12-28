@@ -1,0 +1,147 @@
+# Plan: verify the declared source encoding
+
+Status: not started. To be implemented in its own branch.
+
+## Goal
+
+An `encoding` in `vbaproject.toml` is a promise about the bytes of the source files.
+Editors and coding agents can break it without noticing. For example, a project
+declares `windows-1252`, and an agent adds an emoji and saves the file as UTF-8.
+
+The build should detect this and explain the cause, instead of importing garbled
+text or failing later with an unrelated message.
+
+## What happens today
+
+The build checks that the declared *label* is supported (`validateDeclaredEncodings`).
+It does not check the *content*: `validateEncoding` skips every file with a declared
+encoding, and iconv-lite decodes invalid bytes without an error.
+
+Results for a `windows-1252` target:
+
+| Declared | Actual content | Result |
+|---|---|---|
+| `windows-1252` | `"é😊"` saved as UTF-8 | Builds, with `"Ã©ðŸ˜Š"` in the workbook |
+| `utf-8` | `é` in a comment, saved as cp1252 | Builds, with `&#xfffd;` in the comment |
+| `utf-8` or `ascii` | `é` in a literal, saved as cp1252 | Fails, but blames the character `�` |
+
+The first case is the most harmful. The build succeeds, and the next extract writes
+the garbled text back to the source.
+
+## Checks
+
+Run these on the raw bytes of each file with a declared encoding. A file with only
+ASCII bytes passes immediately, unless UTF-16 is declared.
+
+| # | Declared | Condition | Result |
+|---|---|---|---|
+| 1 | Any | The BOM belongs to another encoding | Error |
+| 2 | UTF-16 | No BOM and no zero bytes | Error |
+| 3 | `ascii` | A byte from `0x80` | Error |
+| 4 | UTF-8 | Invalid UTF-8 | Error |
+| 5 | Windows codepage | A byte that the codepage does not assign | Error |
+| 6 | Windows codepage | The whole file is valid UTF-8 with multi-byte characters | Error |
+| 7 | Windows codepage | Some lines are valid multi-byte UTF-8, others are not | Error, "mixed encodings" |
+| 8 | Any | Contains `EF BF BD`, the UTF-8 form of `�` | See below |
+
+Notes:
+
+- **Check 1:** `utf-8` accepts files with or without a BOM, and so does `utf-8-bom`.
+- **Check 5:** encoding the text again and comparing the bytes is not enough. iconv-lite
+  decodes the unassigned byte `0x81` in `windows-1252` to U+0081 and encodes it back to
+  the same byte. Look for U+0080–U+009F and U+FFFD, as `canDecode` does in
+  `infer-source-encodings.ts`.
+- **Check 7:** this happens when a tool appends UTF-8 text to a file without converting
+  the rest.
+- **Check 8:** a tool read the file in the wrong encoding and saved it, so the original
+  characters are lost. Changing the declaration does not help, and the message should
+  say to restore the file from version control. This takes priority over 6 and 7. It is
+  an error for a Windows codepage. For UTF-8, it is a warning, since `�` can be there on
+  purpose.
+
+### False positives
+
+Checks 6 and 7 rely on Windows codepage text rarely being valid UTF-8.
+
+- **Single-byte codepages (874 and 1250–1258):** the text would have to contain
+  sequences such as `Ã©`. That is only likely in code that repairs garbled text. Such a
+  file can be saved and declared as UTF-8.
+- **Double-byte codepages:** short text can be ambiguous. Taken alone, 1,920 of the
+  21,791 double-byte characters in codepage 936 are also valid UTF-8, as are 1,027 of
+  17,048 in 949 and 837 of 13,503 in 950. In 932 there are none, but pairs of half-width
+  katakana such as `ﾃｱ` are. For these codepages, only report an error if the file
+  contains a UTF-8 sequence of three or four bytes. Otherwise, show a warning.
+
+Test the double-byte rule on the multilingual fixtures and on short comments before
+settling on it. `sniffEncoding` has the same ambiguity when `vba extract` infers an
+undeclared encoding.
+
+### What cannot be detected
+
+A file in one single-byte codepage that is declared as another, such as cp1250 text
+declared as `windows-1252`, usually contains only valid bytes. jschardet scores are too
+low for VBA source to prove such a mistake (see
+[source-target-encoding.md](../design/source-target-encoding.md)). At most, show a
+warning when a score reaches `TRUSTED_CONFIDENCE` for another codepage.
+
+## Error message
+
+Report all files at once, with the first line that shows the problem. Suggest a fix
+that works for the content:
+
+- If all characters exist in the declared encoding, offer both solutions: save the file
+  in that encoding, or change the declaration.
+- If some do not, name them and only suggest changing the declaration.
+
+```
+The content of these source files does not match their declared encoding:
+
+  src/Greeting.bas:12
+    Declared as "windows-1252" in [source], but saved as UTF-8.
+    It contains characters that do not exist in "windows-1252": 😊 (U+1F60A)
+
+    To keep this file in UTF-8, declare it in vbaproject.toml:
+
+      [source.files]
+      Greeting = { path = "src/Greeting.bas", encoding = "utf-8" }
+
+An editor or a coding agent may have saved the file in another encoding.
+```
+
+If the file is covered by a wildcard, the suggested entry is an addition, since an
+individual entry takes precedence over the wildcard.
+
+A character that is valid in the source encoding but missing from the *target* codepage
+is a different problem, covered by
+[PLAN-unicode-string-literals.md](PLAN-unicode-string-literals.md).
+
+## Implementation
+
+- Add `src/build/verify-source-encoding.ts` with a function that takes the bytes and the
+  declared label, and returns the problem found, if any. It should not read files or
+  throw, so that it is easy to test.
+- Call it where the raw bytes are available, in `Component.load`, and collect the
+  problems in `loadFromProject` for both `[source.files]` and `[dev-src]`.
+- Report the problems before the components are sorted. Sorting reads
+  `Attribute VB_Name`, which cannot be found in a file that was decoded as UTF-16 by
+  mistake, so the user would see "No attribute VB_Name found" instead.
+- Extend `checkUtf8` in `encoding-sniffer.ts` to return the position of the first
+  invalid byte, for the line number.
+- Add an `ErrorCode` for the mismatch and a `Message` for the warnings.
+
+**Dependencies:** check them too, but only show a warning that names the package. The
+user cannot fix its files, and the build works today.
+
+**Extract:** no check is needed. It replaces changed files with the workbook's content in
+the declared encoding, which also repairs a file saved in the wrong one.
+
+## Tests
+
+- each row of the checks table, and each row of the "today" table as a regression test
+- ASCII files under every supported encoding
+- all multilingual fixtures with their correct encoding, which must pass without a
+  warning
+- short Chinese, Korean and Japanese comments, for false positives
+- several invalid files in one build, individual entries, wildcards, `[dev-src]` and
+  dependencies
+- the suggested manifest entry, applied to the project, makes the build pass
