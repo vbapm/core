@@ -9,6 +9,8 @@ import {
 	sniffEncoding
 } from "../encoding-sniffer";
 
+const ASCII_REPLACEMENT_BYTE = "?".charCodeAt(0);
+
 // ── helpers ──────────────────────────────────────────────────────
 
 /** Build a CP1252-encoded buffer from a JS string with French accents. */
@@ -214,7 +216,7 @@ describe("codepageToLabel", () => {
 
 	test("Ascii → strict-ascii with strict 7-bit encoding", () => {
 		expect(codepageToLabel(Codepage.Ascii)).toBe("strict-ascii");
-		expect([...encodeForCodepage("Aé", Codepage.Ascii)]).toEqual([0x41, 0x3f]);
+		expect([...encodeForCodepage("Aé", Codepage.Ascii)]).toEqual([0x41, ASCII_REPLACEMENT_BYTE]);
 	});
 
 	for (const cp of [
