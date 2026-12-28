@@ -31,7 +31,7 @@
     "engines": {
         "node": ">=22.0.0"
     },
-    "packageManager": "pnpm@12.16.1",
+    "packageManager": "pnpm@12.30.1",
     "scripts": {
         "format": "oxfmt --write \"**/*.{ts,js}\"",
         "format:check": "oxfmt --check \"**/*.{ts,js}\"",
@@ -82,7 +82,7 @@
         "editorconfig": "^3.0.0",
         "env-paths": "^4.0.0",
         "fs-extra": "^11",
-        "iconv-lite": "1.0.0-alpha.4",
+        "iconv-lite": "1.0.0-beta.4",
         "isomorphic-git": "^1.37.1",
         "jschardet": "^4.0.0",
         "logic-solver": "^2",

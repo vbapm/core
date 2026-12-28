@@ -20,7 +20,14 @@ import { join, relative } from "../utils/path";
 import { joinCommas } from "../utils/text";
 import { BuildGraph, FromDependences } from "./build-graph";
 import { loadPowerQueries } from "./load-power-queries";
-import { Codepage, labelToCodepage, SUPPORTED_WINDOWS_CODEPAGE_LABELS } from "./encoding-sniffer";
+import {
+	Codepage,
+	codepageToLabel,
+	labelToCodepage,
+	resolveDeclaredCodepage,
+	sniffEncoding,
+	SUPPORTED_WINDOWS_CODEPAGE_LABELS
+} from "./encoding-sniffer";
 import { byComponentTypeThenName, Component } from "./component";
 
 import jschardet from "jschardet";
@@ -56,6 +63,12 @@ export async function loadFromProject(
 	const references: Reference[] = [];
 	const foundReferences: { [name_guid: string]: boolean } = {};
 	const fromDependencies: FromDependences = { components: new Map(), references: new Map() };
+
+	for (const manifest of manifests) {
+		// Development sources are only loaded for the project itself
+		const devSrc = manifest === project.manifest && !options.release ? manifest.devSrc : [];
+		validateDeclaredEncodings(manifest, devSrc);
+	}
 
 	// Load components and references from project and dependencies
 	for (const manifest of manifests) {
@@ -147,6 +160,26 @@ export async function loadFromProject(
 	return graph;
 }
 
+/**
+ * Validate every encoding label declared in a manifest. This checks the entries
+ * themselves rather than the files they resolve to, so that a typo is reported
+ * even if the entry matches no file or is overridden by another one.
+ *
+ * @throws {CliError} If a declared label is not supported.
+ */
+function validateDeclaredEncodings(manifest: Manifest, devSrc: Source[]): void {
+	resolveDeclaredCodepage(manifest.srcProperties?.encoding, `[source] of "${manifest.name}"`);
+
+	const check = (sources: Source[], section: string) => {
+		for (const source of sources) {
+			if (isPowerQuerySource(source)) continue;
+			resolveDeclaredCodepage(source.encoding, `${section} "${source.name}" of "${manifest.name}"`);
+		}
+	};
+	check(manifest.src, "[source.files]");
+	check(devSrc, "[dev-src]");
+}
+
 function expandManifestSources(sources: Source[], projectDir: string): Map<string, Source> {
 	const paths = new Map<string, Source>();
 
@@ -222,7 +255,7 @@ function validateGraph(project: Project, graph: BuildGraph) {
 /**
  * Validate that any source file containing non-ASCII characters has
  * an encoding declared (encoding in [source] or encoding on
- * the individual source entry). If not, fail with a jschardet
+ * the individual source entry). If not, fail with an encoding
  * suggestion.
  */
 async function validateEncoding(project: Project, graph: BuildGraph) {
@@ -236,22 +269,39 @@ async function validateEncoding(project: Project, graph: BuildGraph) {
 		if (!hasNonAscii(component.code)) continue;
 
 		const sourcePath = component.details.path;
+		// BOM detections are certain; the no-BOM UTF-8 heuristic is also more reliable than jschardet.
 		let suggestion = "";
 		if (sourcePath) {
 			try {
 				const buffer = await readFile(sourcePath);
+				const sniffed = sniffEncoding(buffer);
+				const sniffedLabel = {
+					utf8: codepageToLabel(Codepage.UTF8),
+					utf16le: "utf-16le",
+					utf16be: "utf-16be",
+					unknown: undefined
+				}[sniffed.encoding];
 
-				const results = (
-					jschardet.detectAll(buffer) as Array<{ encoding: string; confidence: number }>
-				)
-					.filter(r => SUPPORTED_WINDOWS_CODEPAGE_LABELS.has(r.encoding.toLowerCase()))
-					.sort((a, b) => b.confidence - a.confidence);
-
-				if (results.length > 0 && results[0].confidence >= 0.5) {
-					const label = results[0].encoding.toLowerCase();
+				if (sniffedLabel && (sniffed.hasBom || sniffed.encoding === "utf8")) {
+					const detectionNote = sniffed.hasBom
+						? "Detected from BOM by the encoding sniffer"
+						: "Detected as UTF-8 by the encoding sniffer";
 					suggestion =
-						`\nSuggested change:\n\n  [source]\n  encoding = "${label}"` +
-						`\n\n(Detection by jschardet, confidence: ${Math.round(results[0].confidence * 100)}%)`;
+						`\nSuggested change:\n\n  [source]\n  encoding = "${sniffedLabel}"` +
+						`\n\n(${detectionNote})`;
+				} else {
+					const results = (
+						jschardet.detectAll(buffer) as Array<{ encoding: string; confidence: number }>
+					)
+						.filter(r => SUPPORTED_WINDOWS_CODEPAGE_LABELS.has(r.encoding.toLowerCase()))
+						.sort((a, b) => b.confidence - a.confidence);
+
+					if (results.length > 0 && results[0].confidence >= 0.5) {
+						const label = results[0].encoding.toLowerCase();
+						suggestion =
+							`\nSuggested change:\n\n  [source]\n  encoding = "${label}"` +
+							`\n\n(Detection by jschardet, confidence: ${Math.round(results[0].confidence * 100)}%)`;
+					}
 				}
 			} catch (err) {
 				suggestion =
