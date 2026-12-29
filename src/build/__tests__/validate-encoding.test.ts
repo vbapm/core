@@ -6,6 +6,7 @@ import { Target } from "../../manifest/target";
 import { importTarget } from "../../targets/build-target";
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
 import dedent from "@timhall/dedent";
+import * as iconv from "iconv-lite";
 import jschardet from "jschardet";
 
 afterEach(() => {
@@ -169,7 +170,7 @@ JapaneseExample = "src/Module1.bas"
 	});
 
 	test.each(explicitUtf16Cases)(
-		"BOM-less %s source with an explicit encoding is decoded correctly",
+		"BOM-less %s source with an explicit encoding is rejected",
 		async (_name, encoding, sourceBuffer) => {
 			const toml = dedent`
 			[package]
@@ -191,9 +192,9 @@ JapaneseExample = "src/Module1.bas"
 			writeFileSync(manifestPath, toml);
 
 			const { project, dependencies } = await setup(fixtureDir);
-			const graph = await loadFromProject(project, dependencies);
-			expect(graph.components[0].code).toContain("' Déjà vu – naïve façade");
-			expect(graph.components[0].details.sourceEncoding).toBe(encoding);
+			await expect(loadFromProject(project, dependencies)).rejects.toThrow(
+				"without a byte order mark (BOM)"
+			);
 		}
 	);
 
@@ -216,7 +217,7 @@ JapaneseExample = "src/Module1.bas"
 
 		const srcContent =
 			'Attribute VB_Name = "Module1"\n\' Déjà vu – naïve façade\nPublic Sub Hello()\n  MsgBox "é"  \' café\nEnd Sub\n';
-		writeFileSync(srcPath, srcContent);
+		writeFileSync(srcPath, iconv.encode(srcContent, "cp1252"));
 		writeFileSync(manifestPath, toml);
 
 		const { project, dependencies } = await setup(fixtureDir);
@@ -244,7 +245,7 @@ JapaneseExample = "src/Module1.bas"
 		// Japanese characters (CP932)
 		const srcContent =
 			'Attribute VB_Name = "Module1"\n\' 日本語テスト\nPublic Sub Hello()\n  MsgBox "こんにちは"\nEnd Sub\n';
-		writeFileSync(srcPath, srcContent);
+		writeFileSync(srcPath, iconv.encode(srcContent, "cp932"));
 		writeFileSync(manifestPath, toml);
 
 		const { project, dependencies } = await setup(fixtureDir);

@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `vba build` now accepts VBA source files with LF line endings, converting them to CRLF for the import without modifying the source files. Files with mixed line endings emit a warning.
 
 ### Changed
+- `vba build` now stops when the content of a source file does not match its declared encoding, and suggests how to fix it. Uncertain cases and files of dependencies only show a warning. Set `verify-encoding = false` on the entry of a file that is correct but looks like another encoding. UTF-16 source files must have a BOM. ([#189])
+- `vba add` now declares the encoding of an existing file individually if it differs from the one declared for the project. ([#189])
 - `vba init` and `vba new` now set `[source].encoding` to `"utf-8"`. If the folder already contains source files in another encoding, `vba init` declares that encoding instead. ([#178])
 - `vba extract` now sets `[source].encoding` when it is missing, based on the existing source files or to `"utf-8"` if they contain only ASCII, and declares the files that differ individually. It stops without changing any source file if an encoding cannot be determined. ([#178])
 
@@ -180,4 +182,5 @@ Note: The online registry remains the vba-blocks.com registry.
 [#164]: https://github.com/vbapm/core/pull/164
 [#178]: https://github.com/vbapm/core/pull/178
 [#179]: https://github.com/vbapm/core/pull/179
+[#189]: https://github.com/vbapm/core/pull/189
 [#176]: https://github.com/vbapm/core/pull/176

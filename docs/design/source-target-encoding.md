@@ -209,8 +209,9 @@ export interface Source {
 - **What if jschardet is wrong?** The suggestion is just that — a suggestion.
   On build, the user must explicitly declare the encoding. Only `vba extract`
   applies a guess by itself, under the conditions described above.
-- **What if the user declares the wrong encoding?** The build proceeds, but
-  VBA may display garbled text. See
+- **What if the user declares the wrong encoding?** The build stops if the content
+  contradicts the declaration, and shows a warning if it might. Some mistakes between
+  single-byte codepages cannot be detected. See
   [PLAN-verify-declared-encoding.md](../plans/PLAN-verify-declared-encoding.md).
 - **What if a character does not exist in the target codepage?** In an apostrophe
   comment, it becomes an HTML entity. Anywhere else, the build fails. See

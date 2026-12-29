@@ -243,6 +243,20 @@ describe("declareSourceEncodings", () => {
 		expect(code.C).toContain("日本語");
 	});
 
+	test("keeps verify-encoding when it updates the manifest", async () => {
+		const { project } = await prepare(
+			'[source.files]\nA = { path = "src/A.bas", encoding = "cp1252", verify-encoding = false }\n',
+			{ "src/A.bas": encode("Ã©", "cp1252", "A") }
+		);
+
+		expect(await declareSourceEncodings(project, [])).toBe(true);
+		await writeManifest(project.manifest, root);
+
+		const manifest = await loadManifest(root);
+		expect(manifest.srcProperties?.encoding).toBeDefined();
+		expect(manifest.src[0]).toMatchObject({ encoding: "cp1252", verifyEncoding: false });
+	});
+
 	test("compares the files with the exported components", async () => {
 		const { project } = await prepare('[source.files]\nA = "src/A.bas"\n', {
 			"src/A.bas": japanese

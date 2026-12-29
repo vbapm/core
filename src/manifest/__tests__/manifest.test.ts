@@ -106,6 +106,25 @@ test("formats per-source encoding", () => {
 	expect(formatted.source.files.A).toEqual({ path: "src/a.bas", encoding: "cp932" });
 });
 
+test.each([true, false])("loads and formats verify-encoding = %s", verify => {
+	const entry = { path: "src/a.bas", "verify-encoding": verify };
+	const manifest = parseManifest({ ...BASE_MANIFEST, src: { A: entry } }, FIXTURES);
+	expect(manifest.src[0].verifyEncoding).toBe(verify);
+
+	const formatted: any = formatManifest(manifest, FIXTURES);
+	expect(formatted.source.files.A).toEqual(entry);
+});
+
+test("rejects verify-encoding if it is not a boolean or is set for all files", () => {
+	const entry = { path: "src/a.bas", "verify-encoding": "false" };
+	expect(() => parseManifest({ ...BASE_MANIFEST, src: { A: entry } }, FIXTURES)).toThrow(
+		"must be true or false"
+	);
+	expect(() =>
+		parseManifest({ ...BASE_MANIFEST, source: { "verify-encoding": false } }, FIXTURES)
+	).toThrow("Set it on the entry of a file");
+});
+
 test("loads valid [dev-src]", () => {
 	const value = {
 		...BASE_MANIFEST,

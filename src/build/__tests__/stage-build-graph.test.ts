@@ -80,7 +80,7 @@ Module1 = "src/Module1.bas"
 		'Attribute VB_Name = "Module1"\n\' Déjà vu – naïve\nPublic Sub Bonjour()\nEnd Sub\n';
 	const srcPath = join(fixtureDir, "src", "Module1.bas");
 	const manifestPath = join(fixtureDir, "vbaproject.toml");
-	writeFileSync(srcPath, srcContent);
+	writeFileSync(srcPath, iconv.encode(srcContent, "cp1252"));
 	writeFileSync(manifestPath, toml);
 
 	const { project, dependencies } = await setup(fixtureDir);

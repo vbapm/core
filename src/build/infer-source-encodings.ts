@@ -18,7 +18,7 @@ import {
 	sniffEncoding,
 	SUPPORTED_WINDOWS_CODEPAGE_LABELS
 } from "./encoding-sniffer";
-import { expandManifestSources } from "./load-from-project";
+import { expandManifestSources } from "./expand-manifest-sources";
 
 /*
   jschardet scores are low for VBA source, which is mostly ASCII. On the multilingual fixtures and

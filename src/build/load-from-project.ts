@@ -1,17 +1,15 @@
 import dedent from "@timhall/dedent";
 import { yellowBright } from "@timhall/ansi-colors";
-import walk from "walk-sync";
 import { env } from "../env";
 import { CliError, ErrorCode } from "../errors";
 import { Message } from "../messages";
 import { Manifest, resolveSrcFolder, resolveSrcSubfolders } from "../manifest";
 import { Reference } from "../manifest/reference";
 import {
-	isPowerQueryPath,
 	isPowerQuerySource,
 	resolveSourceEncoding,
-	Source,
-	sourcePathMatches
+	shouldVerifyEncoding,
+	Source
 } from "../manifest/source";
 import { Project } from "../project";
 import { BuildOptions } from "../targets/build-target";
@@ -23,12 +21,16 @@ import { loadPowerQueries } from "./load-power-queries";
 import {
 	Codepage,
 	codepageToLabel,
+	getSystemCodepage,
 	labelToCodepage,
 	resolveDeclaredCodepage,
 	sniffEncoding,
 	SUPPORTED_WINDOWS_CODEPAGE_LABELS
 } from "./encoding-sniffer";
 import { byComponentTypeThenName, Component } from "./component";
+import { expandManifestSources } from "./expand-manifest-sources";
+import { reportEncodingProblems, SourceEncodingProblem } from "./report-encoding-problems";
+import { verifyEncoding } from "./verify-encoding";
 
 import jschardet from "jschardet";
 
@@ -43,7 +45,8 @@ import jschardet from "jschardet";
  * @param dependencies - Resolved dependency manifests to include in the graph.
  * @param options - Build options controlling release filtering.
  * @returns The validated build graph.
- * @throws {CliError} If graph validation fails or a source encoding is required.
+ * @throws {CliError} If graph validation fails, a source encoding is required or a
+ *   source file is not in its declared encoding.
  */
 export async function loadFromProject(
 	project: Project,
@@ -63,6 +66,18 @@ export async function loadFromProject(
 	const references: Reference[] = [];
 	const foundReferences: { [name_guid: string]: boolean } = {};
 	const fromDependencies: FromDependences = { components: new Map(), references: new Map() };
+	const encodingProblems: SourceEncodingProblem[] = [];
+	const localLabel = codepageToLabel(getSystemCodepage());
+	const verifyOnRead =
+		(manifest: Manifest, source: Source, path: string, declaredLabel?: string) =>
+		(data: Buffer) => {
+			const problem = declaredLabel && verifyEncoding(data, declaredLabel, localLabel);
+			if (!problem) return;
+
+			const sources = manifest.devSrc.includes(source) ? manifest.devSrc : manifest.src;
+			if (problem.isGuess && !shouldVerifyEncoding(sources, path, project.paths.dir)) return;
+			encodingProblems.push({ ...problem, data, path, source, manifest });
+		};
 
 	for (const manifest of manifests) {
 		// Development sources are only loaded for the project itself
@@ -85,7 +100,8 @@ export async function loadFromProject(
 				Component.load(
 					sourcePath,
 					codepage,
-					source.path.includes("*") ? {} : { binary_path: source.binary }
+					source.path.includes("*") ? {} : { binary_path: source.binary },
+					verifyOnRead(manifest, source, sourcePath, declaredLabel)
 				).then(component => {
 					markObjectComponent(component, project, sourcePath);
 					component.details.sourceEncoding = declaredLabel;
@@ -125,7 +141,8 @@ export async function loadFromProject(
 				Component.load(
 					sourcePath,
 					codepage,
-					source.path.includes("*") ? {} : { binary_path: source.binary }
+					source.path.includes("*") ? {} : { binary_path: source.binary },
+					verifyOnRead(project.manifest, source, sourcePath, declaredLabel)
 				).then(component => {
 					component.details.sourceEncoding = declaredLabel;
 					return component;
@@ -141,7 +158,12 @@ export async function loadFromProject(
 		}
 	}
 
-	const components = (await Promise.all(loadingComponents)).sort(byComponentTypeThenName);
+	const loadedComponents = await Promise.all(loadingComponents);
+
+	// Before sorting, which fails if the name cannot be read because of the encoding
+	reportEncodingProblems(project, encodingProblems);
+
+	const components = loadedComponents.sort(byComponentTypeThenName);
 	const powerQueries = await loadPowerQueries(project, options);
 
 	// Validate that non-wildcard [source.files] keys match their file's Attribute VB_Name
@@ -178,42 +200,6 @@ function validateDeclaredEncodings(manifest: Manifest, devSrc: Source[]): void {
 	};
 	check(manifest.src, "[source.files]");
 	check(devSrc, "[dev-src]");
-}
-
-/**
- * List the source files of a manifest section with the entry that applies to
- * each of them. An individual entry takes precedence over a wildcard. Power Query
- * files are left out.
- */
-export function expandManifestSources(sources: Source[], projectDir: string): Map<string, Source> {
-	const paths = new Map<string, Source>();
-
-	for (const source of sources) {
-		if (isPowerQuerySource(source)) continue;
-
-		if (!source.path.includes("*")) {
-			if (!paths.has(source.path)) paths.set(source.path, source);
-			continue;
-		}
-
-		const normalizedSourcePath = source.path.replace(/\\/g, "/");
-		const normalizedBaseDir = projectDir.replace(/\\/g, "/");
-		const pattern = normalizedSourcePath.startsWith(normalizedBaseDir)
-			? relative(projectDir, source.path)
-			: source.path;
-		const matched = walk(projectDir, { globs: [pattern], directories: false });
-		for (const file of matched) {
-			if (isPowerQueryPath(file)) continue;
-
-			const sourcePath = join(projectDir, file);
-			const hasExactEntry = sources.some(
-				entry => !entry.path.includes("*") && sourcePathMatches(entry.path, sourcePath, projectDir)
-			);
-			if (!hasExactEntry && !paths.has(sourcePath)) paths.set(sourcePath, source);
-		}
-	}
-
-	return paths;
 }
 
 function validateGraph(project: Project, graph: BuildGraph) {

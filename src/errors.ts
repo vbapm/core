@@ -88,6 +88,7 @@ export enum ErrorCode {
 	HostOptionsConflict = "host-options-conflict",
 	SourceNameMismatch = "source-name-mismatch",
 	SourceEncodingUndetermined = "source-encoding-undetermined",
+	SourceEncodingMismatch = "source-encoding-mismatch",
 	PeerReferenceMissingPath = "peer-reference-missing-path"
 }
 

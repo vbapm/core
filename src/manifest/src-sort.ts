@@ -1,3 +1,4 @@
+import { manifestOk } from "../errors";
 import { extname } from "../utils/path";
 import { isPowerQuerySource, Source } from "./source";
 
@@ -175,6 +176,12 @@ export function parseSrcProperties(raw: any): SrcProperties | undefined {
 	if (typeof raw.encoding === "string") {
 		props.encoding = raw.encoding;
 	}
+
+	manifestOk(
+		raw["verify-encoding"] === undefined,
+		'"verify-encoding" cannot be set for all files under [source]. ' +
+			"Set it on the entry of a file in [source.files] instead."
+	);
 
 	if (raw.sort && typeof raw.sort === "object") {
 		const sort: SrcProperties["sort"] = {};

@@ -32,5 +32,6 @@ export enum Message {
 	MixedLineEndings = "mixed-line-endings",
 	SourceEncodingDeclared = "source-encoding-declared",
 	SourceEncodingUndetermined = "source-encoding-undetermined",
+	SourceEncodingMismatch = "source-encoding-mismatch",
 	DeprecatedSrc = "deprecated-src"
 }
