@@ -48,7 +48,7 @@ ASCII bytes passes immediately, unless UTF-16 is declared.
 | # | Declared | Condition | Result |
 |---|---|---|---|
 | 1 | Any | The BOM belongs to another encoding | Error |
-| 2 | UTF-16 | No BOM and no zero bytes | Error |
+| 2 | UTF-16 | No BOM | Error |
 | 3 | `ascii` | A byte from `0x80` | Error |
 | 4 | UTF-8 | Invalid UTF-8 | Error |
 | 5 | Windows codepage | A byte that the codepage does not assign | Error, or warning for the local codepage |
@@ -59,6 +59,9 @@ ASCII bytes passes immediately, unless UTF-16 is declared.
 Notes:
 
 - **Check 1:** `utf-8` accepts files with or without a BOM, and so does `utf-8-bom`.
+- **Check 2:** UTF-16 is ambiguous without a BOM, so it is required, and `vba extract` always
+  writes it. UTF-16 without a BOM is also an error if another encoding is declared. It is
+  recognized by its zero bytes.
 - **Check 5:** encoding the text again and comparing the bytes is not enough. iconv-lite
   decodes the unassigned byte `0x81` in `windows-1252` to U+0081 and encodes it back to
   the same byte. Look for U+0080–U+009F and U+FFFD, as `canDecode` does in

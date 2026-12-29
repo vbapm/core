@@ -72,6 +72,11 @@ describe("with an existing file", () => {
 		expect((await add(declared, data, files)).encoding).toBe(encoding);
 	});
 
+	test("does not add a UTF-16 file without a BOM", async () => {
+		await expect(add("utf-8", code("é", "utf-16le"))).rejects.toThrow("byte order mark (BOM)");
+		expect(await entry()).toBeUndefined();
+	});
+
 	test("does not add a file whose encoding cannot be determined", async () => {
 		const data = Buffer.concat([code("Déjà", "cp1252"), code("vu là-bas 😊", "utf-8")]);
 		await expect(add("utf-8", data)).rejects.toThrow("The file was not added");

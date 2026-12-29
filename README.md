@@ -664,7 +664,7 @@ subfolders = { Modules = "Modules", Forms = "Forms", Classes = "Classes" }
 | `sort` | — | Enforce ordering in the `[source.files]` section. Options: `by-types` (group by component type), `alphabetical` (sort by name). |
 | `include-empty-objects` | `true` | When `false`, blank document objects (ThisWorkbook, sheet modules) are skipped during export. |
 
-**Encoding check:** `vba build` stops if a source file is not saved in its declared encoding, which can happen when an editor or a coding agent converts it. The error lists the files and suggests how to fix them.
+**Encoding check:** `vba build` stops if a source file is not saved in its declared encoding, which can happen when an editor or a coding agent converts it. The error lists the files and suggests how to fix them. UTF-16 files must start with a byte order mark (BOM).
 
 A correct file can occasionally look like it is in another encoding, for example code that repairs garbled text such as `Ã©`. After checking the file, set `verify-encoding = false` on its entry:
 

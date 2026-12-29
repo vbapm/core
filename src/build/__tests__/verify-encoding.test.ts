@@ -44,12 +44,10 @@ describe("accepts", () => {
 		expect(verify(bom(UTF8_BOM, data), label)).toBeUndefined();
 	});
 
-	test("UTF-16 with or without a BOM", () => {
+	test("UTF-16 with a BOM", () => {
 		const le = Buffer.from(code("Déjà vu 日本語"), "utf16le");
 		const be = Buffer.from(le).swap16();
-		expect(verify(le, "utf-16le")).toBeUndefined();
 		expect(verify(bom([0xff, 0xfe], le), "utf-16le")).toBeUndefined();
-		expect(verify(be, "utf-16be")).toBeUndefined();
 		expect(verify(bom([0xfe, 0xff], be), "utf-16be")).toBeUndefined();
 	});
 
@@ -112,10 +110,29 @@ describe("rejects", () => {
 		expect(verify(bom(bytes, encode(code("é"), encoding)), declared)).toMatchObject(saved(actual));
 	});
 
-	test("UTF-16 without a BOM declared as another encoding, even if it is ASCII", () => {
+	test.each(["Plain", "é", "日".repeat(200), "々".repeat(200)])(
+		"UTF-16 without a BOM, even if it is declared as such: %.5s",
+		comment => {
+			const le = Buffer.from(code(comment), "utf16le");
+			const be = Buffer.from(le).swap16();
+			const missingBom = (label: string) => ({
+				severity: "error",
+				reason: "missing-bom",
+				actual: { label, certain: true },
+				isGuess: false
+			});
+			for (const declared of ["utf-16le", "utf-16be"]) {
+				expect(verify(le, declared)).toMatchObject(missingBom("utf-16le"));
+				expect(verify(be, declared)).toMatchObject(missingBom("utf-16be"));
+			}
+		}
+	);
+
+	test("UTF-16 without a BOM declared as another encoding", () => {
 		const data = Buffer.from(code("Plain"), "utf16le");
-		expect(verify(data, "utf-8")).toMatchObject(saved("utf-16le"));
-		expect(verify(data, "utf-16be")).toMatchObject(saved("utf-16le"));
+		for (const declared of ["utf-8", "ascii", "windows-1252"]) {
+			expect(verify(data, declared)).toMatchObject({ severity: "error", reason: "missing-bom" });
+		}
 	});
 
 	test("other encodings declared as UTF-16", () => {

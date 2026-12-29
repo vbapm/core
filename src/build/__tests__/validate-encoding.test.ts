@@ -170,7 +170,7 @@ JapaneseExample = "src/Module1.bas"
 	});
 
 	test.each(explicitUtf16Cases)(
-		"BOM-less %s source with an explicit encoding is decoded correctly",
+		"BOM-less %s source with an explicit encoding is rejected",
 		async (_name, encoding, sourceBuffer) => {
 			const toml = dedent`
 			[package]
@@ -192,9 +192,9 @@ JapaneseExample = "src/Module1.bas"
 			writeFileSync(manifestPath, toml);
 
 			const { project, dependencies } = await setup(fixtureDir);
-			const graph = await loadFromProject(project, dependencies);
-			expect(graph.components[0].code).toContain("' Déjà vu – naïve façade");
-			expect(graph.components[0].details.sourceEncoding).toBe(encoding);
+			await expect(loadFromProject(project, dependencies)).rejects.toThrow(
+				"without a byte order mark (BOM)"
+			);
 		}
 	);
 

@@ -77,6 +77,14 @@ export function describeEncodingProblem(problem: EncodingProblem, declared: stri
 		];
 	}
 
+	if (reason === "missing-bom") {
+		const isDeclared = /^utf-?16/i.test(declared);
+		return [
+			`It is saved as "${actual!.label}" without a byte order mark (BOM), which UTF-16 files must have.`,
+			`Save it in its declared encoding${isDeclared ? ", with a BOM" : ""}.`
+		];
+	}
+
 	const lines: string[] = [];
 	if (!actual) {
 		lines.push(

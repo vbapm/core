@@ -116,9 +116,25 @@ test("does not suggest an entry that cannot fix the file", async () => {
 
 test("explains the encoding of files whose name cannot be read", async () => {
 	manifest('[source]\nencoding = "utf-8"\n\n[source.files]\nA = "src/A.bas"\nB = "src/B.bas"\n');
-	vba("src/A.bas", "A", "Plain", "utf-16le");
+	const bom = Buffer.from([0xff, 0xfe]);
+	write("src/A.bas", Buffer.concat([bom, Buffer.from("' Plain", "utf16le")]));
 	vba("src/B.bas", "B", "Plain", "utf-8");
 	expect((await buildError()).message).toContain('It is saved as "utf-16le".');
+});
+
+test.each([
+	["utf-16le", "Save it in its declared encoding, with a BOM."],
+	["utf-8", "Save it in its declared encoding."]
+])("rejects UTF-16 without a BOM declared as %s", async (declared, solution) => {
+	manifest(
+		`[source.files]\nA = { path = "src/A.bas", encoding = "${declared}", verify-encoding = false }\n`
+	);
+	vba("src/A.bas", "A", "Plain", "utf-16le");
+
+	const { message } = await buildError();
+	expect(message).toContain('It is saved as "utf-16le" without a byte order mark (BOM)');
+	expect(message).toContain(solution);
+	expect(message).not.toContain("vbaproject.toml:");
 });
 
 test("ignores [dev-src] in a release build", async () => {

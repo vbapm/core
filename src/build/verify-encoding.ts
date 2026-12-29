@@ -13,10 +13,11 @@ export interface EncodingProblem {
 	severity: "error" | "warning";
 	/**
 	 * - `mismatch`: the file is in another encoding.
+	 * - `missing-bom`: the file is in UTF-16, but does not start with a BOM.
 	 * - `mixed`: some lines are in UTF-8 and others are not.
 	 * - `lost`: characters were replaced by U+FFFD before the file was saved.
 	 */
-	reason: "mismatch" | "mixed" | "lost";
+	reason: "mismatch" | "missing-bom" | "mixed" | "lost";
 	/** Encoding that the file is in, if it could be determined. */
 	actual?: { label: string; certain: boolean };
 	/** First line that shows the problem, from 1. */
@@ -65,8 +66,9 @@ export function verifyEncoding(
 		return actual === declared ? undefined : mismatch(codepageToLabel(actual));
 	}
 
-	const utf16 = detectUtf16(data);
-	if (utf16) return utf16 === declared ? undefined : mismatch(codepageToLabel(utf16));
+	// UTF-16 requires a BOM, even if it is declared
+	const utf16 = detectUtf16(data, isUtf16);
+	if (utf16) return { ...mismatch(codepageToLabel(utf16)), reason: "missing-bom" };
 
 	const isAscii = data.every(byte => byte < 0x80);
 	if (isAscii && !isUtf16) return;
@@ -191,8 +193,15 @@ function guessCodepage(data: Buffer, localLabel: string): EncodingProblem["actua
 	return { label: inferred.exceptions.get("") ?? inferred.default, certain: false };
 }
 
-/** VBA source is mostly ASCII, so many bytes are zero in UTF-16, and none otherwise. */
-function detectUtf16(data: Buffer): Codepage.UTF16LE | Codepage.UTF16BE | undefined {
+/**
+ * Recognize UTF-16 without a BOM. The ASCII characters of VBA source contain a zero byte
+ * in UTF-16, and other encodings have none. Unless UTF-16 is declared, expect more than a
+ * few of them, since they could be stray bytes.
+ */
+function detectUtf16(
+	data: Buffer,
+	isDeclared: boolean
+): Codepage.UTF16LE | Codepage.UTF16BE | undefined {
 	let even = 0;
 	let odd = 0;
 	for (let i = 0; i < data.length; i++) {
@@ -200,7 +209,7 @@ function detectUtf16(data: Buffer): Codepage.UTF16LE | Codepage.UTF16BE | undefi
 		if (i % 2 === 0) even++;
 		else odd++;
 	}
-	if (even + odd < data.length / 10) return;
+	if (even + odd === 0 || (!isDeclared && even + odd < data.length / 10)) return;
 	return odd >= even ? Codepage.UTF16LE : Codepage.UTF16BE;
 }
 
