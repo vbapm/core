@@ -5,6 +5,9 @@ exports[`peer references builds host with peer reference and round-trips the rel
 name = \\"peer-host\\"
 target = { type = \\"xlsm\\", path = \\"targets/xlsm\\" }
 
+[source]
+encoding = \\"utf-8\\"
+
 [source.files]
 Usage = \\"src/Usage.bas\\"
 Sheet1 = \\"src/Sheet1.cls\\"

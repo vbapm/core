@@ -30,6 +30,11 @@ export function resolve(...parts: string[]): string {
 	return normalize(_resolve(...parts));
 }
 
+/** Compare paths after resolving them (case-insensitive on Windows). */
+export function isSamePath(a: string, b: string): boolean {
+	return _relative(a, b) === "";
+}
+
 export function sanitize(name: string): string {
 	return sanitizeFilename(name, { replacement: "-" });
 }

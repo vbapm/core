@@ -4,11 +4,12 @@
 
 When transpiling VBA source for a build, vbapm prepares comments in this order:
 
-1. Escape the HTML entities already written in the source.
-2. Replace characters missing from the target codepage with HTML entities.
-3. Wrap comments that exceed VBA's 1,023-character physical-line limit.
+1. Normalize line endings to CRLF, which wrapping reuses for the lines it adds.
+2. Escape the HTML entities already written in the source.
+3. Replace characters missing from the target codepage with HTML entities.
+4. Wrap comments that exceed VBA's 1,023-character physical-line limit.
 
-Steps 1 and 2 both make comments longer, so wrapping must come last. The
+Steps 2 and 3 both make comments longer, so wrapping must come last. The
 wrapping step splits an overlong comment at a fixed character boundary, adding
 ` _` to each continued physical line. During extraction, vbapm joins lines
 matching the generated shape before decoding entities.
@@ -17,7 +18,7 @@ A split never separates the two halves of a UTF-16 surrogate pair, because
 neither half can be encoded on its own. When a pair straddles the boundary, it
 moves to the next line and the continued line is 1,022 characters long. This
 only happens when the target encoding can represent the character, as UTF-8
-does; otherwise step 2 has already replaced it.
+does; otherwise step 3 has already replaced it.
 
 The reassembly is heuristic: a generated line must end in ` _`, be followed by
 a comment line with the same prefix, and be exactly 1,023 characters, or 1,022

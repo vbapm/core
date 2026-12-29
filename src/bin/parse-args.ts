@@ -6,6 +6,6 @@ export function parseCliArgs(argv: string[]): Args {
 			v: "version",
 			h: "help"
 		},
-		boolean: ["background", "global", "local", "list", "unset"]
+		boolean: ["background", "global", "local", "list", "package", "unset"]
 	});
 }

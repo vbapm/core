@@ -1,14 +1,18 @@
 import dedent from "@timhall/dedent";
+import { yellowBright } from "@timhall/ansi-colors";
 import { env } from "../env";
 import { CliError, ErrorCode } from "../errors";
 import { Manifest, formatManifest, formatManifestToToml } from "../manifest";
 import { TargetType } from "../manifest/target";
-import { initProject as init } from "../project";
+import { Message } from "../messages";
+import { initProject as init, Project } from "../project";
+import { declareSourceEncodings } from "../build";
+import { DEFAULT_SOURCE_ENCODING } from "../build/encoding-sniffer";
+import { expandManifestSources } from "../build/load-from-project";
 import { addTarget } from "../targets/add-target";
 import { copy, ensureDir, pathExists, writeFile } from "../utils/fs";
 import { init as git_init } from "../utils/git";
-import { basename, dirname, extname, join } from "../utils/path";
-import { detectImportEncoding } from "./detect-encoding";
+import { basename, dirname, extname, isSamePath, join, resolve } from "../utils/path";
 import { fileURLToPath } from "node:url";
 
 const TEMPLATE_FILES = [
@@ -34,6 +38,7 @@ export interface InitOptions {
 	git: boolean;
 	configTemplates: boolean;
 	listAll?: boolean;
+	background?: boolean;
 }
 
 export async function initProject(options: InitOptions) {
@@ -45,7 +50,8 @@ export async function initProject(options: InitOptions) {
 		pkg: asPackage,
 		git,
 		configTemplates,
-		listAll
+		listAll,
+		background
 	} = options;
 
 	if (await pathExists(join(dir, "vbaproject.toml"))) {
@@ -58,6 +64,7 @@ export async function initProject(options: InitOptions) {
 	if (from && !(await pathExists(from))) {
 		throw new CliError(ErrorCode.FromNotFound, `The "from" document was not found at "${from}".`);
 	}
+	if (from) from = resolve(from);
 
 	name = name || (from ? basename(from, extname(from)) : basename(dir));
 
@@ -99,10 +106,13 @@ export async function initProject(options: InitOptions) {
 	const project = await init(name, dir, {
 		type: asPackage ? "package" : "project"
 	});
+	project.manifest.srcProperties = {
+		encoding: DEFAULT_SOURCE_ENCODING
+	};
 
 	// When importing from a workbook at the project root, default build-dir to "."
 	// so the built file is written alongside the source workbook
-	if (from && dirname(from) === dir) {
+	if (from && isSamePath(dirname(from), dir)) {
 		project.manifest.buildDir = ".";
 		project.paths.build = join(dir, ".");
 		project.paths.backup = join(dir, ".", ".backup");
@@ -113,12 +123,7 @@ export async function initProject(options: InitOptions) {
 	}
 	if (targetType) {
 		const dependencies: Manifest[] = [];
-		await addTarget(<TargetType>targetType, { project, dependencies }, { from });
-	}
-
-	// Auto-detect src-encoding when importing from an existing workbook
-	if (from) {
-		await detectSourceEncoding(project);
+		await addTarget(<TargetType>targetType, { project, dependencies }, { from, background });
 	}
 
 	// Write default wildcard [source.files] entries and [source] for new
@@ -130,6 +135,7 @@ export async function initProject(options: InitOptions) {
 	// produces garbled output.
 	if (!listAll && !from) {
 		project.manifest.srcProperties = {
+			...project.manifest.srcProperties,
 			subfolders: {
 				Objects: "Excel Objects",
 				Forms: "Forms",
@@ -143,6 +149,7 @@ export async function initProject(options: InitOptions) {
 			{ name: "Modules", path: "src/Modules/**/*.bas" },
 			{ name: "Classes", path: "src/Class Modules/**/*.cls" }
 		];
+		await declareExistingEncodings(project);
 	}
 
 	// Write as a fresh TOML file (not patched onto the existing manifest)
@@ -154,29 +161,20 @@ export async function initProject(options: InitOptions) {
 }
 
 /**
- * Auto-detect the source encoding for a project initialized from an
- * existing workbook.
- *
- * Important: this should be used right after the first export of the workbook to src,
- * before any source files are modified.
- *
- * If any source file contains non-ASCII characters,
- * the system codepage is used as the default. If jschardet confidently
- * identifies a different encoding (e.g. a Japanese workbook opened on
- * a Western European system), that encoding is used instead.
+ * The default wildcards also register files that were in the folder already.
+ * Declare their actual encoding, since reading them as UTF-8 could damage them.
  */
-async function detectSourceEncoding(project: import("../project").Project): Promise<void> {
-	const firstSource = project.manifest.src[0];
-	if (!firstSource) return;
+async function declareExistingEncodings(project: Project): Promise<void> {
+	const { manifest, paths } = project;
+	if (expandManifestSources(manifest.src, paths.dir).size === 0) return;
 
-	const encoding = await detectImportEncoding(join(project.paths.dir, firstSource.path));
-	if (!encoding) return;
+	delete manifest.srcProperties?.encoding;
+	try {
+		await declareSourceEncodings(project, []);
+	} catch (err) {
+		if (!(err instanceof CliError) || err.code !== ErrorCode.SourceEncodingUndetermined) throw err;
 
-	project.manifest.srcProperties = {
-		...project.manifest.srcProperties,
-		encoding
-	};
-	if (project.manifest.target) {
-		project.manifest.target.encoding = encoding;
+		// Without a declared encoding, build and extract stop instead of guessing
+		env.reporter.log(Message.SourceEncodingUndetermined, yellowBright(`WARN: ${err.message}`));
 	}
 }

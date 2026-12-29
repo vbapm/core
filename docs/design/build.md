@@ -52,14 +52,13 @@ Potential Errors:
 
 1. Create binary for target by zipping the given or blank target into a Workbook, Document, Presentation, etc. with no VBA project
 2. Create a `BuildGraph` from the projects src files and dependencies. The `BuildGraph` is a representation of the VBA project, including the project name, components, and references
-3. Transform the `BuildGraph` as needed. Currently, this entails normalizing line-endings, but in the future additional source transformations can occur
-4. Transpile the `BuildGraph` into target-compatible component files
-5. Build the target by applying the transpiled `BuildGraph` with the vbapm addin
+3. Stage the `BuildGraph` as target-compatible component files, normalizing line endings, escaping and wrapping comments, and encoding the code for the target
+4. Build the target by applying the staged `BuildGraph` with the vbapm addin
 
 Details:
 
 - `BuildGraph` checks for conflicting component names and reference versions to validate the VBA project
-- build/transform-build-graph converts all line-endings to `\r\n` for platform interoperability
+- build/stage-build-graph converts all line endings to `\r\n` in the staged component files, without modifying the source files. It warns about files with mixed line endings
 
 Potential Errors:
 

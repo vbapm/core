@@ -314,6 +314,8 @@ export async function loadManifest(dir: string): Promise<Manifest> {
 
 const SOURCE_FILES_HEADER = /^\[source\.files\]$/m;
 const LEGACY_SRC_HEADER = /^\[src\]$/m;
+/** `[source]` header, or `source` defined by an inline table or dotted keys. */
+const SOURCE_DEFINITION = /^[ \t]*(?:\[[ \t]*source[ \t]*\]|source[ \t]*[.=])/m;
 
 /**
  * Prepare an existing TOML string before patching so `[source.files]`
@@ -322,7 +324,9 @@ const LEGACY_SRC_HEADER = /^\[src\]$/m;
  * toml-patch preserves the section style of existing headers, so:
  * - legacy `[src]` headers are renamed to `[source.files]`, and
  * - an empty `[source.files]` header is seeded when files are about to be
- *   added but no source-files section exists yet.
+ *   added but no source-files section exists yet, and
+ * - an empty `[source]` header is seeded when properties such as `encoding`
+ *   are about to be added but no `source` section exists yet.
  */
 function prepareSourceFiles(existing: string, value: any): string {
 	const files = value["source"]?.files;
@@ -330,11 +334,17 @@ function prepareSourceFiles(existing: string, value: any): string {
 	if (!hasFiles) return existing;
 
 	if (LEGACY_SRC_HEADER.test(existing) && !SOURCE_FILES_HEADER.test(existing)) {
-		return existing.replace(LEGACY_SRC_HEADER, "[source.files]");
+		existing = existing.replace(LEGACY_SRC_HEADER, "[source.files]");
+	} else if (!SOURCE_FILES_HEADER.test(existing)) {
+		existing = existing.trimEnd() + "\n\n[source.files]\n";
 	}
 
-	if (!SOURCE_FILES_HEADER.test(existing)) {
-		return existing.trimEnd() + "\n\n[source.files]\n";
+	// Without a [source] header, toml-patch adds new properties as dotted keys
+	// (e.g. `source.encoding`) at the top of the file
+	const hasProperties = Object.keys(value["source"]).some(key => key !== "files");
+	if (hasProperties && !SOURCE_DEFINITION.test(existing)) {
+		const eol = existing.includes("\r\n") ? "\r\n" : "\n";
+		existing = existing.replace(SOURCE_FILES_HEADER, header => `[source]${eol}${eol}${header}`);
 	}
 
 	return existing;

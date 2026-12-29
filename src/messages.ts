@@ -29,5 +29,8 @@ export enum Message {
 
 	EncodingLossWarning = "encoding-loss-warning",
 	SourceNameMismatch = "source-name-mismatch",
+	MixedLineEndings = "mixed-line-endings",
+	SourceEncodingDeclared = "source-encoding-declared",
+	SourceEncodingUndetermined = "source-encoding-undetermined",
 	DeprecatedSrc = "deprecated-src"
 }

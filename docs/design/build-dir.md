@@ -65,16 +65,18 @@ join(project.paths.build, target.filename)
 
 ## Init from Workbook — Automatic Root Detection
 
-When running `vbapm init --from workbook.xlsm` and the workbook is at the project root (`dirname(from) === dir`), `build-dir` is automatically set to `"."`. This means the built file lands alongside the source workbook without manual configuration.
+When running `vbapm init --from workbook.xlsm` and the workbook is at the project root (given as a relative or absolute path), `build-dir` is automatically set to `"."`. This means the built file lands alongside the source workbook without manual configuration.
 
 ```ts
 // src/actions/init-project.ts
-if (from && dirname(from) === dir) {
+if (from && isSamePath(dirname(from), dir)) {
     project.manifest.buildDir = ".";
     project.paths.build = join(dir, ".");
     project.paths.backup = join(dir, ".", ".backup");
 }
 ```
+
+`addTarget()` normally copies the source workbook to the build directory. It skips the copy when the workbook is already there.
 
 ## Edge Cases
 

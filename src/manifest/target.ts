@@ -36,7 +36,7 @@ export interface Target {
 	encoding?: string;
 }
 
-const TARGET_TYPES = ["xlsx", "xlsm", "xlam"];
+export const TARGET_TYPES = ["xlsx", "xlsm", "xlam"];
 
 const EXAMPLE = `Example vbaproject.toml:
 
