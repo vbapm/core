@@ -32,7 +32,9 @@ async function formatComponent(component: Component): Promise<Component> {
 		.map(trim_trailing_whitespace ? trimTrailingWhitespace : passthrough)
 		.join(newLine);
 
-	component.code = insert_final_newline ? insertFinalNewline(transformedCode) : transformedCode;
+	component.code = insert_final_newline
+		? insertFinalNewline(transformedCode, newLine)
+		: transformedCode;
 
 	return component;
 }
@@ -53,9 +55,8 @@ function trimTrailingWhitespace(line: string): string {
 	return line.trimEnd();
 }
 
-function insertFinalNewline(code: string): string {
-	if (code[code.length - 1] !== "\n") code += "\n";
-	return code;
+function insertFinalNewline(code: string, newLine: string): string {
+	return code.endsWith(newLine) ? code : code + newLine;
 }
 
 function passthrough(line: string): string {

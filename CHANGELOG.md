@@ -18,12 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `vba extract` preserve stable Excel differential-format indexes during extraction and remap worksheet and table references. Use `--skip-dxf-index-normalization` to disable this normalization.
 - `vba extract` exports Power Query definitions as `.pq` files and registers their source mappings in `vbaproject.toml`.
 - `vba build` imports Power Query formulas from `.pq` source files, creating queries that are missing from the workbook and updating existing queries. `vba add <name>.pq` creates and registers a new Power Query source file.
+- `vba build` now accepts VBA source files with LF line endings, converting them to CRLF for the import without modifying the source files. Files with mixed line endings emit a warning.
 
 ### Changed
 - `vba init` and `vba new` now set `[source].encoding` to `"utf-8"`. If the folder already contains source files in another encoding, `vba init` declares that encoding instead. ([#178])
 - `vba extract` now sets `[source].encoding` when it is missing, based on the existing source files or to `"utf-8"` if they contain only ASCII, and declares the files that differ individually. It stops without changing any source file if an encoding cannot be determined. ([#178])
 
 ### Fixed
+- `vba extract` no longer adds a lone LF as the final newline of files with CRLF line endings.
 - `vba new` now honors `--background` and the `background` setting, and `vba test` now honors `--background`, which was ignored in favor of the setting.
 - `vba extract` now writes source files in their declared encoding instead of always using UTF-8. ([#178], [#168](https://github.com/vbapm/core/issues/168))
 - `vba init` now honors `--background` and the `background` setting, using a hidden Excel instance instead of the one the user has open. ([#167](https://github.com/vbapm/core/issues/167))

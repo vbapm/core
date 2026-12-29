@@ -551,6 +551,7 @@ End Function
 - **Close before rebuilding** — If a workbook is open in Excel, close it with `vba close --save` before running `vba build` again.
 - **Run from the project root** — Commands expect `vbaproject.toml` in the current directory, unless you use `--file` to target a specific workbook.
 - **Quote arguments with spaces** — Shell escaping is handled by vbapm, but wrap arguments containing spaces in quotes.
+- **Use consistent line endings** — `vba build` accepts VBA source files with CRLF or LF line endings and warns about files that mix them. `vba extract` writes CRLF by default. To keep your VBA sources in LF, set `end_of_line = lf` for `*.{bas,cls,frm}` in `.editorconfig`.
 
 ## Manifest (vbaproject.toml)
 
