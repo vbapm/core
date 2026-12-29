@@ -19,8 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `vba extract` exports Power Query definitions as `.pq` files and registers their source mappings in `vbaproject.toml`.
 - `vba build` imports Power Query formulas from `.pq` source files, creating queries that are missing from the workbook and updating existing queries. `vba add <name>.pq` creates and registers a new Power Query source file.
 
+### Changed
+- `vba init` and `vba new` now set `[source].encoding` to `"utf-8"`. If the folder already contains source files in another encoding, `vba init` declares that encoding instead. ([#178])
+- `vba extract` now sets `[source].encoding` when it is missing, based on the existing source files or to `"utf-8"` if they contain only ASCII, and declares the files that differ individually. It stops without changing any source file if an encoding cannot be determined. ([#178])
 
 ### Fixed
+- `vba extract` now writes source files in their declared encoding instead of always using UTF-8. ([#178], [#168](https://github.com/vbapm/core/issues/168))
 - `vba init` now honors `--background` and the `background` setting, using a hidden Excel instance instead of the one the user has open. ([#167](https://github.com/vbapm/core/issues/167))
 - `vba build` now fails with a clear error when a declared source or target encoding is not supported, instead of silently guessing the source encoding. ([#179])
 - `vba build` now prefers BOM-detected UTF-8/UTF-16 and valid multibyte UTF-8 over statistical codepage guesses when suggesting source encodings, preventing incorrect Windows-codepage suggestions. ([#179])
@@ -168,5 +172,6 @@ Note: The online registry remains the vba-blocks.com registry.
 [#64]: https://github.com/vbapm/core/pull/64
 [#98]: https://github.com/vbapm/core/pull/98
 [#164]: https://github.com/vbapm/core/pull/164
+[#178]: https://github.com/vbapm/core/pull/178
 [#179]: https://github.com/vbapm/core/pull/179
 [#176]: https://github.com/vbapm/core/pull/176

@@ -2,6 +2,7 @@ import dedent from "@timhall/dedent";
 import {
 	applyExtract,
 	classifyByPath,
+	declareSourceEncodings,
 	loadFromExport,
 	resolveSourceFiles,
 	resolveTargetPaths,
@@ -9,6 +10,7 @@ import {
 } from "../build";
 import { env } from "../env";
 import { CliError, ErrorCode } from "../errors";
+import { writeManifest } from "../manifest";
 import { Target } from "../manifest/target";
 import { Project } from "../project";
 import { copy, ensureDir, pathExists, readJson, remove } from "../utils/fs";
@@ -69,9 +71,16 @@ export async function exportTarget(
 
 	if (!xmlOnly) {
 		// Compare project and exported and apply changes to project
-		const sources = await resolveSourceFiles(project);
 		const exported_build_graph = await loadFromExport(staging);
 		const transformed_build_graph = await toSrc(exported_build_graph);
+
+		// Without a declared encoding, the files written below could end up in a
+		// different encoding than the existing ones
+		if (await declareSourceEncodings(project, transformed_build_graph.components)) {
+			await writeManifest(project.manifest, project.paths.dir);
+		}
+
+		const sources = await resolveSourceFiles(project);
 
 		// Exclude dependency-owned components from the export so they
 		// aren't treated as project files

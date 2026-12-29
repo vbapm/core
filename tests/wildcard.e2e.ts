@@ -19,7 +19,7 @@ describe("wildcard extract", () => {
 			// 2. Extract from wildcard
 			await execute(cwd, "extract --target xlsm");
 
-			// 3. Verify vbaproject.toml is unchanged (no individual entries added,
+			// 3. Verify vbaproject.toml only gains the encoding (no individual entries added,
 			//    wildcard patterns preserved, references intact)
 			const result = await readdir(cwd);
 			expect(result).toMatchSnapshot();
