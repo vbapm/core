@@ -129,6 +129,11 @@ could end up in a different encoding than the existing ones.
 3. Files that differ get their own `encoding` in `[source.files]` or `[dev-src]`. A
    file covered by a wildcard gets an individual entry, which takes precedence.
 
+`vba init` uses the same steps, without an export to compare with, for source files that
+are already in the folder and match its default wildcards. If an encoding cannot be
+determined, it shows a warning and leaves the encoding undeclared, so that build and
+extract ask for it.
+
 The thresholds are low because VBA source is mostly ASCII, which lowers jschardet's
 scores. On the multilingual fixtures and a set of short comments, wrong guesses
 scored up to 0.17 and all guesses from 0.25 were right. Western European text stays

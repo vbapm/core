@@ -1,10 +1,14 @@
 import dedent from "@timhall/dedent";
+import { yellowBright } from "@timhall/ansi-colors";
 import { env } from "../env";
 import { CliError, ErrorCode } from "../errors";
 import { Manifest, formatManifest, formatManifestToToml } from "../manifest";
 import { TargetType } from "../manifest/target";
-import { initProject as init } from "../project";
+import { Message } from "../messages";
+import { initProject as init, Project } from "../project";
+import { declareSourceEncodings } from "../build";
 import { DEFAULT_SOURCE_ENCODING } from "../build/encoding-sniffer";
+import { expandManifestSources } from "../build/load-from-project";
 import { addTarget } from "../targets/add-target";
 import { copy, ensureDir, pathExists, writeFile } from "../utils/fs";
 import { init as git_init } from "../utils/git";
@@ -145,6 +149,7 @@ export async function initProject(options: InitOptions) {
 			{ name: "Modules", path: "src/Modules/**/*.bas" },
 			{ name: "Classes", path: "src/Class Modules/**/*.cls" }
 		];
+		await declareExistingEncodings(project);
 	}
 
 	// Write as a fresh TOML file (not patched onto the existing manifest)
@@ -153,4 +158,23 @@ export async function initProject(options: InitOptions) {
 	// [source.files] entries stay on separate lines.
 	const toml = await formatManifestToToml(formatManifest(project.manifest, project.paths.dir));
 	await writeFile(join(project.paths.dir, "vbaproject.toml"), toml);
+}
+
+/**
+ * The default wildcards also register files that were in the folder already.
+ * Declare their actual encoding, since reading them as UTF-8 could damage them.
+ */
+async function declareExistingEncodings(project: Project): Promise<void> {
+	const { manifest, paths } = project;
+	if (expandManifestSources(manifest.src, paths.dir).size === 0) return;
+
+	delete manifest.srcProperties?.encoding;
+	try {
+		await declareSourceEncodings(project, []);
+	} catch (err) {
+		if (!(err instanceof CliError) || err.code !== ErrorCode.SourceEncodingUndetermined) throw err;
+
+		// Without a declared encoding, build and extract stop instead of guessing
+		env.reporter.log(Message.SourceEncodingUndetermined, yellowBright(`WARN: ${err.message}`));
+	}
 }
