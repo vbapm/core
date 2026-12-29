@@ -37,6 +37,7 @@ Classes = \\"src/Class Modules/**/*.cls\\"
 
 [source]
 subfolders = { Objects = \\"Excel Objects\\", Forms = \\"Forms\\", Modules = \\"Modules\\", Classes = \\"Class Modules\\" }
+encoding = \\"utf-8\\"
 
 [references.VBIDE]
 version = \\"5.3\\"
@@ -79,6 +80,9 @@ name = \\"conflict\\"
 version = \\"0.0.0\\"
 authors = [\\"Tim Hall\\"]
 target = { type = \\"xlsm\\", path = \\"targets/xlsm\\" }
+
+[source]
+encoding = \\"utf-8\\"
 
 [source.files]
 ThisWorkbook = \\"src/ThisWorkbook.cls\\"

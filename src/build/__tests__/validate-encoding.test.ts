@@ -4,7 +4,7 @@ import { dir } from "../../../tests/__fixtures__";
 import { join } from "../../utils/path";
 import { Target } from "../../manifest/target";
 import { importTarget } from "../../targets/build-target";
-import { writeFileSync, mkdirSync, rmSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
 import dedent from "@timhall/dedent";
 import jschardet from "jschardet";
 
@@ -143,6 +143,31 @@ describe("encoding validation", () => {
 		expect(detectAllSpy).not.toHaveBeenCalled();
 	});
 
+	test("non-ASCII without encoding → fails with jschardet suggestion", async () => {
+		const toml = `\
+[package]
+name = "non-ascii-no-enc"
+version = "1.0.0"
+authors = ["Test"]
+
+[src]
+JapaneseExample = "src/Module1.bas"
+`;
+
+		const srcPath = join(fixtureDir, "src", "Module1.bas");
+		const manifestPath = join(fixtureDir, "vbaproject.toml");
+		const srcContent = readFileSync(
+			join(dir, "multilingual", "cp932", "src", "JapaneseExample.bas")
+		);
+		writeFileSync(srcPath, srcContent);
+		writeFileSync(manifestPath, toml);
+
+		const { project, dependencies } = await setup(fixtureDir);
+		await expect(loadFromProject(project, dependencies)).rejects.toThrow(
+			/Suggested change:\s+\[source\]\s+encoding = "cp932"[\s\S]+Detection by jschardet/
+		);
+	});
+
 	test.each(explicitUtf16Cases)(
 		"BOM-less %s source with an explicit encoding is decoded correctly",
 		async (_name, encoding, sourceBuffer) => {
@@ -228,6 +253,97 @@ describe("encoding validation", () => {
 		expect(graph.components[0].details.sourceEncoding).toBe("cp932");
 	});
 
+	test("wildcard encoding overrides project-level encoding", async () => {
+		const toml = `\
+[package]
+name = "wildcard-encoding"
+version = "1.0.0"
+authors = ["Test"]
+
+[source]
+encoding = "cp1252"
+
+[src]
+JapaneseExample = { path = "src/**/*.bas", encoding = "cp932" }
+`;
+
+		const srcPath = join(fixtureDir, "src", "Module1.bas");
+		const manifestPath = join(fixtureDir, "vbaproject.toml");
+		const srcContent = readFileSync(
+			join(dir, "multilingual", "cp932", "src", "JapaneseExample.bas")
+		);
+		writeFileSync(srcPath, srcContent);
+		writeFileSync(manifestPath, toml);
+
+		const { project, dependencies } = await setup(fixtureDir);
+		const graph = await loadFromProject(project, dependencies);
+		expect(graph.components).toHaveLength(1);
+		expect(graph.components[0].details.sourceEncoding).toBe("cp932");
+		expect(graph.components[0].code).toContain("日本語");
+	});
+
+	test.each(["src/*.{bas,cls}", "src/*[0-9].bas"])(
+		"wildcard encoding override matches glob pattern %s",
+		async pattern => {
+			const toml = `\
+[package]
+name = "glob-wildcard-encoding"
+version = "1.0.0"
+authors = ["Test"]
+
+[source]
+encoding = "cp1252"
+
+[src]
+Modules = { path = "${pattern}", encoding = "cp932" }
+`;
+
+			const srcPath = join(fixtureDir, "src", "Module1.bas");
+			const manifestPath = join(fixtureDir, "vbaproject.toml");
+			const srcContent = readFileSync(
+				join(dir, "multilingual", "cp932", "src", "JapaneseExample.bas")
+			);
+			writeFileSync(srcPath, srcContent);
+			writeFileSync(manifestPath, toml);
+
+			const { project, dependencies } = await setup(fixtureDir);
+			const graph = await loadFromProject(project, dependencies);
+			expect(graph.components).toHaveLength(1);
+			expect(graph.components[0].details.sourceEncoding).toBe("cp932");
+			expect(graph.components[0].code).toContain("日本語");
+		}
+	);
+
+	test("exact source encoding takes priority over a matching wildcard", async () => {
+		const toml = `\
+[package]
+name = "exact-encoding"
+version = "1.0.0"
+authors = ["Test"]
+
+[source]
+encoding = "cp1252"
+
+[src]
+JapaneseExample = { path = "src/Module1.bas", encoding = "cp932" }
+Modules = { path = "src/**/*.bas", encoding = "cp1251" }
+`;
+
+		const srcPath = join(fixtureDir, "src", "Module1.bas");
+		const manifestPath = join(fixtureDir, "vbaproject.toml");
+		const srcContent = readFileSync(
+			join(dir, "multilingual", "cp932", "src", "JapaneseExample.bas")
+		);
+		writeFileSync(srcPath, srcContent);
+		writeFileSync(manifestPath, toml);
+
+		const { project, dependencies } = await setup(fixtureDir);
+		const graph = await loadFromProject(project, dependencies);
+		expect(graph.components).toHaveLength(1);
+		expect(graph.components[0].details.sourceEncoding).toBe("cp932");
+		expect(graph.components[0].code).toContain("日本語");
+	});
+
 	test.each([
 		["[source]", 'encoding = "cp1525"', 'Module1 = "src/Module1.bas"', '[source] of "bad-enc"'],
 		[
@@ -235,6 +351,18 @@ describe("encoding validation", () => {
 			'encoding = "cp1252"',
 			'Module1 = { path = "src/Module1.bas", encoding = "cp1525" }',
 			'[source.files] "Module1" of "bad-enc"'
+		],
+		[
+			"a wildcard matching no file",
+			'encoding = "cp1252"',
+			'Module1 = "src/Module1.bas"\nOther = { path = "other/**/*.bas", encoding = "cp1525" }',
+			'[source.files] "Other" of "bad-enc"'
+		],
+		[
+			"[dev-src]",
+			'encoding = "cp1252"',
+			'Module1 = "src/Module1.bas"\n\n[dev-src]\nTests = { path = "src/Tests.bas", encoding = "cp1525" }',
+			'[dev-src] "Tests" of "bad-enc"'
 		]
 	])(
 		"unsupported encoding label in %s → fails even for ASCII sources",

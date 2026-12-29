@@ -54,6 +54,9 @@ export enum Codepage {
 	UTF8 = 65001
 }
 
+/** Encoding of source files when neither the manifest nor the existing files decide otherwise. */
+export const DEFAULT_SOURCE_ENCODING = "utf-8";
+
 export type SniffedEncoding = "utf8" | "utf16le" | "utf16be" | "unknown";
 
 export interface SniffResult {
@@ -102,7 +105,10 @@ export function resolveDeclaredCodepage(label: string | undefined, location: str
 	if (codepage !== Codepage.Unknown) return codepage;
 
 	const supported = Object.values(CODEPAGE_LABELS)
-		.map(name => (name === "strict-ascii" ? "ascii" : name))
+		.flatMap(name => {
+			if (name === "strict-ascii") return ["ascii"];
+			return name === "utf-8" ? ["utf-8", "utf-8-bom"] : [name];
+		})
 		.join(", ");
 	throw new CliError(
 		ErrorCode.BuildInvalid,
@@ -147,6 +153,8 @@ for (const [cp, label] of Object.entries(CODEPAGE_LABELS)) {
 	LABEL_TO_CODEPAGE[short] = Number(cp) as Codepage;
 }
 LABEL_TO_CODEPAGE["utf8"] = Codepage.UTF8;
+LABEL_TO_CODEPAGE["utf-8-bom"] = Codepage.UTF8;
+LABEL_TO_CODEPAGE["utf8-bom"] = Codepage.UTF8;
 LABEL_TO_CODEPAGE["utf16le"] = Codepage.UTF16LE;
 LABEL_TO_CODEPAGE["utf16be"] = Codepage.UTF16BE;
 LABEL_TO_CODEPAGE["ascii"] = Codepage.Ascii;
