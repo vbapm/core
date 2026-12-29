@@ -25,8 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - `vba extract` now writes source files in their declared encoding instead of always using UTF-8. ([#178], [#168](https://github.com/vbapm/core/issues/168))
+- `vba init` now honors `--background` and the `background` setting, using a hidden Excel instance instead of the one the user has open. ([#167](https://github.com/vbapm/core/issues/167))
 - `vba build` now fails with a clear error when a declared source or target encoding is not supported, instead of silently guessing the source encoding. ([#179])
 - `vba build` now prefers BOM-detected UTF-8/UTF-16 and valid multibyte UTF-8 over statistical codepage guesses when suggesting source encodings, preventing incorrect Windows-codepage suggestions. ([#179])
+- `vba init --from` now sets `build-dir = "."` when the workbook at the project root is given as a relative path, and no longer fails by copying that workbook onto itself.
+- `vba init` now rejects positional arguments, which were silently ignored, and suggests the matching option (e.g. `--from "Book.xlsx"`).
 - `vba build` and `vba extract` now preserve non-ASCII comment characters and literal HTML entities across round-trips. ([#176])
 - `vba config --global <key> <value>` now saves the requested setting instead of consuming the key as an option value. ([#166](https://github.com/vbapm/core/issues/166))
 - `vba extract` now handles a missing target directory by treating the previous worksheet-selection baseline as empty. ([#165](https://github.com/vbapm/core/issues/165))

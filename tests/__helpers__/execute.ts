@@ -73,7 +73,7 @@ const keepTmp = /^(1|true|yes)$/i.test(process.env.KEEP_E2E_TMP || "");
 // To enable verbose logging of executed commands and their output, set the environment variable `E2E_VERBOSE` to `1`, `true`, or `yes`.
 const hasVerboseArg = process.argv.some(arg => arg === "--verbose" || arg === "-v");
 const isVerbose = /^(1|true|yes)$/i.test(process.env.E2E_VERBOSE || "") || hasVerboseArg;
-const backgroundCommands = new Set(["build", "update", "export", "extract", "test"]);
+const backgroundCommands = new Set(["init", "build", "update", "export", "extract", "test"]);
 
 function getE2EBackground(): boolean | undefined {
 	const value = process.env.E2E_BACKGROUND;
