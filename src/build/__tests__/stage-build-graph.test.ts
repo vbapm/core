@@ -223,7 +223,7 @@ describe("line endings", () => {
 	const lf = lines.join("\n");
 	const cr = lines.join("\r");
 	// Only the first line ending is CRLF
-	const mixed = lf.replace("\n", "\r\n");
+	const mixed = `${lines[0]}\r\n${lines.slice(1).join("\n")}`;
 
 	let log: jest.SpyInstance;
 
