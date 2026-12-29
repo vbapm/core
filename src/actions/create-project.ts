@@ -12,6 +12,7 @@ export interface CreateOptions {
 	pkg: boolean;
 	git: boolean;
 	configTemplates: boolean;
+	background?: boolean;
 }
 
 export async function createProject(options: CreateOptions) {
@@ -26,7 +27,7 @@ export async function createProject(options: CreateOptions) {
 		);
 	}
 
-	let { name, target, from, pkg, git, configTemplates } = options;
+	let { name, target, from, pkg, git, configTemplates, background } = options;
 
 	// Load target from extension (if given)
 	if (!target && !from && name.includes(".")) {
@@ -56,5 +57,5 @@ export async function createProject(options: CreateOptions) {
 	}
 
 	await ensureDir(dir);
-	await initProject({ name, dir, target, from, pkg, git, configTemplates });
+	await initProject({ name, dir, target, from, pkg, git, configTemplates, background });
 }

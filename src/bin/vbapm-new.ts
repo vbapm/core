@@ -1,6 +1,7 @@
 import dedent from "@timhall/dedent";
 import { Args } from "mri";
 import { createProject } from "../actions/create-project";
+import { resolveBackgroundMode } from "../config";
 
 const help = dedent`
   Create a new project / package in a new directory
@@ -12,6 +13,7 @@ const help = dedent`
     --target=TYPE           Add target of type TYPE to project (e.g. xlsm)
     --from=PATH             Create target and src from workbook/document
     --package               Create as package
+    --background            Use a hidden Excel instance (Windows only)
     --no-git                Skip initializing git repository
     --no-conf               Skip copying .gitignore, .gitattributes, .editorconfig
 
@@ -33,6 +35,8 @@ export default async function (args: Args) {
 	const pkg = !!args.package;
 	const git = "git" in args ? <boolean>args.git : true;
 	const configTemplates = "conf" in args ? <boolean>args.conf : true;
+	const background =
+		typeof args.background === "boolean" ? args.background : await resolveBackgroundMode();
 
-	await createProject({ name, target, from, pkg, git, configTemplates });
+	await createProject({ name, target, from, pkg, git, configTemplates, background });
 }

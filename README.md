@@ -184,6 +184,12 @@ vba new project-name.xlsm --no-git
 vba new project-name.xlsm --no-conf
 ```
 
+On Windows, use `--background` to create or import the workbook in a hidden Excel instance instead of the one you have open:
+
+```txt
+vba new project-name.xlsm --background
+```
+
 ### `init`
 
 Create a blank/generated vbapm project in the current folder
