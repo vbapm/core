@@ -50,9 +50,13 @@ export async function getLocalConfigFile(dir = env.cwd): Promise<string | undefi
 		if (await pathExists(candidate)) return join(current, "vbapm.toml");
 
 		const parent = dirname(current);
-		if (parent === current) return undefined;
+		if (parent === current) break;
 		current = parent;
 	}
+
+	// No project yet (e.g. before "vbapm init"): use settings saved in the directory itself
+	const file = join(dir, "vbapm.toml");
+	return (await pathExists(file)) ? file : undefined;
 }
 
 export async function loadToolSettings(options: ToolSettingsOptions = {}): Promise<ToolSettings> {
