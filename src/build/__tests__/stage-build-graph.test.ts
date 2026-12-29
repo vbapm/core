@@ -271,6 +271,18 @@ describe("line endings", () => {
 		expect(staged.split("\r\n").length).toBeGreaterThan(lines.length);
 	});
 
+	test.each([
+		["LF", "\n"],
+		["CRLF", "\r\n"]
+	])("wraps an unterminated final comment with CRLF in %s source", async (_name, newLine) => {
+		const code = ['Attribute VB_Name = "LineEndings"', longComment].join(newLine);
+		const staged = (await stage(code)).toString("latin1");
+
+		expect(staged.split("\r\n").length).toBeGreaterThan(2);
+		expect(staged.replace(/\r\n/g, "")).not.toMatch(/[\r\n]/);
+		expect(staged).not.toMatch(/[\r\n]$/);
+	});
+
 	test("warns once for a file with mixed line endings", async () => {
 		await stage(mixed, Codepage.Windows932, "src/LineEndings.bas");
 

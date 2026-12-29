@@ -30,11 +30,12 @@ export async function stageBuildGraph(
 
 	const components = await parallel(graph.components, async component => {
 		const path = join(staging, component.filename);
-		// Normalize first: comment wrapping reuses each line's existing ending.
+		// Normalize first: comment wrapping reuses each line's existing ending,
+		// or CRLF for a final comment that has none.
 		const stagedText = normalizeLineEndings(component).replace(
 			/^([ \t]*')([^\r\n]*)(\r\n|\r|\n|$)/gm,
 			(_line, prefix: string, comment: string, lineEnding: string) =>
-				`${wrapVbaComment(prefix, escapeHtmlEntities(comment), lineEnding, component.name)}${lineEnding}`
+				`${wrapVbaComment(prefix, escapeHtmlEntities(comment), lineEnding || "\r\n", component.name)}${lineEnding}`
 		);
 
 		const encoded = iconv.encode(stagedText, targetLabel, {

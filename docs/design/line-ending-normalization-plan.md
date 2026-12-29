@@ -38,7 +38,8 @@ const source = component.code.replace(LONE_LINE_ENDING, "\r\n");
 ```
 
 - Run it before comment wrapping, which reuses each line's existing ending for
-  the continuation lines it inserts.
+  the continuation lines it inserts. A final comment without a line ending uses
+  CRLF.
 - Use the result for both the comment transformation and the text given to
   `createNamedHtmlEntityHandler`. Leave `component.code` unchanged.
 - This covers project sources, development sources and dependencies.
