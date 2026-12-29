@@ -12,11 +12,13 @@ export interface AddOptions {
 	from?: string;
 	name?: string;
 	path?: string;
+	/** If true, use a hidden Excel instance instead of the user's running one. */
+	background?: boolean;
 }
 
 export async function addTarget(type: TargetType, info: ProjectInfo, options: AddOptions = {}) {
 	const { project } = info;
-	let { from, name = project.manifest.name, path = "target" } = options;
+	let { from, name = project.manifest.name, path = "target", background } = options;
 
 	if (project.manifest.target) {
 		throw new CliError(
@@ -51,7 +53,7 @@ export async function addTarget(type: TargetType, info: ProjectInfo, options: Ad
 			await ensureDir(target.path);
 			const built = join(project.paths.build, target.filename);
 			if (!isSamePath(from, built)) await copy(from, built);
-			await exportTo(project, target, staging);
+			await exportTo(project, target, staging, { background });
 			await exportTarget(target, info, staging);
 		} else {
 			// For standard add-target, don't want to remove any existing src
@@ -65,13 +67,13 @@ export async function addTarget(type: TargetType, info: ProjectInfo, options: Ad
 				filename: `${sanitize(name)}.${type}`
 			};
 
-			await createDocument(project, target);
+			await createDocument(project, target, { background });
 
 			const extracted = await extractTarget(project, target, staging);
 			await remove(target.path);
 			await copy(extracted, target.path);
 
-			await buildTarget(target, info);
+			await buildTarget(target, info, { background });
 		}
 
 		await writeManifest(project.manifest, project.paths.dir);

@@ -213,6 +213,12 @@ vba init --target xlsm --no-git
 vba init --target xlsm --no-conf
 ```
 
+Use `--background` to create or import the workbook in a hidden Excel instance instead of the one you have open:
+
+```txt
+vba init --from existing.xlsm --background
+```
+
 ### `add`
 
 Create a new source file in `src/` and register it in `vbaproject.toml`.

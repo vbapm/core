@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ### Fixed
+- `vba init` now honors `--background` and the `background` setting, using a hidden Excel instance instead of the one the user has open. ([#167](https://github.com/vbapm/core/issues/167))
 - `vba build` now fails with a clear error when a declared source or target encoding is not supported, instead of silently guessing the source encoding. ([#179])
 - `vba build` now prefers BOM-detected UTF-8/UTF-16 and valid multibyte UTF-8 over statistical codepage guesses when suggesting source encodings, preventing incorrect Windows-codepage suggestions. ([#179])
 - `vba init --from` now sets `build-dir = "."` when the workbook at the project root is given as a relative path, and no longer fails by copying that workbook onto itself.

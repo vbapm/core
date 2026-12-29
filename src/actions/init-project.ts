@@ -34,6 +34,7 @@ export interface InitOptions {
 	git: boolean;
 	configTemplates: boolean;
 	listAll?: boolean;
+	background?: boolean;
 }
 
 export async function initProject(options: InitOptions) {
@@ -45,7 +46,8 @@ export async function initProject(options: InitOptions) {
 		pkg: asPackage,
 		git,
 		configTemplates,
-		listAll
+		listAll,
+		background
 	} = options;
 
 	if (await pathExists(join(dir, "vbaproject.toml"))) {
@@ -114,7 +116,7 @@ export async function initProject(options: InitOptions) {
 	}
 	if (targetType) {
 		const dependencies: Manifest[] = [];
-		await addTarget(<TargetType>targetType, { project, dependencies }, { from });
+		await addTarget(<TargetType>targetType, { project, dependencies }, { from, background });
 	}
 
 	// Auto-detect src-encoding when importing from an existing workbook

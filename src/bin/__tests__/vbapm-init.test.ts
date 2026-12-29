@@ -5,6 +5,11 @@ import { parseCliArgs } from "../parse-args";
 // Never initialize a real project (or launch Excel) if an argument is accepted
 await jest.unstable_mockModule("../../actions/init-project", () => ({ initProject: jest.fn() }));
 
+await jest.unstable_mockModule("../../config", () => ({
+	resolveBackgroundMode: jest.fn(async () => true)
+}));
+
+const { initProject } = await import("../../actions/init-project");
 const { default: initCommand } = await import("../vbapm-init");
 
 async function initError(...argv: string[]) {
@@ -36,4 +41,18 @@ test("omits the suggestion when no option matches", async () => {
 
 	expect(error.message).toContain("Positional arguments aren't supported");
 	expect(error.message).not.toContain("Did you mean");
+});
+
+test.each([
+	["--background", true],
+	["--background=false", false],
+	[undefined, true] // from settings
+])("resolves background mode with %s", async (flag, background) => {
+	const argv = ["init", "--target", "xlam", ...(flag ? [flag] : [])];
+	const args = parseCliArgs(argv);
+	args._.shift();
+
+	await initCommand(args);
+
+	expect(initProject).toHaveBeenLastCalledWith(expect.objectContaining({ background }));
 });

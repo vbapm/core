@@ -1,6 +1,7 @@
 import dedent from "@timhall/dedent";
 import { Args } from "mri";
 import { initProject } from "../actions/init-project";
+import { resolveBackgroundMode } from "../config";
 import { CliError, ErrorCode } from "../errors";
 import { TARGET_TYPES } from "../manifest/target";
 import { extname } from "../utils/path";
@@ -17,6 +18,7 @@ const help = dedent`
     --from=PATH             Create target and src from workbook/document
     --name=NAME             Set project name (default = --from or directory name)
     --package               Initialize as package
+    --background            Use a hidden Excel instance
     --no-git                Skip initializing git repository
     --no-conf               Skip copying .gitignore, .gitattributes, .editorconfig
 
@@ -41,8 +43,10 @@ export default async function (args: Args) {
 	const pkg = !!args.package;
 	const git = "git" in args ? <boolean>args.git : true;
 	const configTemplates = "conf" in args ? <boolean>args.conf : true;
+	const background =
+		typeof args.background === "boolean" ? args.background : await resolveBackgroundMode();
 
-	await initProject({ target, from, name, pkg, git, configTemplates });
+	await initProject({ target, from, name, pkg, git, configTemplates, background });
 }
 
 function unexpectedArgumentMessage(args: Args): string {
