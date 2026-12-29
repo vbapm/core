@@ -332,7 +332,7 @@ function swap16Bytes(buffer: Buffer): Buffer {
  *          `"ascii-only"` — valid UTF-8, all bytes < 0x80
  *          `"invalid"`     — not valid UTF-8
  */
-function checkUtf8(buffer: Buffer): "multi-byte" | "ascii-only" | "invalid" {
+export function checkUtf8(buffer: Buffer): "multi-byte" | "ascii-only" | "invalid" {
 	let hasMultiByte = false;
 	let i = 0;
 	while (i < buffer.length) {

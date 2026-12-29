@@ -6,6 +6,7 @@ import { Target } from "../../manifest/target";
 import { importTarget } from "../../targets/build-target";
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
 import dedent from "@timhall/dedent";
+import * as iconv from "iconv-lite";
 import jschardet from "jschardet";
 
 afterEach(() => {
@@ -216,7 +217,7 @@ JapaneseExample = "src/Module1.bas"
 
 		const srcContent =
 			'Attribute VB_Name = "Module1"\n\' Déjà vu – naïve façade\nPublic Sub Hello()\n  MsgBox "é"  \' café\nEnd Sub\n';
-		writeFileSync(srcPath, srcContent);
+		writeFileSync(srcPath, iconv.encode(srcContent, "cp1252"));
 		writeFileSync(manifestPath, toml);
 
 		const { project, dependencies } = await setup(fixtureDir);
@@ -244,7 +245,7 @@ JapaneseExample = "src/Module1.bas"
 		// Japanese characters (CP932)
 		const srcContent =
 			'Attribute VB_Name = "Module1"\n\' 日本語テスト\nPublic Sub Hello()\n  MsgBox "こんにちは"\nEnd Sub\n';
-		writeFileSync(srcPath, srcContent);
+		writeFileSync(srcPath, iconv.encode(srcContent, "cp932"));
 		writeFileSync(manifestPath, toml);
 
 		const { project, dependencies } = await setup(fixtureDir);

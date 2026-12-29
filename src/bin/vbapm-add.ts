@@ -34,6 +34,7 @@ export default async function (args: Args) {
 	if (result.isNew) {
 		console.log(`Created ${result.path}`);
 	} else {
-		console.log(`Registered existing file ${result.path}`);
+		const encoding = result.encoding ? ` with encoding "${result.encoding}"` : "";
+		console.log(`Registered existing file ${result.path}${encoding}`);
 	}
 }

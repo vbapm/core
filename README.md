@@ -664,6 +664,17 @@ subfolders = { Modules = "Modules", Forms = "Forms", Classes = "Classes" }
 | `sort` | — | Enforce ordering in the `[source.files]` section. Options: `by-types` (group by component type), `alphabetical` (sort by name). |
 | `include-empty-objects` | `true` | When `false`, blank document objects (ThisWorkbook, sheet modules) are skipped during export. |
 
+**Encoding check:** `vba build` stops if a source file is not saved in its declared encoding, which can happen when an editor or a coding agent converts it. The error lists the files and suggests how to fix them.
+
+A correct file can occasionally look like it is in another encoding, for example code that repairs garbled text such as `Ã©`. After checking the file, set `verify-encoding = false` on its entry:
+
+```toml
+[source.files]
+RepairText = { path = "src/RepairText.bas", encoding = "windows-1252", verify-encoding = false }
+```
+
+The build still stops if the file contains bytes that are not valid in its declared encoding, since characters would be lost.
+
 **Importing and exporting by hand:** `vba build` and `vba extract` convert between the source encoding and the one Excel uses, so no extra steps are needed. **File > Import File** and **File > Export File** in the VBA editor don't: they always use the local Windows codepage. If you use them on UTF-8 source files, characters such as `é` will be garbled.
 
 If you need to use them regularly, set `encoding` to your local codepage (for example, `"windows-1252"` for Western European languages) and convert any non-ASCII source files to it. Make sure your editor opens and saves the files in that encoding too.

@@ -1,6 +1,7 @@
 # Plan: verify the declared source encoding
 
-Status: not started. To be implemented in its own branch.
+Status: implemented in `src/build/verify-encoding.ts` and
+`src/build/report-encoding-problems.ts`.
 
 ## Goal
 
@@ -21,7 +22,7 @@ The declaration and the file can stop matching in three ways:
 `vba init` and `vba extract` already detect the encoding of existing files when they
 declare one, but nothing checks the files after that.
 
-## What happens today
+## What happened before
 
 The build checks that the declared *label* is supported (`validateDeclaredEncodings`).
 It does not check the *content*: `validateEncoding` skips every file with a declared
@@ -50,9 +51,9 @@ ASCII bytes passes immediately, unless UTF-16 is declared.
 | 2 | UTF-16 | No BOM and no zero bytes | Error |
 | 3 | `ascii` | A byte from `0x80` | Error |
 | 4 | UTF-8 | Invalid UTF-8 | Error |
-| 5 | Windows codepage | A byte that the codepage does not assign | Error |
-| 6 | Windows codepage | The whole file is valid UTF-8 with multi-byte characters | Error |
-| 7 | Windows codepage | Some lines are valid multi-byte UTF-8, others are not | Error, "mixed encodings" |
+| 5 | Windows codepage | A byte that the codepage does not assign | Error, or warning for the local codepage |
+| 6 | Windows codepage | The whole file is valid UTF-8 with multi-byte characters | Error if plausible, otherwise warning |
+| 7 | UTF-8 or Windows codepage | Some lines are plausible UTF-8, others are not valid UTF-8 | Error, "mixed encodings" |
 | 8 | Any | Contains `EF BF BD`, the UTF-8 form of `�` | See below |
 
 Notes:
@@ -61,7 +62,9 @@ Notes:
 - **Check 5:** encoding the text again and comparing the bytes is not enough. iconv-lite
   decodes the unassigned byte `0x81` in `windows-1252` to U+0081 and encodes it back to
   the same byte. Look for U+0080–U+009F and U+FFFD, as `canDecode` does in
-  `infer-source-encodings.ts`.
+  `infer-source-encodings.ts`. If the declared codepage is the local one, such bytes
+  reach Excel unchanged, so the build still works. This can happen when a workbook from
+  another region is extracted on this machine, and is only a warning.
 - **Check 7:** this happens when a tool appends UTF-8 text to a file without converting
   the rest.
 - **Check 8:** a tool read the file in the wrong encoding and saved it, so the original
@@ -72,27 +75,63 @@ Notes:
 
 ### False positives
 
-Checks 6 and 7 rely on Windows codepage text rarely being valid UTF-8.
+Text in a Windows codepage can be valid UTF-8 by accident, even in single-byte codepages:
 
-- **Single-byte codepages (874 and 1250–1258):** the text would have to contain
-  sequences such as `Ã©`. That is only likely in code that repairs garbled text. Such a
-  file can be saved and declared as UTF-8.
-- **Double-byte codepages:** short text can be ambiguous. Taken alone, 1,920 of the
-  21,791 double-byte characters in codepage 936 are also valid UTF-8, as are 1,027 of
-  17,048 in 949 and 837 of 13,503 in 950. In 932 there are none, but pairs of half-width
-  katakana such as `ﾃｱ` are. For these codepages, only report an error if the file
-  contains a UTF-8 sequence of three or four bytes. Otherwise, show a warning.
+| Codepage | Text | Read as UTF-8 |
+|---|---|---|
+| 1252 | `É` and a non-breaking space, as in `VALIDÉ : oui` | `ɠ` |
+| 874 | `แบบ` | `Ẻ` |
+| 932 | `ﾃｱ` | `ñ` |
+| 936 | `模`, `位`, `小` | `ģ`, `λ`, `С` |
+| 949 | `표` | `ǥ` |
 
-Test the double-byte rule on the multilingual fixtures and on short comments before
-settling on it. `sniffEncoding` has the same ambiguity when `vba extract` infers an
-undeclared encoding.
+Double-byte codepages are the most exposed. Taken alone, 1,920 of the 21,791 double-byte
+characters in codepage 936 are also valid UTF-8, as are 1,027 of 17,048 in 949 and 837 of
+13,503 in 950.
+
+Being valid UTF-8 is therefore not enough for an error. The text must also be plausible,
+with at least one of these:
+
+- a character outside the Basic Multilingual Plane, such as an emoji
+- punctuation or a symbol from U+2000 to U+27BF
+- a character that the declared codepage has too, such as `é` for `windows-1252`
+- for single-byte codepages, two non-ASCII characters in a row
+
+For double-byte codepages, only characters of three or four bytes in UTF-8 count.
+
+If the whole file is valid but not plausible UTF-8, check 6 shows a warning. Check 7 ignores
+such lines.
+
+A few very short texts are still rejected by mistake, such as `MANHÃ…` in `windows-1252` or
+`С…` in `windows-1251`, if a line has no other non-ASCII text. Saving and
+declaring the file as UTF-8 solves this, as does the override below.
+
+### Override
+
+`verify-encoding = false` on the entry of a file accepts its content, for a correct file that
+looks like another encoding:
+
+```toml
+[source.files]
+RepairText = { path = "src/RepairText.bas", encoding = "windows-1252", verify-encoding = false }
+```
+
+- It only hides guesses, where the content is also valid in the declared encoding. Content
+  that would lose characters is still rejected.
+- It can be set on an individual entry or a wildcard, with the same precedence as `encoding`.
+  Under `[source]`, it is rejected, since it would be easy to turn off the check for good.
+- Warnings about uncertain cases mention it, but errors do not. Otherwise, a tool that has just
+  broken a file could make the build pass without repairing it.
+
+`sniffEncoding` does not make this distinction when `vba extract` infers an undeclared
+encoding, so a file whose only non-ASCII text is `位` is declared as UTF-8.
 
 ### What cannot be detected
 
 A file in one single-byte codepage that is declared as another, such as cp1250 text
 declared as `windows-1252`, usually contains only valid bytes. jschardet scores are too
 low for VBA source to prove such a mistake (see
-[source-target-encoding.md](../design/source-target-encoding.md)). At most, show a
+[source-target-encoding.md](../design/source-target-encoding.md)). The build only shows a
 warning when a score reaches `TRUSTED_CONFIDENCE` for another codepage.
 
 ## Error message

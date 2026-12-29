@@ -8,7 +8,7 @@ import { Message } from "../messages";
 import { initProject as init, Project } from "../project";
 import { declareSourceEncodings } from "../build";
 import { DEFAULT_SOURCE_ENCODING } from "../build/encoding-sniffer";
-import { expandManifestSources } from "../build/load-from-project";
+import { expandManifestSources } from "../build/expand-manifest-sources";
 import { addTarget } from "../targets/add-target";
 import { copy, ensureDir, pathExists, writeFile } from "../utils/fs";
 import { init as git_init } from "../utils/git";

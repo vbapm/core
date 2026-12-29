@@ -110,11 +110,13 @@ export class Component {
 	 *   when loading files just exported by VBA), or {@link Codepage.Unknown}
 	 *   to auto-detect via sniffing.
 	 * @param details - Optional binary path for .frx companions.
+	 * @param onRead - Called with the content of the file before it is decoded.
 	 */
 	static async load(
 		path: string,
 		codepage: Codepage,
-		details: { binary_path?: string } = {}
+		details: { binary_path?: string } = {},
+		onRead?: (data: Buffer) => void
 	): Promise<Component> {
 		const { binary_path } = details;
 
@@ -127,6 +129,7 @@ export class Component {
 		}
 
 		const code = await readFile(path);
+		onRead?.(code);
 		const binaryPath = binary_path || (type === "form" && findBinaryPath(code));
 		const resolvedBinaryPath =
 			binaryPath && (binary_path ? binaryPath : join(dirname(path), binaryPath));

@@ -1,9 +1,14 @@
 import dedent from "@timhall/dedent";
+import { yellowBright } from "@timhall/ansi-colors";
+import { codepageToLabel, getSystemCodepage } from "../build/encoding-sniffer";
+import { describeEncodingProblem } from "../build/report-encoding-problems";
+import { verifyEncoding } from "../build/verify-encoding";
 import { env } from "../env";
 import { CliError, ErrorCode } from "../errors";
-import { loadManifest, writeManifest } from "../manifest";
-import { Source } from "../manifest/source";
-import { ensureDir, pathExists, writeFile } from "../utils/fs";
+import { loadManifest, Manifest, writeManifest } from "../manifest";
+import { resolveSourceEncoding, shouldVerifyEncoding, Source } from "../manifest/source";
+import { Message } from "../messages";
+import { ensureDir, pathExists, readFile, writeFile } from "../utils/fs";
 import { basename, dirname, extname, join } from "../utils/path";
 
 const typeToExtension: { [type: string]: ".bas" | ".cls" } = {
@@ -27,6 +32,8 @@ export interface AddSourceOptions {
 export interface AddSourceResult {
 	path: string;
 	isNew: boolean;
+	/** Encoding written to the entry because the file differs from the declared one. */
+	encoding?: string;
 }
 
 export async function addSource(options: AddSourceOptions): Promise<AddSourceResult> {
@@ -91,11 +98,61 @@ export async function addSource(options: AddSourceOptions): Promise<AddSourceRes
 		name: componentName,
 		path
 	};
+	if (fileExists && extension !== ".pq") {
+		const encoding = await findDifferentEncoding(source, section, manifest, root);
+		if (encoding) source.encoding = encoding;
+	}
 	section.push(source);
 
 	await writeManifest(manifest, root);
 
-	return { path, isNew: !fileExists };
+	return {
+		path,
+		isNew: !fileExists,
+		...(source.encoding ? { encoding: source.encoding } : {})
+	};
+}
+
+/**
+ * Get the encoding of an existing file if it is not in the encoding that is declared
+ * for it, so that it can be declared individually.
+ *
+ * @throws {CliError} If the file differs but its encoding cannot be determined.
+ */
+async function findDifferentEncoding(
+	source: Source,
+	section: Source[],
+	manifest: Manifest,
+	root: string
+): Promise<string | undefined> {
+	const declared = resolveSourceEncoding(
+		section,
+		source.path,
+		root,
+		manifest.srcProperties?.encoding
+	);
+	// Without a declared encoding, build and extract determine it or ask for it
+	if (!declared) return;
+
+	const local = codepageToLabel(getSystemCodepage());
+	const problem = verifyEncoding(await readFile(source.path), declared, local);
+	if (!problem) return;
+	if (problem.isGuess && !shouldVerifyEncoding(section, source.path, root)) return;
+
+	const { actual, reason, severity } = problem;
+	if (severity === "error" && reason === "mismatch" && actual) return actual.label;
+
+	const message =
+		`"${source.path}" ${severity === "error" ? "does" : "may"} not match ` +
+		`the encoding declared for it, "${declared}":\n\n  ` +
+		describeEncodingProblem(problem, declared).join("\n  ");
+	if (severity === "error") {
+		throw new CliError(
+			ErrorCode.SourceEncodingMismatch,
+			`${message}\n\nThe file was not added to vbaproject.toml.`
+		);
+	}
+	env.reporter.log(Message.SourceEncodingMismatch, yellowBright(`WARN: ${message}`));
 }
 
 function getExtension(name: string, type?: string): SourceExtension {

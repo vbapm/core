@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `vba build` imports Power Query formulas from `.pq` source files, creating queries that are missing from the workbook and updating existing queries. `vba add <name>.pq` creates and registers a new Power Query source file.
 
 ### Changed
+- `vba build` now stops when the content of a source file does not match its declared encoding, and suggests how to fix it. Uncertain cases and files of dependencies only show a warning. Set `verify-encoding = false` on the entry of a file that is correct but looks like another encoding.
+- `vba add` now declares the encoding of an existing file individually if it differs from the one declared for the project.
 - `vba init` and `vba new` now set `[source].encoding` to `"utf-8"`. If the folder already contains source files in another encoding, `vba init` declares that encoding instead. ([#178])
 - `vba extract` now sets `[source].encoding` when it is missing, based on the existing source files or to `"utf-8"` if they contain only ASCII, and declares the files that differ individually. It stops without changing any source file if an encoding cannot be determined. ([#178])
 
