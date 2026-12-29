@@ -21,8 +21,11 @@ const testsModule = [
 
 jest.setTimeout(180000);
 
+// Background mode is Windows-only
+const windowsTest = process.platform === "win32" ? test : test.skip;
+
 describe("test", () => {
-	test("runs tests in a hidden Excel instance with --background", async () => {
+	windowsTest("runs tests in a hidden Excel instance with --background", async () => {
 		await tmp("test-background", async cwd => {
 			await execute(cwd, "new test-background.xlsm --no-git --background");
 
