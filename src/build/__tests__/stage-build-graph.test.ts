@@ -295,9 +295,20 @@ describe("line endings", () => {
 		);
 	});
 
+	test("warns for a file mixing lone CR and LF line endings", async () => {
+		await stage(`${lines[0]}\r${lines.slice(1).join("\n")}`);
+
+		expect(log).toHaveBeenCalledTimes(1);
+		expect(log).toHaveBeenCalledWith(
+			Message.MixedLineEndings,
+			expect.stringContaining(`(${lines.length - 1} not CRLF)`)
+		);
+	});
+
 	test.each([
 		["CRLF", crlf],
 		["LF", lf],
+		["lone CR", cr],
 		["no", 'Attribute VB_Name = "LineEndings"']
 	])("does not warn for a file with only %s line endings", async (_name, code) => {
 		await stage(code);

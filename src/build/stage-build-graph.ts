@@ -107,7 +107,8 @@ function normalizeLineEndings(component: Component): string {
 
 	// A file that only uses LF can be a deliberate choice, but mixed line endings
 	// usually mean that a tool rewrote part of the file.
-	if (code.includes("\r\n")) {
+	// Converted code that contains both characters mixes at least two styles.
+	if (code.includes("\r") && code.includes("\n")) {
 		env.reporter.log(
 			Message.MixedLineEndings,
 			yellowBright(

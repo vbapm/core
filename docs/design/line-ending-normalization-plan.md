@@ -50,7 +50,8 @@ Each replacement adds exactly one character, so the count needs no second scan:
 
 ```ts
 const converted = source.length - component.code.length;
-const isMixed = converted > 0 && component.code.includes("\r\n");
+const isMixed =
+	converted > 0 && component.code.includes("\r") && component.code.includes("\n");
 ```
 
 Emit one warning per mixed file through the existing reporter, with the source
