@@ -7,7 +7,7 @@ import { initProject as init } from "../project";
 import { addTarget } from "../targets/add-target";
 import { copy, ensureDir, pathExists, writeFile } from "../utils/fs";
 import { init as git_init } from "../utils/git";
-import { basename, dirname, extname, join } from "../utils/path";
+import { basename, dirname, extname, isSamePath, join, resolve } from "../utils/path";
 import { detectImportEncoding } from "./detect-encoding";
 import { fileURLToPath } from "node:url";
 
@@ -58,6 +58,7 @@ export async function initProject(options: InitOptions) {
 	if (from && !(await pathExists(from))) {
 		throw new CliError(ErrorCode.FromNotFound, `The "from" document was not found at "${from}".`);
 	}
+	if (from) from = resolve(from);
 
 	name = name || (from ? basename(from, extname(from)) : basename(dir));
 
@@ -102,7 +103,7 @@ export async function initProject(options: InitOptions) {
 
 	// When importing from a workbook at the project root, default build-dir to "."
 	// so the built file is written alongside the source workbook
-	if (from && dirname(from) === dir) {
+	if (from && isSamePath(dirname(from), dir)) {
 		project.manifest.buildDir = ".";
 		project.paths.build = join(dir, ".");
 		project.paths.backup = join(dir, ".", ".backup");

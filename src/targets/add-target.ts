@@ -3,7 +3,7 @@ import { CliError, ErrorCode } from "../errors";
 import { writeManifest } from "../manifest";
 import { Target, TargetType } from "../manifest/target";
 import { copy, emptyDir, ensureDir, remove } from "../utils/fs";
-import { basename, extname, join, resolve, sanitize } from "../utils/path";
+import { basename, extname, isSamePath, join, resolve, sanitize } from "../utils/path";
 import { buildTarget } from "./build-target";
 import { exportTarget, extractTarget } from "./export-target";
 import { ProjectInfo } from "./project-info";
@@ -34,7 +34,7 @@ export async function addTarget(type: TargetType, info: ProjectInfo, options: Ad
 		if (from) {
 			// For from, use
 			// - use name of file for name of target
-			// - copy file to build/
+			// - copy file to build directory (unless it is already there)
 			// - run standard export on file
 			from = resolve(from);
 			name = basename(from, extname(from));
@@ -49,7 +49,8 @@ export async function addTarget(type: TargetType, info: ProjectInfo, options: Ad
 			// Importing from an existing workbook has no previous XML target.
 			// Create an empty baseline so exportTarget can read and replace it.
 			await ensureDir(target.path);
-			await copy(from, join(project.paths.build, target.filename));
+			const built = join(project.paths.build, target.filename);
+			if (!isSamePath(from, built)) await copy(from, built);
 			await exportTo(project, target, staging);
 			await exportTarget(target, info, staging);
 		} else {
