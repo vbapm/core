@@ -40,10 +40,12 @@ export function createNamedHtmlEntityInvalidCharHandler(entities, text, onSubsti
 	const entityTrie = buildEntityTrie(entities);
 	const characters = Array.from(text);
 	const skippedIndices = new Set();
+	let commentIndex = -1;
 
 	return (char, index) => {
 		if (skippedIndices.has(index)) return "";
-		assertApostropheComment(characters, char, index);
+		assertApostropheComment(characters, char, index, commentIndex);
+		commentIndex = index;
 
 		let node = entityTrie;
 		let matchedName;
@@ -75,9 +77,15 @@ export function createNamedHtmlEntityInvalidCharHandler(entities, text, onSubsti
 	};
 }
 
-function assertApostropheComment(characters, char, index) {
+// `commentIndex` is a position already known to be inside an apostrophe comment. Reaching
+// it without crossing a line break means `index` is in the same comment, so a long comment
+// is not rescanned from its start for every character.
+function assertApostropheComment(characters, char, index, commentIndex) {
 	let lineStart = index;
-	while (lineStart > 0 && characters[lineStart - 1] !== "\n") lineStart--;
+	while (lineStart > 0 && characters[lineStart - 1] !== "\n") {
+		lineStart--;
+		if (lineStart === commentIndex) return;
+	}
 
 	let firstNonWhitespace = lineStart;
 	while (
