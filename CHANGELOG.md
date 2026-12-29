@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `vba extract` now sets `[source].encoding` when it is missing, based on the existing source files or to `"utf-8"` if they contain only ASCII, and declares the files that differ individually. It stops without changing any source file if an encoding cannot be determined. ([#178])
 
 ### Fixed
+- `vba new` now honors `--background` and the `background` setting, and `vba test` now honors `--background`, which was ignored in favor of the setting.
 - `vba extract` now writes source files in their declared encoding instead of always using UTF-8. ([#178], [#168](https://github.com/vbapm/core/issues/168))
 - `vba init` now honors `--background` and the `background` setting, using a hidden Excel instance instead of the one the user has open. ([#167](https://github.com/vbapm/core/issues/167))
 - `vba build` now fails with a clear error when a declared source or target encoding is not supported, instead of silently guessing the source encoding. ([#179])

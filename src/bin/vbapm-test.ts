@@ -1,6 +1,7 @@
 import dedent from "@timhall/dedent";
 import { Args } from "mri";
 import { testProject } from "../actions/test-project";
+import { resolveBackgroundMode } from "../config";
 
 const help = dedent`
   Run tests for built target.
@@ -9,6 +10,7 @@ const help = dedent`
 
   Options:
     --target=TYPE   Run in pre-built target of type TYPE
+    --background    Use a hidden Excel instance (Windows only)
 
   Notes:
   Currently, vbapm uses the following convention:
@@ -26,6 +28,8 @@ export default async function (args: Args) {
 
 	const test_args = args._;
 	const target = args.target as string | undefined;
+	const background =
+		typeof args.background === "boolean" ? args.background : await resolveBackgroundMode();
 
-	await testProject({ target, args: test_args });
+	await testProject({ target, args: test_args, background });
 }
