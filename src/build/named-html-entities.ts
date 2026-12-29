@@ -1,3 +1,4 @@
+import * as iconv from "iconv-lite";
 import entityData from "../../scripts/data/html-entities.json" with { type: "json" };
 import {
 	createNamedHtmlEntityInvalidCharHandler,
@@ -6,10 +7,37 @@ import {
 } from "../../scripts/html-entities.js";
 
 export const replaceWithNamedHtmlEntities = createNamedHtmlEntityReplacer(entityData);
-export const createNamedHtmlEntityHandler = (
+
+/**
+ * Replace the characters that `encoding` cannot represent with HTML entities.
+ * Throws if such a character is outside an apostrophe comment.
+ */
+export function replaceUnmappedCharacters(
 	text: string,
+	encoding: string,
 	onSubstitution?: NamedHtmlEntitySubstitutionCallback
-) => createNamedHtmlEntityInvalidCharHandler(entityData, text, onSubstitution);
+): string {
+	// Substitution indices count code points, not UTF-16 code units.
+	const characters = Array.from(text);
+	const output: string[] = [];
+	let copiedEnd = 0;
+
+	// Encoding is only used to find the unmapped characters; its result is discarded.
+	iconv.encode(text, encoding, {
+		invalidCharHandler: createNamedHtmlEntityInvalidCharHandler(
+			entityData,
+			text,
+			(original, replacement, index) => {
+				output.push(characters.slice(copiedEnd, index).join(""), replacement);
+				copiedEnd = index + Array.from(original).length;
+				onSubstitution?.(original, replacement, index);
+			}
+		)
+	});
+
+	output.push(characters.slice(copiedEnd).join(""));
+	return output.join("");
+}
 
 const namedHtmlEntities = new Map(
 	Object.entries(entityData)

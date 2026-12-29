@@ -5,7 +5,7 @@ import { basename, join } from "../utils/path";
 import * as iconv from "iconv-lite";
 import { env } from "../env";
 import { Message } from "../messages";
-import { createNamedHtmlEntityHandler, escapeHtmlEntities } from "./named-html-entities";
+import { escapeHtmlEntities, replaceUnmappedCharacters } from "./named-html-entities";
 import { wrapVbaComment } from "./comment-continuations";
 import { BuildGraph, ImportGraph } from "./build-graph";
 import { Component } from "./component";
@@ -32,30 +32,31 @@ export async function stageBuildGraph(
 		const path = join(staging, component.filename);
 		// Normalize first: comment wrapping reuses each line's existing ending,
 		// or CRLF for a final comment that has none.
-		const stagedText = normalizeLineEndings(component).replace(
+		const escapedText = normalizeLineEndings(component).replace(
+			/^([ \t]*')([^\r\n]*)/gm,
+			(_line, prefix: string, comment: string) => `${prefix}${escapeHtmlEntities(comment)}`
+		);
+		const mappedText = replaceUnmappedCharacters(
+			escapedText,
+			targetLabel,
+			(original, replacement, index) => {
+				debug(
+					'🔄️ Replaced "%s" with "%s" in %s at character %d',
+					original,
+					replacement,
+					component.details.path ?? component.filename,
+					index + 1
+				);
+			}
+		);
+		// Entities are longer than the characters they replace, so comments can only
+		// be wrapped to VBA's line limit once every replacement has been made.
+		const stagedText = mappedText.replace(
 			/^([ \t]*')([^\r\n]*)(\r\n|\r|\n|$)/gm,
 			(_line, prefix: string, comment: string, lineEnding: string) =>
-				`${wrapVbaComment(prefix, escapeHtmlEntities(comment), lineEnding || "\r\n", component.name)}${lineEnding}`
+				`${wrapVbaComment(prefix, comment, lineEnding || "\r\n", component.name)}${lineEnding}`
 		);
-
-		const encoded = iconv.encode(stagedText, targetLabel, {
-			invalidCharHandler: createNamedHtmlEntityHandler(
-				stagedText,
-				(original, replacement, index) => {
-					debug(
-						'🔄️ Replaced "%s" with "%s" in %s at character %d',
-						original,
-						replacement,
-						component.details.path ?? component.filename,
-						index + 1
-					);
-				}
-			)
-		});
-		if (!encoded) {
-			throw new Error(`Encoding component "${component.name}" was cancelled`);
-		}
-		const code = Buffer.from(encoded);
+		const code = Buffer.from(iconv.encode(stagedText, targetLabel));
 
 		await writeFile(path, code);
 

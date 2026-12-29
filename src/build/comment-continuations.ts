@@ -1,5 +1,6 @@
 const maxPhysicalLineLength = 1023;
 const maxPhysicalLinesPerLogicalLine = 25;
+const continuationMarker = " _";
 
 export function wrapVbaComment(
 	prefix: string,
@@ -11,7 +12,7 @@ export function wrapVbaComment(
 		return `${prefix}${comment}`;
 	}
 
-	const continuationBodyLength = maxPhysicalLineLength - prefix.length - 2;
+	const continuationBodyLength = maxPhysicalLineLength - prefix.length - continuationMarker.length;
 	const finalBodyLength = maxPhysicalLineLength - prefix.length;
 	const lines: string[] = [];
 	let remainder = comment;
@@ -24,7 +25,7 @@ export function wrapVbaComment(
 		}
 
 		const [chunk, next] = takePrefix(remainder, continuationBodyLength);
-		lines.push(`${prefix}${chunk} _`);
+		lines.push(`${prefix}${chunk}${continuationMarker}`);
 		remainder = next;
 	}
 
@@ -48,25 +49,25 @@ export function unwrapVbaCommentContinuations(code: string): string {
 	for (let index = 0; index < lines.length; index++) {
 		const first = lines[index];
 		const prefix = getCommentPrefix(first.text);
-		if (!prefix || !isWrappedContinuation(first.text)) {
+		if (!prefix) {
 			output.push(`${first.text}${first.lineEnding}`);
 			continue;
 		}
 
-		let body = first.text.slice(prefix.length, -2);
+		let body = first.text.slice(prefix.length);
 		let endIndex = index;
 		let continuationCount = 0;
 
-		while (isWrappedContinuation(lines[endIndex].text)) {
-			const next = lines[endIndex + 1];
-			if (!next || getCommentPrefix(next.text) !== prefix) break;
+		while (isWrappedContinuation(lines[endIndex].text, lines[endIndex + 1]?.text, prefix)) {
 			if (continuationCount >= maxPhysicalLinesPerLogicalLine - 1) {
 				throw new Error("Cannot reassemble a VBA comment with more than 24 line continuations");
 			}
 
 			continuationCount++;
 			endIndex++;
-			body += lines[endIndex].text.slice(prefix.length);
+			// The marker is only removed once a line is known to be continued, so that
+			// a final line that naturally ends in ` _` keeps its text.
+			body = body.slice(0, -continuationMarker.length) + lines[endIndex].text.slice(prefix.length);
 		}
 
 		if (endIndex === index) {
@@ -118,6 +119,15 @@ function getCommentPrefix(line: string): string | undefined {
 	return /^[ \t]*'/.exec(line)?.[0];
 }
 
-function isWrappedContinuation(line: string): boolean {
-	return line.length === maxPhysicalLineLength && line.endsWith(" _");
+function isWrappedContinuation(line: string, next: string | undefined, prefix: string): boolean {
+	if (!line.endsWith(continuationMarker)) return false;
+	if (next === undefined || getCommentPrefix(next) !== prefix) return false;
+	if (line.length === maxPhysicalLineLength) return true;
+
+	// `takePrefix` never splits a surrogate pair, so a line is one short when the
+	// pair that did not fit starts the next line.
+	return (
+		line.length === maxPhysicalLineLength - 1 &&
+		/^[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(next.slice(prefix.length))
+	);
 }

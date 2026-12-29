@@ -69,6 +69,20 @@ test("refuses to replace characters outside apostrophe comment lines", () => {
 	);
 });
 
+test("checks every line, even after replacing characters in an earlier comment", () => {
+	const entities = { "&ouml;": { codepoints: [246], characters: "ö" } };
+	const text = `' ö ö\n' ö\nName = "ö"`;
+	const [first, second, nextComment, code] = Array.from(text).flatMap((character, index) =>
+		character === "ö" ? [index] : []
+	);
+	const handler = createNamedHtmlEntityInvalidCharHandler(entities, text);
+
+	expect(handler("ö", first)).toBe("&ouml;");
+	expect(handler("ö", second)).toBe("&ouml;");
+	expect(handler("ö", nextComment)).toBe("&ouml;");
+	expect(() => handler("ö", code)).toThrow(/it is not inside an apostrophe comment/);
+});
+
 describe("replaceFileContents", () => {
 	let directory: string;
 
