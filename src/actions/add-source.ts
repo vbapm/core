@@ -1,7 +1,7 @@
 import dedent from "@timhall/dedent";
 import { yellowBright } from "@timhall/ansi-colors";
 import { codepageToLabel, getSystemCodepage } from "../build/encoding-sniffer";
-import { describeEncodingProblem } from "../build/report-encoding-problems";
+import { describeEncodingProblem, ENCODING_CHECK_GUIDE } from "../build/report-encoding-problems";
 import { verifyEncoding } from "../build/verify-encoding";
 import { env } from "../env";
 import { CliError, ErrorCode } from "../errors";
@@ -139,7 +139,7 @@ async function findDifferentEncoding(
 	if (!problem) return;
 	if (problem.isGuess && !shouldVerifyEncoding(section, source.path, root)) return;
 
-	const { actual, reason, severity } = problem;
+	const { actual, isGuess, reason, severity } = problem;
 	if (severity === "error" && reason === "mismatch" && actual) return actual.label;
 
 	const message =
@@ -149,10 +149,14 @@ async function findDifferentEncoding(
 	if (severity === "error") {
 		throw new CliError(
 			ErrorCode.SourceEncodingMismatch,
-			`${message}\n\nThe file was not added to vbaproject.toml.`
+			`${message}\n\nThe file was not added to vbaproject.toml.` +
+				(isGuess ? `\nIf it is correct as it is, see:\n${ENCODING_CHECK_GUIDE}` : "")
 		);
 	}
-	env.reporter.log(Message.SourceEncodingMismatch, yellowBright(`WARN: ${message}`));
+	const hint = isGuess
+		? '\n\nIf the file is correct, add "verify-encoding = false" to its entry in vbaproject.toml.'
+		: "";
+	env.reporter.log(Message.SourceEncodingMismatch, yellowBright(`WARN: ${message}${hint}`));
 }
 
 function getExtension(name: string, type?: string): SourceExtension {

@@ -1,11 +1,13 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "fs";
 import * as iconv from "iconv-lite";
 import { tmpdir } from "os";
 import { dirname, join } from "path";
+import { dir as fixtures } from "../../../tests/__fixtures__";
 import { reset, setup } from "../../../tests/__helpers__/project";
 import { env } from "../../env";
 import { loadManifest } from "../../manifest";
 import { loadFromProject } from "../load-from-project";
+import { ENCODING_CHECK_GUIDE } from "../report-encoding-problems";
 
 let root: string;
 beforeEach(() => {
@@ -45,7 +47,7 @@ const buildError = async () => {
 
 /** Lines after "vbaproject.toml:", which the user can copy. */
 const suggestedToml = (message: string) =>
-	message.split("vbaproject.toml:\n\n")[1].replace(/^ {2}/gm, "");
+	message.split("vbaproject.toml:\n\n")[1].split("\n\nIf ")[0].replace(/^ {2}/gm, "");
 
 test("explains the problem and suggests an entry that makes the build pass", async () => {
 	manifest('[source]\nencoding = "cp1252"\n\n[source.files]\nModules = "src/*.bas"\n');
@@ -65,7 +67,10 @@ An editor, a coding agent or another tool may have saved them in another encodin
 To build them as they are, declare their actual encoding in vbaproject.toml:
 
   [source.files]
-  Greeting = { path = "src/Greeting.bas", encoding = "utf-8" }`
+  Greeting = { path = "src/Greeting.bas", encoding = "utf-8" }
+
+If you have checked a file and it is correct as it is, see:
+https://github.com/vbapm/core/blob/main/docs/guides/encoding-check.md`
 	);
 
 	manifest(`[source]\nencoding = "cp1252"\n\n${suggestedToml(message)}\nModules = "src/*.bas"\n`);
@@ -141,6 +146,37 @@ test("ignores [dev-src] in a release build", async () => {
 	manifest('[source]\nencoding = "utf-8"\n\n[dev-src]\nA = "dev/A.bas"\n');
 	vba("dev/A.bas", "A", "Déjà vu", "cp1252");
 	await expect(build({ release: true })).resolves.toBeDefined();
+});
+
+describe("link to the guide", () => {
+	const mixed = Buffer.concat([iconv.encode("' é\r\n", "cp1252"), Buffer.from("' là 😊")]);
+	const utf16 = Buffer.from("' é", "utf16le");
+
+	test("points to an existing file", () => {
+		const [, path] = ENCODING_CHECK_GUIDE.split("/blob/main/");
+		expect(existsSync(join(fixtures, "../..", path))).toBe(true);
+	});
+
+	test.each([
+		["UTF-8 as a codepage", "cp1252", Buffer.from("' é"), true],
+		["mixed lines", "cp1252", mixed, true],
+		["U+FFFD in a codepage", "cp1252", Buffer.from("' \uFFFD"), true],
+		["bytes that are invalid in UTF-8", "utf-8", iconv.encode("' é", "cp1252"), false],
+		["the BOM of another encoding", "cp1252", Buffer.from("\uFEFF' é"), false],
+		["UTF-16 without a BOM", "utf-16le", utf16, false],
+		["non-ASCII characters in ASCII", "ascii", Buffer.from("' é"), false]
+	])("is shown if verify-encoding can hide the error: %s", async (_name, encoding, data, shown) => {
+		const isLinked = async (extra = "") => {
+			manifest(`[source.files]\nA = { path = "src/A.bas", encoding = "${encoding}"${extra} }\n`);
+			const { message } = await buildError();
+			expect(message).not.toContain("verify-encoding");
+			return message.includes(ENCODING_CHECK_GUIDE);
+		};
+		write("src/A.bas", Buffer.from(data));
+
+		expect(await isLinked()).toBe(shown);
+		if (!shown) expect(await isLinked(", verify-encoding = false")).toBe(false);
+	});
 });
 
 describe("verify-encoding = false", () => {

@@ -22,6 +22,13 @@ export interface SourceEncodingProblem extends EncodingProblem {
 const MAX_LISTED_CHARACTERS = 5;
 
 /**
+ * Explains how to check a file before setting `verify-encoding = false`. Errors link to it
+ * instead of naming the setting, so that it is not used to hide a file that a tool broke.
+ */
+export const ENCODING_CHECK_GUIDE =
+	"https://github.com/vbapm/core/blob/main/docs/guides/encoding-check.md";
+
+/**
  * Show a warning for uncertain problems and for those in dependencies, which the user
  * cannot fix, and stop on the others.
  *
@@ -57,7 +64,10 @@ export function reportEncodingProblems(project: Project, problems: SourceEncodin
 		ErrorCode.SourceEncodingMismatch,
 		`The content of these source files does not match their declared encoding:\n\n${list}\n\n` +
 			"An editor, a coding agent or another tool may have saved them in another encoding." +
-			suggestEntries(project, errors)
+			suggestEntries(project, errors) +
+			(errors.some(({ isGuess }) => isGuess)
+				? `\n\nIf you have checked a file and it is correct as it is, see:\n${ENCODING_CHECK_GUIDE}`
+				: "")
 	);
 }
 

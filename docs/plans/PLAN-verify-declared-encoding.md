@@ -123,8 +123,10 @@ RepairText = { path = "src/RepairText.bas", encoding = "windows-1252", verify-en
   that would lose characters is still rejected.
 - It can be set on an individual entry or a wildcard, with the same precedence as `encoding`.
   Under `[source]`, it is rejected, since it would be easy to turn off the check for good.
-- Warnings about uncertain cases mention it, but errors do not. Otherwise, a tool that has just
-  broken a file could make the build pass without repairing it.
+- Warnings about uncertain cases mention it. Errors that it could hide only link to
+  [encoding-check.md](../guides/encoding-check.md), which explains how to check the file first.
+  Otherwise, a tool that has just broken a file could make the build pass without repairing it.
+  Other errors and the files of dependencies show neither, since it would not help.
 
 `sniffEncoding` does not make this distinction when `vba extract` infers an undeclared
 encoding, so a file whose only non-ASCII text is `位` is declared as UTF-8.

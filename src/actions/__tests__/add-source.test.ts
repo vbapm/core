@@ -2,6 +2,8 @@ import { mkdir, mkdtemp, rm, writeFile as writeDiskFile } from "fs/promises";
 import * as iconv from "iconv-lite";
 import { tmpdir } from "os";
 import { join } from "../../utils/path";
+import { ENCODING_CHECK_GUIDE } from "../../build/report-encoding-problems";
+import { env } from "../../env";
 import { loadManifest } from "../../manifest";
 import { reset, readFile } from "../../utils/fs";
 import { addSource } from "../add-source";
@@ -70,6 +72,23 @@ describe("with an existing file", () => {
 	])("%s with verify-encoding = false on a wildcard", async (_name, declared, data, encoding) => {
 		const files = '\n[source.files]\nModules = { path = "src/*.bas", verify-encoding = false }\n';
 		expect((await add(declared, data, files)).encoding).toBe(encoding);
+	});
+
+	test("mentions verify-encoding if it could hide the problem", async () => {
+		const log = jest.spyOn(env.reporter, "log");
+		await add("cp936", code("模", "cp936"));
+		expect(log.mock.calls.map(([, message]) => message).join("\n")).toContain(
+			'If the file is correct, add "verify-encoding = false" to its entry in vbaproject.toml.'
+		);
+		log.mockRestore();
+	});
+
+	test.each([
+		["cp1252", `see:\n${ENCODING_CHECK_GUIDE}`],
+		["utf-8", /The file was not added to vbaproject\.toml\.$/]
+	])("only links to the guide if it could hide the error: %s", async (declared, expected) => {
+		const data = Buffer.concat([code("Déjà", "cp1252"), code("vu là-bas 😊", "utf-8")]);
+		await expect(add(declared, data)).rejects.toThrow(expected);
 	});
 
 	test("does not add a UTF-16 file without a BOM", async () => {
