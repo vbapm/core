@@ -18,7 +18,7 @@ const help = dedent`
     --from=PATH             Create target and src from workbook/document
     --name=NAME             Set project name (default = --from or directory name)
     --package               Initialize as package
-    --background            Use a hidden Excel instance
+    --background            Use a hidden Excel instance (Windows only)
     --no-git                Skip initializing git repository
     --no-conf               Skip copying .gitignore, .gitattributes, .editorconfig
 

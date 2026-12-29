@@ -213,11 +213,13 @@ vba init --target xlsm --no-git
 vba init --target xlsm --no-conf
 ```
 
-Use `--background` to create or import the workbook in a hidden Excel instance instead of the one you have open:
+On Windows, use `--background` to create or import the workbook in a hidden Excel instance instead of the one you have open:
 
 ```txt
 vba init --from existing.xlsm --background
 ```
+
+On macOS, `--background` has no effect: the running Excel application is always used.
 
 ### `add`
 
