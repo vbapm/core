@@ -25,6 +25,9 @@ Object {
 name = \\"empty\\"
 target = { type = \\"xlsm\\", path = \\"targets/xlsm\\" }
 
+[source]
+encoding = \\"utf-8\\"
+
 [source.files]
 Sheet1 = \\"src/Sheet1.cls\\"
 Sheet2 = \\"src/Sheet2.cls\\"
@@ -50,6 +53,7 @@ Fetching dependencies
 
 [3/3] Updating project
 Loading exported components
+Set the source encoding to \\"utf-8\\" in vbaproject.toml
 "
 `;
 

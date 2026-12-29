@@ -184,6 +184,12 @@ vba new project-name.xlsm --no-git
 vba new project-name.xlsm --no-conf
 ```
 
+On Windows, use `--background` to create or import the workbook in a hidden Excel instance instead of the one you have open:
+
+```txt
+vba new project-name.xlsm --background
+```
+
 ### `init`
 
 Create a blank/generated vbapm project in the current folder
@@ -212,6 +218,14 @@ By default, `vba init` initializes a git repository and creates `.gitignore`, `.
 vba init --target xlsm --no-git
 vba init --target xlsm --no-conf
 ```
+
+On Windows, use `--background` to create or import the workbook in a hidden Excel instance instead of the one you have open:
+
+```txt
+vba init --from existing.xlsm --background
+```
+
+On macOS, `--background` has no effect: the running Excel application is always used.
 
 ### `add`
 
@@ -653,9 +667,13 @@ subfolders = { Modules = "Modules", Forms = "Forms", Classes = "Classes" }
 |---|---|---|
 | `folder` | `"src"` | Base directory for all source files (relative to project root). New components extracted from a workbook are placed under this directory. |
 | `subfolders` | — | Organises source files into type-based subdirectories: `.bas` → `Modules/`, `.frm` → `Forms/`, `.cls` → `Classes/`. `Objects` maps document modules (`ThisWorkbook`, sheets) to a subfolder. |
-| `encoding` | — | Default encoding for source files (e.g. `"cp1252"`, `"utf-8"`). Can be overridden per-source in `[source.files]`. |
+| `encoding` | set by `vba init` or `vba extract` | Default encoding for source files (e.g. `"cp1252"`, `"utf-8"`, `"utf-8-bom"`). Can be overridden per-source in `[source.files]`. `vba init` uses `"utf-8"`, unless the folder already contains source files in another encoding. If it is missing, `vba extract` sets it to the encoding most of the existing non-ASCII source files use, or to `"utf-8"` if there are none, and adds an `encoding` to the entries of the files that differ. |
 | `sort` | — | Enforce ordering in the `[source.files]` section. Options: `by-types` (group by component type), `alphabetical` (sort by name). |
 | `include-empty-objects` | `true` | When `false`, blank document objects (ThisWorkbook, sheet modules) are skipped during export. |
+
+**Importing and exporting by hand:** `vba build` and `vba extract` convert between the source encoding and the one Excel uses, so no extra steps are needed. **File > Import File** and **File > Export File** in the VBA editor don't: they always use the local Windows codepage. If you use them on UTF-8 source files, characters such as `é` will be garbled.
+
+If you need to use them regularly, set `encoding` to your local codepage (for example, `"windows-1252"` for Western European languages) and convert any non-ASCII source files to it. Make sure your editor opens and saves the files in that encoding too.
 
 ### [dependencies]
 

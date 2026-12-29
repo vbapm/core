@@ -6,7 +6,13 @@ import { CliError, ErrorCode } from "../errors";
 import { Message } from "../messages";
 import { Manifest, resolveSrcFolder, resolveSrcSubfolders } from "../manifest";
 import { Reference } from "../manifest/reference";
-import { isPowerQueryPath, isPowerQuerySource } from "../manifest/source";
+import {
+	isPowerQueryPath,
+	isPowerQuerySource,
+	resolveSourceEncoding,
+	Source,
+	sourcePathMatches
+} from "../manifest/source";
 import { Project } from "../project";
 import { BuildOptions } from "../targets/build-target";
 import { readFile } from "../utils/fs";
@@ -14,11 +20,31 @@ import { join, relative } from "../utils/path";
 import { joinCommas } from "../utils/text";
 import { BuildGraph, FromDependences } from "./build-graph";
 import { loadPowerQueries } from "./load-power-queries";
-import { Codepage, labelToCodepage, SUPPORTED_WINDOWS_CODEPAGE_LABELS } from "./encoding-sniffer";
+import {
+	Codepage,
+	codepageToLabel,
+	labelToCodepage,
+	resolveDeclaredCodepage,
+	sniffEncoding,
+	SUPPORTED_WINDOWS_CODEPAGE_LABELS
+} from "./encoding-sniffer";
 import { byComponentTypeThenName, Component } from "./component";
 
 import jschardet from "jschardet";
 
+/**
+ * Loads project and dependency sources, references and Power Query files into
+ * a build graph, then validates the graph and its source encodings.
+ *
+ * Development sources and dependencies are included unless release mode is
+ * enabled.
+ *
+ * @param project - Project whose manifest and source files will be loaded.
+ * @param dependencies - Resolved dependency manifests to include in the graph.
+ * @param options - Build options controlling release filtering.
+ * @returns The validated build graph.
+ * @throws {CliError} If graph validation fails or a source encoding is required.
+ */
 export async function loadFromProject(
 	project: Project,
 	dependencies: Manifest[],
@@ -38,51 +64,37 @@ export async function loadFromProject(
 	const foundReferences: { [name_guid: string]: boolean } = {};
 	const fromDependencies: FromDependences = { components: new Map(), references: new Map() };
 
+	for (const manifest of manifests) {
+		// Development sources are only loaded for the project itself
+		const devSrc = manifest === project.manifest && !options.release ? manifest.devSrc : [];
+		validateDeclaredEncodings(manifest, devSrc);
+	}
+
 	// Load components and references from project and dependencies
 	for (const manifest of manifests) {
-		for (const source of manifest.src) {
-			if (isPowerQuerySource(source)) continue;
-
-			// Resolve encoding: per-source override > project-level > Unknown
-			const declaredLabel = source.encoding ?? manifest.srcProperties?.encoding;
+		for (const [sourcePath, source] of expandManifestSources(manifest.src, project.paths.dir)) {
+			const declaredLabel = resolveSourceEncoding(
+				manifest.src,
+				sourcePath,
+				project.paths.dir,
+				manifest.srcProperties?.encoding
+			);
 			const codepage = declaredLabel ? labelToCodepage(declaredLabel) : Codepage.Unknown;
 
-			// Expand wildcards against the project directory
-			if (source.path.includes("*")) {
-				const baseDir = project.paths.dir;
-				const normalizedSourcePath = source.path.replace(/\\/g, "/");
-				const normalizedBaseDir = baseDir.replace(/\\/g, "/");
-				const pattern = normalizedSourcePath.startsWith(normalizedBaseDir)
-					? relative(baseDir, source.path)
-					: source.path;
-				const matched = walk(baseDir, { globs: [pattern], directories: false });
-				for (const file of matched) {
-					if (isPowerQueryPath(file)) continue;
-
-					const absPath = join(baseDir, file);
-					loadingComponents.push(
-						Component.load(absPath, codepage, {}).then(component => {
-							markObjectComponent(component, project, absPath);
-							component.details.sourceEncoding = declaredLabel;
-							if (manifest !== project.manifest) {
-								fromDependencies.components.set(component, manifest.name);
-							}
-							return component;
-						})
-					);
-				}
-			} else {
-				loadingComponents.push(
-					Component.load(source.path, codepage, { binary_path: source.binary }).then(component => {
-						markObjectComponent(component, project, source.path);
-						component.details.sourceEncoding = declaredLabel;
-						if (manifest !== project.manifest) {
-							fromDependencies.components.set(component, manifest.name);
-						}
-						return component;
-					})
-				);
-			}
+			loadingComponents.push(
+				Component.load(
+					sourcePath,
+					codepage,
+					source.path.includes("*") ? {} : { binary_path: source.binary }
+				).then(component => {
+					markObjectComponent(component, project, sourcePath);
+					component.details.sourceEncoding = declaredLabel;
+					if (manifest !== project.manifest) {
+						fromDependencies.components.set(component, manifest.name);
+					}
+					return component;
+				})
+			);
 		}
 		for (const reference of manifest.references) {
 			const nameGuid = `${reference.name}_${reference.guid}`;
@@ -98,30 +110,27 @@ export async function loadFromProject(
 	}
 
 	if (!options.release) {
-		for (const source of project.manifest.devSrc) {
-			if (isPowerQuerySource(source)) continue;
-
-			if (source.path.includes("*")) {
-				const baseDir = project.paths.dir;
-				const normalizedSourcePath = source.path.replace(/\\/g, "/");
-				const normalizedBaseDir = baseDir.replace(/\\/g, "/");
-				const pattern = normalizedSourcePath.startsWith(normalizedBaseDir)
-					? relative(baseDir, source.path)
-					: source.path;
-				const matched = walk(baseDir, { globs: [pattern], directories: false });
-				for (const file of matched) {
-					if (isPowerQueryPath(file)) continue;
-
-					const absPath = join(baseDir, file);
-					loadingComponents.push(
-						Component.load(absPath, Codepage.Unknown, { binary_path: source.binary })
-					);
-				}
-			} else {
-				loadingComponents.push(
-					Component.load(source.path, Codepage.Unknown, { binary_path: source.binary })
-				);
-			}
+		for (const [sourcePath, source] of expandManifestSources(
+			project.manifest.devSrc,
+			project.paths.dir
+		)) {
+			const declaredLabel = resolveSourceEncoding(
+				project.manifest.devSrc,
+				sourcePath,
+				project.paths.dir,
+				project.manifest.srcProperties?.encoding
+			);
+			const codepage = declaredLabel ? labelToCodepage(declaredLabel) : Codepage.Unknown;
+			loadingComponents.push(
+				Component.load(
+					sourcePath,
+					codepage,
+					source.path.includes("*") ? {} : { binary_path: source.binary }
+				).then(component => {
+					component.details.sourceEncoding = declaredLabel;
+					return component;
+				})
+			);
 		}
 		for (const reference of project.manifest.devReferences) {
 			const nameGuid = `${reference.name}_${reference.guid}`;
@@ -149,6 +158,62 @@ export async function loadFromProject(
 	await validateEncoding(project, graph);
 	validateGraph(project, graph);
 	return graph;
+}
+
+/**
+ * Validate every encoding label declared in a manifest. This checks the entries
+ * themselves rather than the files they resolve to, so that a typo is reported
+ * even if the entry matches no file or is overridden by another one.
+ *
+ * @throws {CliError} If a declared label is not supported.
+ */
+function validateDeclaredEncodings(manifest: Manifest, devSrc: Source[]): void {
+	resolveDeclaredCodepage(manifest.srcProperties?.encoding, `[source] of "${manifest.name}"`);
+
+	const check = (sources: Source[], section: string) => {
+		for (const source of sources) {
+			if (isPowerQuerySource(source)) continue;
+			resolveDeclaredCodepage(source.encoding, `${section} "${source.name}" of "${manifest.name}"`);
+		}
+	};
+	check(manifest.src, "[source.files]");
+	check(devSrc, "[dev-src]");
+}
+
+/**
+ * List the source files of a manifest section with the entry that applies to
+ * each of them. An individual entry takes precedence over a wildcard. Power Query
+ * files are left out.
+ */
+export function expandManifestSources(sources: Source[], projectDir: string): Map<string, Source> {
+	const paths = new Map<string, Source>();
+
+	for (const source of sources) {
+		if (isPowerQuerySource(source)) continue;
+
+		if (!source.path.includes("*")) {
+			if (!paths.has(source.path)) paths.set(source.path, source);
+			continue;
+		}
+
+		const normalizedSourcePath = source.path.replace(/\\/g, "/");
+		const normalizedBaseDir = projectDir.replace(/\\/g, "/");
+		const pattern = normalizedSourcePath.startsWith(normalizedBaseDir)
+			? relative(projectDir, source.path)
+			: source.path;
+		const matched = walk(projectDir, { globs: [pattern], directories: false });
+		for (const file of matched) {
+			if (isPowerQueryPath(file)) continue;
+
+			const sourcePath = join(projectDir, file);
+			const hasExactEntry = sources.some(
+				entry => !entry.path.includes("*") && sourcePathMatches(entry.path, sourcePath, projectDir)
+			);
+			if (!hasExactEntry && !paths.has(sourcePath)) paths.set(sourcePath, source);
+		}
+	}
+
+	return paths;
 }
 
 function validateGraph(project: Project, graph: BuildGraph) {
@@ -195,45 +260,53 @@ function validateGraph(project: Project, graph: BuildGraph) {
 /**
  * Validate that any source file containing non-ASCII characters has
  * an encoding declared (encoding in [source] or encoding on
- * the individual source entry). If not, fail with a jschardet
+ * the individual source entry). If not, fail with an encoding
  * suggestion.
  */
 async function validateEncoding(project: Project, graph: BuildGraph) {
-	const srcEncoding = project.manifest.srcProperties?.encoding;
-
 	for (const component of graph.components) {
 		// Only check project-owned components, not dependency components
 		if (graph.fromDependencies.components.has(component)) continue;
 
-		// Check if encoding is declared (project-level or per-source)
-		// VBA component names are case-insensitive
-		const source = project.manifest.src.find(
-			s => s.name.localeCompare(component.name, undefined, { sensitivity: "base" }) === 0
-		);
-		const declaredEncoding = source?.encoding ?? srcEncoding;
-		if (declaredEncoding) continue;
+		if (component.details.sourceEncoding) continue;
 
 		// Check for non-ASCII characters
 		if (!hasNonAscii(component.code)) continue;
 
-		// Try jschardet to suggest an encoding
+		const sourcePath = component.details.path;
+		// BOM detections are certain; the no-BOM UTF-8 heuristic is also more reliable than jschardet.
 		let suggestion = "";
-		const sourcePath = source?.path;
 		if (sourcePath) {
 			try {
 				const buffer = await readFile(sourcePath);
+				const sniffed = sniffEncoding(buffer);
+				const sniffedLabel = {
+					utf8: codepageToLabel(Codepage.UTF8),
+					utf16le: "utf-16le",
+					utf16be: "utf-16be",
+					unknown: undefined
+				}[sniffed.encoding];
 
-				const results = (
-					jschardet.detectAll(buffer) as Array<{ encoding: string; confidence: number }>
-				)
-					.filter(r => SUPPORTED_WINDOWS_CODEPAGE_LABELS.has(r.encoding.toLowerCase()))
-					.sort((a, b) => b.confidence - a.confidence);
-
-				if (results.length > 0 && results[0].confidence >= 0.5) {
-					const label = results[0].encoding.toLowerCase();
+				if (sniffedLabel && (sniffed.hasBom || sniffed.encoding === "utf8")) {
+					const detectionNote = sniffed.hasBom
+						? "Detected from BOM by the encoding sniffer"
+						: "Detected as UTF-8 by the encoding sniffer";
 					suggestion =
-						`\nSuggested change:\n\n  [source]\n  encoding = "${label}"` +
-						`\n\n(Detection by jschardet, confidence: ${Math.round(results[0].confidence * 100)}%)`;
+						`\nSuggested change:\n\n  [source]\n  encoding = "${sniffedLabel}"` +
+						`\n\n(${detectionNote})`;
+				} else {
+					const results = (
+						jschardet.detectAll(buffer) as Array<{ encoding: string; confidence: number }>
+					)
+						.filter(r => SUPPORTED_WINDOWS_CODEPAGE_LABELS.has(r.encoding.toLowerCase()))
+						.sort((a, b) => b.confidence - a.confidence);
+
+					if (results.length > 0 && results[0].confidence >= 0.5) {
+						const label = results[0].encoding.toLowerCase();
+						suggestion =
+							`\nSuggested change:\n\n  [source]\n  encoding = "${label}"` +
+							`\n\n(Detection by jschardet, confidence: ${Math.round(results[0].confidence * 100)}%)`;
+					}
 				}
 			} catch (err) {
 				suggestion =
@@ -246,7 +319,7 @@ async function validateEncoding(project: Project, graph: BuildGraph) {
 		throw new CliError(
 			ErrorCode.BuildInvalid,
 			dedent`
-        Non-ASCII characters detected in "${source?.path || component.filename}".
+        Non-ASCII characters detected in "${sourcePath || component.filename}".
         Please specify the encoding of the source code so the build process
         can preserve them correctly.${suggestion}
       `

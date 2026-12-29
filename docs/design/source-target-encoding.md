@@ -105,6 +105,41 @@ const results = jschardet.detectAll(buffer)
 const best = results[0];
 ```
 
+## Declaring the encoding on extract
+
+When `[source].encoding` is missing, `vba extract` declares it before writing any
+source file (`src/build/infer-source-encodings.ts`). Otherwise, the files it writes
+could end up in a different encoding than the existing ones.
+
+1. Each source file without a declared encoding is classified:
+   - A BOM or valid multi-byte UTF-8 is certain.
+   - The local codepage is certain if the file, decoded that way, is identical to
+     what Excel just exported, ignoring line endings and trailing whitespace. UTF-8
+     is checked first: if a UTF-8 file was built as the local codepage, the garbled
+     text in the workbook exports to the same bytes as the file.
+   - A jschardet guess with a score of at least 0.4 is trusted, even if it is not
+     the local codepage.
+   - Any other non-ASCII file is assumed to use the codepage that the trusted files
+     share or the local codepage, whichever scores best and can decode it.
+   - If its guess scores at least 0.2 and contradicts that, or if neither can decode
+     it, the extract stops and asks the user to declare the encoding.
+2. The most common encoding becomes `[source].encoding`. UTF-8 wins ties,
+   and is used if there are no source files or only ASCII ones. ASCII files adopt
+   the default since ASCII is a subset of it (except for UTF-16).
+3. Files that differ get their own `encoding` in `[source.files]` or `[dev-src]`. A
+   file covered by a wildcard gets an individual entry, which takes precedence.
+
+`vba init` uses the same steps, without an export to compare with, for source files that
+are already in the folder and match its default wildcards. If an encoding cannot be
+determined, it shows a warning and leaves the encoding undeclared, so that build and
+extract ask for it.
+
+The thresholds are low because VBA source is mostly ASCII, which lowers jschardet's
+scores. On the multilingual fixtures and a set of short comments, wrong guesses
+scored up to 0.17 and all guesses from 0.25 were right. Western European text stays
+below 0.2 even when the guess is right, which is why the local codepage is assumed
+rather than detected.
+
 ## Build pipeline changes
 
 ### Current flow
@@ -172,10 +207,14 @@ export interface Source {
 ## Edge cases
 
 - **What if jschardet is wrong?** The suggestion is just that — a suggestion.
-  The user must explicitly declare the encoding. We never auto-apply jschardet's
-  guess.
+  On build, the user must explicitly declare the encoding. Only `vba extract`
+  applies a guess by itself, under the conditions described above.
 - **What if the user declares the wrong encoding?** The build proceeds, but
-  VBA may display garbled text. This is no worse than the current state.
+  VBA may display garbled text. See
+  [PLAN-verify-declared-encoding.md](../plans/PLAN-verify-declared-encoding.md).
+- **What if a character does not exist in the target codepage?** In an apostrophe
+  comment, it becomes an HTML entity. Anywhere else, the build fails. See
+  [PLAN-unicode-string-literals.md](../plans/PLAN-unicode-string-literals.md).
 - **What about existing projects without `encoding` in TOML?** ASCII-only
   files build fine without encoding. Non-ASCII files will start failing with
   a helpful message — this is a controlled breaking change that guides users

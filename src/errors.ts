@@ -67,6 +67,7 @@ export enum ErrorCode {
 	NewDirExists = "new-dir-exists",
 	FromNotFound = "from-not-found",
 	InitAlreadyInitialized = "init-already-initialized",
+	InitUnexpectedArgument = "init-unexpected-argument",
 	InitNameRequired = "init-name-required",
 	InitTargetRequired = "init-target-required",
 	ExportNoTarget = "export-no-target",
@@ -86,6 +87,7 @@ export enum ErrorCode {
 	HostCommandFailed = "host-command-failed",
 	HostOptionsConflict = "host-options-conflict",
 	SourceNameMismatch = "source-name-mismatch",
+	SourceEncodingUndetermined = "source-encoding-undetermined",
 	PeerReferenceMissingPath = "peer-reference-missing-path"
 }
 
