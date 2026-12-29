@@ -1,4 +1,4 @@
-# Plan: Unicode characters in string literals
+# Plan: Unicode string literals and portable builds
 
 Status: not started. To be implemented in its own branch.
 
@@ -6,10 +6,16 @@ Status: not started. To be implemented in its own branch.
 
 Source files are UTF-8 by default, so an editor or a coding agent can add any
 Unicode character to them. Excel cannot: `Component.Import` reads files in the
-target codepage (`target.encoding`, or the local Windows codepage).
+local Windows codepage.
 
-When a string literal contains characters that the target codepage lacks, the
-build should express them with `ChrW()`. For a `windows-1252` target:
+This plan covers two related changes:
+
+1. When a string literal contains characters that the build encoding lacks, the build
+   expresses them with `ChrW()`.
+2. A new `[build].encoding` option chooses that encoding: the local codepage, or strict
+   ASCII for a build whose code is the same on every computer.
+
+For example, on a `windows-1252` computer:
 
 ```vb
 ' Source
@@ -22,10 +28,66 @@ text = "Hello " & ChrW(-10179) & ChrW(-8694) & " How are you?"
 `vba extract` should restore the original literal, so that a build followed by an
 extract leaves the source unchanged.
 
+## Build encoding
+
+```toml
+[build]
+encoding = "strict-ascii"
+```
+
+| Value | Imported code |
+|---|---|
+| `"local"` (default) | Uses the Windows codepage of the computer that runs the build. Only characters missing from it are converted. |
+| `"strict-ascii"` | Contains only ASCII. Every other character is converted, including `é`. |
+
+ASCII bytes mean the same in every Windows codepage, so a `strict-ascii` build imports
+the same code in France and in Japan. In that mode, `"Café"` becomes
+`"Caf" & ChrW(233)`. The code is harder to read in the VBA editor, which is why it is
+not the default.
+
+`ascii` and `us-ascii` stay accepted as aliases, as they are today for targets.
+
+### Why `[build]` and not `target`
+
+`target.encoding` already exists and accepts `ascii`, but it is in the wrong place:
+
+- `target` describes the output type and the folder of its XML files. An `encoding` there
+  looks like the encoding of those files.
+- It cannot be set for a blank target. `vba build --target xlsm` creates one without an
+  encoding, so packages cannot use it.
+- `[source].encoding` and `[build].encoding` show the direction of the conversion.
+
+Only the `[build]` section of the project being built counts. That of a dependency is
+ignored.
+
+`build-dir` could later move to the same section. That is not part of this plan.
+
+### Other codepages
+
+`[build].encoding` only accepts the two values above. Excel always imports in the local
+codepage, so any other value is either the same as `"local"` or garbles the text.
+`"utf-8"`, for example, is accepted for a target today and has that effect.
+
+### Migration
+
+`target.encoding` was released in 0.9.0, so it has to keep working for now:
+
+- Accept it with a deprecation warning that shows the `[build]` equivalent.
+- Fail if both are set and differ.
+- Warn if it names a codepage other than the local one.
+
+### Displaying the text
+
+A portable build gives strings the same value everywhere, but `MsgBox` only shows
+characters of the local codepage. An international project should use a function that
+calls the Windows API `MessageBoxW`, such as `MsgBoxU`. Its arguments can be converted
+literals like any other expression. Document this with the option. vbapm does not
+replace `MsgBox` calls.
+
 ## What happens today
 
 `stageBuildGraph` encodes each component for the target. A character that the
-target codepage lacks is handled as follows:
+target encoding lacks is handled as follows:
 
 | Where | Result |
 |---|---|
@@ -41,7 +103,7 @@ instead of a file, line and solution.
 
 ### Where
 
-In `stageBuildGraph`, before the text is encoded. The target codepage is known
+In `stageBuildGraph`, before the text is encoded. The build encoding is known
 there, and comments are already converted and wrapped there. Put the logic in a new
 file, `src/build/string-literals.ts`.
 
@@ -56,9 +118,9 @@ comments and other code. The scanner has to handle:
 - bracketed expressions such as `[A1 & "😊"]`, which Excel evaluates as text and
   whose contents are therefore not VBA literals
 
-Only literals with at least one character missing from the target codepage are
-rewritten. `é` stays as it is in a `windows-1252` target. All other text stays
-identical.
+Only literals with at least one character missing from the build encoding are
+rewritten. `é` stays as it is in a `windows-1252` build, but not in a `strict-ascii`
+one. All other text stays identical.
 
 ### Replacement
 
@@ -81,7 +143,23 @@ not compile:
 - `Attribute` lines and the designer section of `.frm` files, such as `Caption`
 
 The build must fail there with a clear error. For a `Const`, suggest a function or a
-variable that is assigned at run time.
+variable that is assigned at run time. For a form's `Caption`, suggest setting it in
+`UserForm_Initialize`.
+
+These cases matter more with `strict-ascii`, where an accented `Const` is enough to stop
+the build.
+
+### Comments
+
+Convert comments after code (`x = 1 ' é`) and `Rem` comments to HTML entities, like
+comments on their own line. Without this, `strict-ascii` would reject most projects that
+are not written in English. Extract has to decode them as well, and entities already
+present in such comments have to be escaped so that they survive the round trip. The
+scanner above finds these comments reliably, unlike the current regular expressions.
+
+The added length counts towards the line limits below. A comment after code cannot be
+split like one on its own line, so test how VBA continues it. If it cannot be continued,
+the build fails with a clear error.
 
 ### Line length
 
@@ -109,7 +187,7 @@ Replace the current message with one that names the file, the line, the characte
 the reason, and that lists all problems at once:
 
 ```
-These characters do not exist in the target encoding "windows-1252":
+These characters do not exist in the build encoding "windows-1252":
 
   src/Greeting.bas:12  😊 (U+1F60A) in a Const, which cannot use ChrW()
   src/Greeting.bas:40  数 (U+6570) in an identifier
@@ -134,8 +212,8 @@ decide instead:
    `ChrW()` code is correct as it is.
 
 Handwritten `ChrW()` calls are preserved, since the source line that matches them
-contains them too. The key does not depend on the codepage, so a workbook built on a
-Japanese machine can be extracted on a French one.
+contains them too. The key does not depend on the build encoding, so a workbook built
+with `strict-ascii` or on a Japanese computer can be extracted on a French one.
 
 This has to run before the project and the export are compared, so that an unchanged
 file is not reported as changed.
@@ -148,7 +226,12 @@ the source.
 Unit tests:
 
 - the example above, BMP characters, emoji with several code points, and characters
-  that exist in the target codepage
+  that exist in the build encoding
+- `strict-ascii`: the same project gives identical staged files whatever the local
+  codepage is
+- `[build].encoding`: default, aliases, unsupported values, blank targets, a dependency
+  with its own `[build]` section, and `target.encoding` alone, equal and in conflict
+- comments after code and `Rem` comments, including ones that contain quotes or entities
 - `""`, apostrophes in literals, quotes in comments, and bracketed expressions
 - literals next to arithmetic operators
 - each place where `ChrW()` is not allowed
@@ -161,7 +244,19 @@ End-to-end tests with Excel:
 - build, then run a macro that returns the `AscW()` codes of a string, to prove the
   value at run time is right
 - build a statement that needed wrapping, and check that it compiles
-- build, then extract, and check that the source is byte-for-byte identical
+- build, then extract, and check that the source is byte-for-byte identical, with both
+  `local` and `strict-ascii`
+- in the multilingual CI jobs, build one `strict-ascii` project on each locale and check
+  that the exported code is the same
+
+## Order of work
+
+1. `[build].encoding` and the migration of `target.encoding`
+2. String literals and line wrapping, with the reverse step on extract
+3. Comments after code and `Rem` comments
+4. README: the option, its limits and the `MsgBox` note
+
+`strict-ascii` is only practical after step 3, so document it in the README last.
 
 ## Open questions
 
@@ -173,10 +268,10 @@ End-to-end tests with Excel:
   [comment-continuations.md](../design/comment-continuations.md)).
 - **How long can a logical line be?** Check whether VBA has a limit below 25 full
   physical lines, or rejects very long chains of `&`.
+- **Are `.frx` files portable?** They store control captions in a binary format that vbapm
+  copies unchanged. If the text depends on the codepage, `strict-ascii` cannot guarantee
+  portable forms.
 
 ## Out of scope
 
-- Comments after code and `Rem` comments. They could use HTML entities like other
-  comments, but extract would have to decode them as well. Until then, they get the
-  improved error.
 - Identifiers. Renaming them would change the code's public interface.
