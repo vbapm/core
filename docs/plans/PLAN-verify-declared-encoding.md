@@ -11,6 +11,16 @@ declares `windows-1252`, and an agent adds an emoji and saves the file as UTF-8.
 The build should detect this and explain the cause, instead of importing garbled
 text or failing later with an unrelated message.
 
+The declaration and the file can stop matching in three ways:
+
+- **A file is edited** by a tool that saves it in another encoding, as above.
+- **A file is added** in another encoding. It may be copied into a folder covered by a
+  wildcard, exported by hand from the VBA editor, or registered with `vba add`.
+- **The declaration is changed** without converting the files.
+
+`vba init` and `vba extract` already detect the encoding of existing files when they
+declare one, but nothing checks the files after that.
+
 ## What happens today
 
 The build checks that the declared *label* is supported (`validateDeclaredEncodings`).
@@ -25,8 +35,9 @@ Results for a `windows-1252` target:
 | `utf-8` | `é` in a comment, saved as cp1252 | Builds, with `&#xfffd;` in the comment |
 | `utf-8` or `ascii` | `é` in a literal, saved as cp1252 | Fails, but blames the character `�` |
 
-The first case is the most harmful. The build succeeds, and the next extract writes
-the garbled text back to the source.
+The first two cases are the most harmful, because the build succeeds. If the module is
+then changed in Excel, the next extract writes the damaged text to the source file. In the
+second case, the original characters cannot be recovered from it.
 
 ## Checks
 
@@ -92,6 +103,9 @@ that works for the content:
 - If all characters exist in the declared encoding, offer both solutions: save the file
   in that encoding, or change the declaration.
 - If some do not, name them and only suggest changing the declaration.
+- If UTF-8 is declared but the file is not valid UTF-8, use `detectEncoding` to suggest
+  the encoding, with the same thresholds as `vba extract`. If the result is not reliable,
+  say so and do not suggest one.
 
 ```
 The content of these source files does not match their declared encoding:
@@ -127,7 +141,15 @@ is a different problem, covered by
   mistake, so the user would see "No attribute VB_Name found" instead.
 - Extend `checkUtf8` in `encoding-sniffer.ts` to return the position of the first
   invalid byte, for the line number.
+- Use the same function in `vba add` (see below).
 - Add an `ErrorCode` for the mismatch and a `Message` for the warnings.
+
+**`vba add`:** when it registers an existing file, it does not look at the content. A
+`windows-1252` file added to a UTF-8 project gets an entry without an `encoding`, so it is
+read as UTF-8. Verify the file at that point. If it does not match the encoding that would
+apply, write the detected `encoding` in its entry, or fail without changing the manifest if
+it cannot be determined. The build check remains necessary for files that a wildcard picks
+up.
 
 **Dependencies:** check them too, but only show a warning that names the package. The
 user cannot fix its files, and the build works today.
@@ -144,4 +166,6 @@ the declared encoding, which also repairs a file saved in the wrong one.
 - short Chinese, Korean and Japanese comments, for false positives
 - several invalid files in one build, individual entries, wildcards, `[dev-src]` and
   dependencies
+- `vba add` with an existing file that matches, one that differs, and one whose encoding
+  cannot be determined
 - the suggested manifest entry, applied to the project, makes the build pass
