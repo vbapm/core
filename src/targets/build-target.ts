@@ -2,6 +2,7 @@ import dedent from "@timhall/dedent";
 import { createDocument, importGraph } from "../addin";
 import { loadFromProject, stageBuildGraph } from "../build";
 import { Codepage, resolveDeclaredCodepage } from "../build/encoding-sniffer";
+import { reportSyntaxProblems } from "../build/report-syntax-problems";
 import { CliError, ErrorCode } from "../errors";
 import { Target } from "../manifest/target";
 import { Project } from "../project";
@@ -142,6 +143,7 @@ export async function importTarget(
 	await emptyDir(staging);
 
 	const build_graph = await loadFromProject(project, dependencies, options);
+	reportSyntaxProblems(project, build_graph);
 
 	const import_graph = await stageBuildGraph(build_graph, staging, targetCodepage);
 

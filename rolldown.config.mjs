@@ -157,6 +157,12 @@ function shebang() {
 				const wasmTarget = path.resolve(options.dir, "one_ini_bg.wasm");
 				fs.copyFileSync(wasmSource, wasmTarget);
 			}
+
+			// Loaded by src/vba/syntax.ts
+			fs.copyFileSync(
+				path.resolve("src", "vba", "vba_syntax.wasm"),
+				path.resolve(options.dir, "vba_syntax.wasm")
+			);
 		}
 	};
 }

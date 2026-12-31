@@ -33,5 +33,7 @@ export enum Message {
 	SourceEncodingDeclared = "source-encoding-declared",
 	SourceEncodingUndetermined = "source-encoding-undetermined",
 	SourceEncodingMismatch = "source-encoding-mismatch",
+	SyntaxProblems = "syntax-problems",
+	SyntaxUnchecked = "syntax-unchecked",
 	DeprecatedSrc = "deprecated-src"
 }
