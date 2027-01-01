@@ -158,6 +158,12 @@ function shebang() {
 				fs.copyFileSync(wasmSource, wasmTarget);
 			}
 
+			// The licenses of the code in the parser require this in every distribution
+			fs.copyFileSync(
+				"THIRD_PARTY_NOTICES.md",
+				path.resolve(options.dir, "THIRD_PARTY_NOTICES.md")
+			);
+
 			// Loaded by src/vba/syntax.ts
 			fs.copyFileSync(
 				path.resolve("src", "vba", "vba_syntax.wasm"),
