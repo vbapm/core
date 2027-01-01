@@ -1,0 +1,25 @@
+# The name of an `Enum` that something else has too. Only a procedure or a local variable hides it.
+yes S|Enum E\nm1\nEnd Enum\nPublic E\nConst c = E.m1
+yes S|Enum E\nm1\nEnd Enum\nPublic E\nDim a(E.m1)
+yes S|Enum E\nm1\nEnd Enum\nPublic E As Long\nSub P()\nConst c = E.m1\nEnd Sub
+no  S|Enum E\nm1\nEnd Enum\nSub P()\nDim E\nConst c = E.m1\nEnd Sub
+no  S|Enum E\nm1\nEnd Enum\nSub P()\nDim E As Long\nDebug.Print E.m1\nEnd Sub
+yes S|Enum E\nm1\nEnd Enum\nDim E As Long\nSub P()\nDebug.Print E.m1\nEnd Sub
+no! S|Enum E\nm1\nEnd Enum\nDim E As Long\nSub P()\nE = 1\nEnd Sub
+no  S|Enum E\nm1\nEnd Enum\nDim E As Long\nSub P()\nDebug.Print E.zz\nEnd Sub
+no  S|Enum E\nm1\nEnd Enum\nDim E\nSub P()\nE.m1 = 2\nEnd Sub
+no  S|Enum E\nm1\nEnd Enum\nFunction E() As Long\nEnd Function\nSub P()\nDebug.Print E.m1\nEnd Sub
+no  S|Enum E\nm1\nEnd Enum\nSub E(a)\nEnd Sub\nSub P()\nDebug.Print E.m1\nEnd Sub
+no  S|Enum E\nm1\nEnd Enum\nSub P(E As Long)\nDebug.Print E.m1\nEnd Sub
+yes S|Enum E\nm1\nEnd Enum\nSub P(Optional E As Long = E.m1)\nEnd Sub
+yes S|Enum E\nm1\nEnd Enum\nSub P(Optional E As E = m1)\nEnd Sub
+yes S|Enum E\nm1\nEnd Enum\nConst E = 1\nSub P()\nDebug.Print E.m1\nEnd Sub
+yes S|Enum E\nE\nEnd Enum\nSub P()\nDebug.Print E.E\nEnd Sub
+yes S|Enum E\nE\nF\nEnd Enum\nSub P()\nDebug.Print E.F\nEnd Sub
+yes S|Type E\nm1 As Long\nEnd Type\nDim E As E\nSub P()\nE.m1 = 2\nEnd Sub
+no  S|Enum E\nm1\nEnd Enum\nSub P()\nDebug.Print E.m1\nDim E\nEnd Sub
+no  S|Enum E\nm1\nEnd Enum\nSub P()\nConst c = E.m1\nDim E\nEnd Sub
+no! S|Sub P(Optional a, Optional b = a)\nEnd Sub
+no  S|Dim v As Collection\nConst c = v.Count
+no! S|Const c = T.d\nConst d = 1
+no! S|Const d = 1\nConst c = T.d

@@ -1,5 +1,5 @@
 [workspace]
-members = ["vba-syntax", "vba-syntax-wasm"]
+members = ["vba-check", "vba-syntax", "vba-syntax-wasm"]
 resolver = "3"
 
 [profile.release]

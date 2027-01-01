@@ -1,0 +1,14 @@
+[package]
+name = "vba-check"
+version = "0.0.0"
+description = "Finds the compile errors in the code of a VBA module"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+vba-syntax = { path = "../vba-syntax" }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"

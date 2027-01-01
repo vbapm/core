@@ -1,0 +1,207 @@
+# Constant values, `LongPtr`, `Object` and other doubts that came up later.
+no  S|Private Declare PtrSafe Sub a Lib "kernel32" ()\nSub a()\nEnd Sub
+no  S|Private Declare PtrSafe Sub a Lib "kernel32" ()\nPrivate Declare PtrSafe Sub a Lib "kernel32" ()
+no  S|Private Declare PtrSafe Sub a Lib "kernel32" ()\nDim a
+yes S|Private Declare PtrSafe Sub a Lib "kernel32" (b, b)
+no  S|Option Explicit\nSub Q(a)\nEnd Sub\nSub P()\nQ 1\nDim Q\nEnd Sub
+no  S|Option Explicit\nSub P()\nDebug.Print Len("a")\nDim Len\nEnd Sub
+no  S|Option Explicit\nSub P()\nDebug.Print Left("a", 1)\nDim Left\nEnd Sub
+no  S|Option Explicit\nSub P()\nDebug.Print Application.Name\nDim Name\nDim Application\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim a, b\nb = LBound(a)\nDim LBound\nEnd Sub
+yes S|Sub P()\nIf 0 Then\nDim a\nEnd If\na = 1\nEnd Sub
+no  S|Sub P()\nDim a(b)\nConst b = 1\nEnd Sub
+no  S|Sub P()\nDebug.Print T.P\nDim T\nEnd Sub
+no  S|Function P(a, Optional b = P)\nEnd Function
+yes S|Sub P()\nDim i\nFor i = 1 To 2\nDim j\nj = i\nNext\nEnd Sub
+yes S|Sub P()\nGoTo a\nDim a\na:\nEnd Sub
+no  S|Sub P()\nErase a\nDim a()\nEnd Sub
+yes S|Sub Q(a)\nEnd Sub\nSub P()\nQ a:=1\nDim a\nEnd Sub
+yes S|Sub P()\nDim x As New Collection\nx.Add 1\nDim Add\nEnd Sub
+yes S|Sub P()\nDim x As Object\nDebug.Print x!a\nDim a\nEnd Sub
+no  S|Const a = b\nConst b = 1
+no  S|Const a = b\nDim b
+no  S|Dim a(b)\nConst b = 1
+no  S|Dim a(1 To b)\nDim b
+no  S|Sub P()\nDim b\nDim a(b)\nEnd Sub
+no  S|Sub P(b)\nDim a(b)\nEnd Sub
+no  S|Sub P()\nDim a(Q)\nEnd Sub\nFunction Q()\nEnd Function
+no  S|Sub P()\nDim b\nConst a = b\nEnd Sub
+no  S|Sub P()\nConst a = Len("a")\nEnd Sub
+no  S|Sub P()\nConst a = Q\nEnd Sub\nFunction Q()\nEnd Function
+no  S|Sub P(Optional a = Q)\nEnd Sub\nFunction Q()\nEnd Function
+no  S|Dim b\nSub P(Optional a = b)\nEnd Sub
+yes S|Const b = 1\nSub P(Optional a = b)\nEnd Sub
+no  S|Enum e\nx = b\nEnd Enum\nConst b = 1
+no  S|Enum e\nx = b\nEnd Enum\nDim b
+yes S|Sub P(Optional a = -1)\nEnd Sub
+yes S|Sub P(Optional a = 1 + 1)\nEnd Sub
+yes S|Sub P(Optional a As Object = Nothing)\nEnd Sub
+no! S|Sub P(Optional a As Long = Nothing)\nEnd Sub
+yes S|Sub P()\nSelect Case 1\nCase 1\nCase 1\nEnd Select\nEnd Sub
+yes S|Option Explicit\nSub P()\nReDim a(1)\na(1) = 2\nEnd Sub
+yes S|Option Explicit\nSub P()\nReDim a(1)\nDim b\nb = a\nEnd Sub
+no  S|Option Explicit\nSub P()\nb = a\nReDim a(1)\nDim b\nEnd Sub
+no  S|Function Q() As Long\nEnd Function\nSub P()\nQ = 2\nEnd Sub
+no! S|Function Q() As Collection\nEnd Function\nSub P()\nQ = 2\nEnd Sub
+no  S|Function Q() As Long\nEnd Function\nSub P()\nSet Q = Nothing\nEnd Sub
+no  S|Function Q(a) As Long\nEnd Function\nSub P()\nQ(1) = 2\nEnd Sub
+no  S|Property Get Q() As Long\nEnd Property\nSub P()\nQ = 2\nEnd Sub
+no  S|Property Get Q() As Long\nEnd Property\nSub P()\nSet Q = Nothing\nEnd Sub
+no  S|Property Get Q() As Long\nEnd Property\nProperty Let Q(v As Long)\nEnd Property\nSub P()\nSet Q = Nothing\nEnd Sub
+yes S|Property Get Q()\nEnd Property\nProperty Set Q(v)\nEnd Property\nSub P()\nQ = 1\nEnd Sub
+yes S|Property Get Q() As Object\nEnd Property\nProperty Set Q(v As Object)\nEnd Property\nSub P()\nQ = 1\nEnd Sub
+no  S|Property Get Q() As Long\nEnd Property\nSub P()\nFor Q = 1 To 2\nNext\nEnd Sub
+no  S|Property Get Q() As Long\nEnd Property\nProperty Let Q(v As Long)\nEnd Property\nSub P()\nFor Q = 1 To 2\nNext\nEnd Sub
+yes S|Sub P()\nDim i As Date\nFor i = 1 To 2\nNext\nEnd Sub
+no  S|Sub P()\nDim i As Boolean\nFor i = 1 To 2\nNext\nEnd Sub
+yes S|Sub P()\nDim i As Currency\nFor i = 1 To 2\nNext\nEnd Sub
+yes S|Enum e\nx\nEnd Enum\nSub P()\nDim i As e\nFor i = 1 To 2\nNext\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim i As u\nFor i = 1 To 2\nNext\nEnd Sub
+yes S|Type u\nx As Long\nEnd Type\nSub P()\nDim i As u\nFor i.x = 1 To 2\nNext\nEnd Sub
+no! S|Sub P()\nDim i As Collection\nFor i = 1 To 2\nNext\nEnd Sub
+no  S|Sub P()\nDim i()\nFor i = 1 To 2\nNext\nEnd Sub
+yes S|Sub P()\nDim a(1)\nErase a(1)\nEnd Sub
+no  S|Sub P()\nDim a(1) As Long\nErase a(1)\nEnd Sub
+no  S|Sub P(ParamArray n())\nErase n\nEnd Sub
+yes S|Sub P()\nDim a() As Long, b() As Long\na = b\nEnd Sub
+no! S|Sub P()\nDim a() As Long, b() As String\na = b\nEnd Sub
+no  S|Sub P()\nDim a()\na\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nSub P()\nDim n As e\nErase n\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nSub P()\nDim n As e\nn.x = 1\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nSub P()\nDim n As e\nSet n = Nothing\nEnd Sub
+yes S|Enum e\nx\nEnd Enum\nSub P()\nDim n(1) As e, i\nFor Each i In n\nNext\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n(1) As u, i\nFor Each i In n\nNext\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u, i\nFor Each i In n\nNext\nEnd Sub
+yes S|Type u\nx() As Long\nEnd Type\nSub P()\nDim n As u\nReDim n.x(1)\nn.x(0) = 1\nDebug.Print UBound(n.x)\nErase n.x\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nReDim n.x(1)\nEnd Sub
+no  S|Type u\nx(1) As Long\nEnd Type\nSub P()\nDim n As u\nReDim n.x(1)\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nDebug.Print n.x(1)\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nn.x.y = 1\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nType w\nv As u\nEnd Type\nSub P()\nDim n As w\nn.v.y = 1\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nSet n.x = Nothing\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nFunction Q() As u\nEnd Function\nSub P()\nDebug.Print Q.y\nEnd Sub
+yes S|Type u\nx As Long\nEnd Type\nFunction Q() As u\nEnd Function\nSub P()\nDebug.Print Q().x, Q.x\nEnd Sub
+yes S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nWith n\nDebug.Print .x\nEnd With\nEnd Sub
+yes S|Type u\nx As Long\nEnd Type\nSub P()\nDim n(1) As u\nWith n(0)\n.x = 1\nEnd With\nEnd Sub
+yes S|Sub P()\nDim n As Collection\nDebug.Print n.Nope\nEnd Sub
+yes S|Sub P()\nDim n(1)\nDebug.Print n()(0)\nEnd Sub
+yes S|Sub P()\nDim n(1) As Long\nQ n()\nEnd Sub\nSub Q(a)\nEnd Sub
+no  S|Function P() As Long()\nP(0) = 1\nEnd Function
+yes S|Function P() As Long()\nDebug.Print UBound(P)\nEnd Function
+no  S|Function P() As Long\nDebug.Print UBound(P)\nEnd Function
+yes S|Function P()\nDebug.Print UBound(P)\nEnd Function
+no  S|Function Q() As Long\nEnd Function\nSub P()\nDebug.Print UBound(Q)\nEnd Sub
+yes S|Function Q() As Long()\nEnd Function\nSub P()\nDebug.Print UBound(Q), UBound(Q())\nEnd Sub
+yes S|Function Q() As Long()\nEnd Function\nSub P()\nDim i\nFor Each i In Q\nNext\nEnd Sub
+no  S|Function Q() As Long\nEnd Function\nSub P()\nDim i\nFor Each i In Q\nNext\nEnd Sub
+no! S|Sub P()\nDim a() As Long\nDebug.Print a\nEnd Sub
+yes S|Sub P()\nDim a() As Long, b\nb = a\nEnd Sub
+no! S|Sub P()\nDim a() As Long\nDebug.Print a + 1\nEnd Sub
+no! S|Sub P()\nDim a() As Long\nIf a Then\nEnd If\nEnd Sub
+no  S|Sub P()\nDim n As String * 5\nErase n\nEnd Sub
+no  S|Sub P()\nDim n As String * 5\nDebug.Print n.x\nEnd Sub
+yes S|Private Declare PtrSafe Function a Lib "kernel32" ()\nSub P()\na = 1\nEnd Sub
+no  S|Private Declare PtrSafe Sub a Lib "kernel32" ()\nSub P()\na = 1\nEnd Sub
+no  S|Sub P()\nDim n As LongPtr\nErase n\nEnd Sub
+no  S|Sub P()\nDim i\nFor Each i In 5\nNext\nEnd Sub
+yes S|Dim i\nSub P()\nFor Each i In Array(1)\nNext\nEnd Sub
+no  S|Sub P()\nWith 5\nEnd With\nEnd Sub
+no  S|Sub P()\nDim n(1)\nWith n\nEnd With\nEnd Sub
+yes S|Sub P()\nDim n As Object\nWith n\nEnd With\nEnd Sub
+yes S|Property Get Q()\nEnd Property\nProperty Let Q(v)\nEnd Property\nSub P()\nQ.x = 1\nEnd Sub
+no  S|Property Let Q(v)\nEnd Property\nSub P()\nQ.x = 1\nEnd Sub
+no  S|Property Let Q(v)\nEnd Property\nSub P()\nQ\nEnd Sub
+no  S|Property Let Q(v)\nEnd Property\nSub P()\nCall Q(1)\nEnd Sub
+yes S|Enum e\nx\nEnd Enum\nSub P()\nDebug.Print e.x, [e].x\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nEnum f\nx\nEnd Enum\nSub P()\nDebug.Print x\nEnd Sub
+yes S|Enum e\nx\nEnd Enum\nEnum f\nx\nEnd Enum\nSub P()\nDebug.Print e.x\nEnd Sub
+yes S|Private Enum u\nx\nEnd Enum
+yes S|Private Enum u\nx\nEnd Enum\nPrivate Sub P(v As u)\nEnd Sub
+no  S|Private Enum u\nx\nEnd Enum\nSub P(v As u)\nEnd Sub
+no  S|Private Enum u\ny\nEnd Enum\nPublic Function P() As u\nEnd Function
+no  S|Private Enum u\ny\nEnd Enum\nPublic v As u
+yes S|Public Enum u\ny\nEnd Enum\nPublic Function P() As u\nEnd Function
+no  S|Option Private Module\nPrivate Enum u\ny\nEnd Enum\nPublic Function P() As u\nEnd Function
+yes C|Private Enum u\ny\nEnd Enum\nFriend Sub P(v As u)\nEnd Sub
+no  C|Private Enum u\ny\nEnd Enum\nPublic v As u
+no  C|Private Type u\ny As Long\nEnd Type\nEvent a(v As u)
+no  C|Private Type u\ny As Long\nEnd Type\nSub P(v() As u)\nEnd Sub
+no  C|Private Type u\ny As Long\nEnd Type\nPublic Property Get P() As u\nEnd Property
+yes S|Private Type u\ny As Long\nEnd Type\nPublic Sub P(Optional v)\nDim w As u\nEnd Sub
+no  S|Function Q() As Long\nEnd Function\nSub P()\nQ 1\nEnd Sub
+no  S|Function Q() As Long\nEnd Function\nSub P()\nCall Q(1)\nEnd Sub
+yes S|Function Q() As Collection\nEnd Function\nSub P()\nQ 1\nEnd Sub
+yes S|Property Get Q()\nEnd Property\nProperty Let Q(v)\nEnd Property\nSub P()\nQ(1) = 2\nEnd Sub
+yes S|Property Get Q() As Collection\nEnd Property\nProperty Let Q(v As Collection)\nEnd Property\nSub P()\nQ(1) = 2\nEnd Sub
+no  S|Property Get Q() As Long\nEnd Property\nProperty Let Q(v As Long)\nEnd Property\nSub P()\nQ(1) = 2\nEnd Sub
+no  S|Property Get Q(a)\nEnd Property\nProperty Let Q(a, v)\nEnd Property\nSub P()\nQ = 2\nEnd Sub
+yes S|Property Get Q(Optional a)\nEnd Property\nProperty Let Q(Optional a, v)\nEnd Property\nSub P()\nQ = 2\nQ(1) = 2\nEnd Sub
+no  S|Property Get Q(a)\nEnd Property\nProperty Let Q(a, v)\nEnd Property\nSub P()\nQ(1, 2) = 2\nEnd Sub
+yes S|Property Get Q(a)\nEnd Property\nProperty Let Q(a, v)\nEnd Property\nSub P()\nQ(a:=1) = 2\nEnd Sub
+yes S|Enum e\nx\nEnd Enum\nProperty Get a() As e\nEnd Property\nProperty Let a(v As Long)\nEnd Property
+yes S|Property Get a() As LongPtr\nEnd Property\nProperty Let a(v As LongLong)\nEnd Property
+yes S|Property Get a() As Collection\nEnd Property\nProperty Let a(v As VBA.Collection)\nEnd Property
+no  S|Property Get a() As Collection\nEnd Property\nProperty Let a(v As Object)\nEnd Property
+yes S|Property Get a(i As Collection)\nEnd Property\nProperty Let a(i As VBA.Collection, v)\nEnd Property
+yes S|Property Get a%(i)\nEnd Property\nProperty Let a(i, v As Integer)\nEnd Property
+yes S|Property Get a(I)\nEnd Property\nProperty Let a(i, v)\nEnd Property
+no  S|Type u\nx As Long\nEnd Type\nProperty Set P(v As u)\nEnd Property
+no  S|Enum u\nx\nEnd Enum\nProperty Set P(v As u)\nEnd Property
+no  S|Property Set P(v() As Object)\nEnd Property
+no  S|Sub P()\nConst c = 1\nDim n\nSet n = c\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nSub P()\nDim n\nSet n = x\nEnd Sub
+no  S|Function Q() As Long\nEnd Function\nSub P()\nDim n\nSet n = Q\nEnd Sub
+yes S|Function Q()\nEnd Function\nSub P()\nDim n\nSet n = Q\nEnd Sub
+no  S|Sub P()\nDim n, m()\nSet n = m\nEnd Sub
+yes S|Sub P()\nDim n, m() As Object\nSet n = m(0)\nEnd Sub
+no  S|Sub P()\nDim n\nSet n = True\nEnd Sub
+yes S|Sub P()\nDim n\nSet n = Null\nEnd Sub
+yes S|Sub P()\nDim n\nSet n = Empty\nEnd Sub
+yes S|Sub P()\nDim n, m\nSet n = m & m\nEnd Sub
+yes S|Sub P()\nDim n, m\nSet n = m = 1\nEnd Sub
+yes S|Sub P()\nDim n, m\nSet n = Not m\nEnd Sub
+yes S|Sub P()\nDim n, m\nSet n = (m)\nEnd Sub
+no  S|Sub P()\nDebug.Print 1 Is Nothing\nEnd Sub
+no  S|Sub P()\nDim n() As Object\nDebug.Print n Is Nothing\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nDebug.Print n Is Nothing\nEnd Sub
+no  C|Sub P()\nMe.a = 1\nEnd Sub\n
+no  C|Dim a\nSub P()\nMe.a = 1\nEnd Sub
+yes C|Public a\nSub P()\nMe.a = 1\nEnd Sub
+yes C|Friend Sub Q()\nEnd Sub\nSub P()\nMe.Q\nEnd Sub
+no  C|Sub P()\nDebug.Print Me.Nope\nEnd Sub
+no  C|Enum e\nx\nEnd Enum\nSub P()\nDebug.Print Me.x\nEnd Sub
+no  C|Public a As Long\nSub P()\nDebug.Print Me.a.b\nEnd Sub
+no  C|Event a()\nSub P()\nMe.a\nEnd Sub
+no  C|Sub a()\nEnd Sub\nSub P()\nMe.a = 1\nEnd Sub
+no! C|Public Property Get a()\nEnd Property\nPrivate Property Let a(v)\nEnd Property\nSub P()\nMe.a = 1\nEnd Sub
+no  S|Sub P()\nDim a As Long, b As Object\nWith b\na.x = 1\nEnd With\nEnd Sub
+yes S|Function P() As Long\nFor P = 1 To 2\nNext\nEnd Function
+no  S|Enum e\nx\nEnd Enum\nSub P()\nDim n As e\nWith n\nEnd With\nEnd Sub
+yes S|Sub P()\nDim n(1 To 2, 1) As Long\nn(1, 1) = 2\nDebug.Print n(1, 1)\nEnd Sub
+yes S|Sub P(n() As Long)\nn(1, 1) = 2\nn(1) = 2\nEnd Sub
+yes S|Sub P()\nDim n\nn = 5\nn(1) = 2\nEnd Sub
+no  S|Sub P(n)\nn = 5\nCall n(1)\nEnd Sub
+no  S|Sub P(n)\nn 5\nEnd Sub
+yes S|Sub P(n As Object)\nn 5\nEnd Sub
+no  S|Sub P()\nDim n(1)\nn 5\nEnd Sub
+no  S|Sub P()\nDim n(1)\nCall n(5)\nEnd Sub
+no  S|Sub P()\nDim n(1) As Object\nCall n(1)\nEnd Sub
+no  S|Sub P()\nDim n(1)\nn (1)\nEnd Sub
+yes S|Sub P()\nConst a = 1, b = a\nEnd Sub
+no  S|Sub P()\nConst a = b, b = 1\nEnd Sub
+yes S|Sub P()\nConst a = vbCrLf & "a"\nConst b = xlUp\nEnd Sub
+yes S|Enum e\nx\ny = x\nz = e.x\nEnd Enum
+no  S|Enum e\nx = y\ny\nEnd Enum
+no! S|Sub P()\nDim a As String * n\nEnd Sub
+yes S|Const n = 5\nSub P()\nDim a As String * n\nEnd Sub
+no! S|Sub P(a, Optional b = a)\nEnd Sub
+yes S|Sub P()\nConst a = 1\nSelect Case 1\nCase a\nEnd Select\nEnd Sub
+yes S|Type u\nx As w\nEnd Type\nEnum w\ny\nEnd Enum
+yes S|Private x As u\nPrivate Type u\ny As Long\nEnd Type
+yes S|Declare PtrSafe Sub a Lib "k" (x As u)\nPrivate Type u\ny As Long\nEnd Type
+no  S|Sub P()\nDim n As Long\nn = n.x\nEnd Sub
+yes S|Sub P()\nDim n\nLine Input #1, n(1)\nInput #1, n\nEnd Sub
+no  S|Sub Q()\nEnd Sub\nSub P()\nQ.x\nEnd Sub
+no  S|Sub Q()\nEnd Sub\nSub P()\nWith Q\nEnd With\nEnd Sub
+no! S|Sub P()\nDim n As Long\nDebug.Print VBA.UBound(n)\nEnd Sub
+no  S|Sub P()\nDim s As String\nDebug.Print s(1)\nEnd Sub

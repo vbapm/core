@@ -1,0 +1,577 @@
+library VBA {000204EF-0000-0000-C000-000000000046} 4.2
+enum VbVarType
+	vbEmpty
+	vbNull
+	vbInteger
+	vbLong
+	vbLongLong
+	vbSingle
+	vbDouble
+	vbCurrency
+	vbDate
+	vbString
+	vbObject
+	vbError
+	vbBoolean
+	vbVariant
+	vbDataObject
+	vbDecimal
+	vbByte
+	vbUserDefinedType
+	vbArray
+enum VbMsgBoxStyle
+	vbOKOnly
+	vbOKCancel
+	vbAbortRetryIgnore
+	vbYesNoCancel
+	vbYesNo
+	vbRetryCancel
+	vbCritical
+	vbQuestion
+	vbExclamation
+	vbInformation
+	vbDefaultButton1
+	vbDefaultButton2
+	vbDefaultButton3
+	vbDefaultButton4
+	vbApplicationModal
+	vbSystemModal
+	vbMsgBoxHelpButton
+	vbMsgBoxRight
+	vbMsgBoxRtlReading
+	vbMsgBoxSetForeground
+enum VbMsgBoxResult
+	vbOK
+	vbCancel
+	vbAbort
+	vbRetry
+	vbIgnore
+	vbYes
+	vbNo
+enum VbFileAttribute
+	vbNormal
+	vbReadOnly
+	vbHidden
+	vbSystem
+	vbVolume
+	vbDirectory
+	vbArchive
+	vbAlias
+enum VbStrConv
+	vbUpperCase
+	vbLowerCase
+	vbProperCase
+	vbWide
+	vbNarrow
+	vbKatakana
+	vbHiragana
+	vbUnicode
+	vbFromUnicode
+enum VbDayOfWeek
+	vbUseSystemDayOfWeek
+	vbSunday
+	vbMonday
+	vbTuesday
+	vbWednesday
+	vbThursday
+	vbFriday
+	vbSaturday
+enum VbFirstWeekOfYear
+	vbUseSystem
+	vbFirstJan1
+	vbFirstFourDays
+	vbFirstFullWeek
+enum VbIMEStatus
+	vbIMENoOp
+	vbIMEModeNoControl
+	vbIMEOn
+	vbIMEModeOn
+	vbIMEOff
+	vbIMEModeOff
+	vbIMEDisable
+	vbIMEModeDisable
+	vbIMEHiragana
+	vbIMEModeHiragana
+	vbIMEKatakanaDbl
+	vbIMEModeKatakana
+	vbIMEKatakanaSng
+	vbIMEModeKatakanaHalf
+	vbIMEAlphaDbl
+	vbIMEModeAlphaFull
+	vbIMEAlphaSng
+	vbIMEModeAlpha
+	vbIMEModeHangulFull
+	vbIMEModeHangul
+enum VbAppWinStyle
+	vbHide
+	vbNormalFocus
+	vbMinimizedFocus
+	vbMaximizedFocus
+	vbNormalNoFocus
+	vbMinimizedNoFocus
+enum VbCompareMethod
+	vbBinaryCompare
+	vbTextCompare
+	vbDatabaseCompare
+enum VbCalendar
+	vbCalGreg
+	vbCalHijri
+enum VbDateTimeFormat
+	vbGeneralDate
+	vbLongDate
+	vbShortDate
+	vbLongTime
+	vbShortTime
+enum VbTriState
+	vbUseDefault
+	vbTrue
+	vbFalse
+enum VbCallType
+	VbMethod
+	VbGet
+	VbLet
+	VbSet
+module Constants
+	const vbObjectError Long
+	const vbNullString String
+	const vbNullChar String
+	const vbCrLf String
+	const vbNewLine String
+	const vbCr String
+	const vbLf String
+	const vbBack String
+	const vbFormFeed String
+	const vbTab String
+	const vbVerticalTab String
+module Strings
+	call Asc Integer String:String
+	call Chr$ String CharCode:Long
+	call Chr Variant CharCode:Long
+	call LCase$ String String:String
+	call LCase Variant String:&Variant
+	call Mid$ String String:String Start:Long ?Length:&Variant
+	call Mid Variant String:&Variant Start:Long ?Length:&Variant
+	call MidB$ String String:String Start:Long ?Length:&Variant
+	call MidB Variant String:&Variant Start:Long ?Length:&Variant
+	call InStr Variant ?Start:&Variant ?String1:&Variant ?String2:&Variant ?Compare:VbCompareMethod
+	call InStrB Variant ?Start:&Variant ?String1:&Variant ?String2:&Variant ?Compare:VbCompareMethod
+	call Left$ String String:String Length:Long
+	call Left Variant String:&Variant Length:Long
+	call LeftB$ String String:String Length:Long
+	call LeftB Variant String:&Variant Length:Long
+	call LTrim$ String String:String
+	call LTrim Variant String:&Variant
+	call RightB$ String String:String Length:Long
+	call RightB Variant String:&Variant Length:Long
+	call Right$ String String:String Length:Long
+	call Right Variant String:&Variant Length:Long
+	call RTrim$ String String:String
+	call RTrim Variant String:&Variant
+	call Space$ String Number:Long
+	call Space Variant Number:Long
+	call StrConv Variant String:&Variant Conversion:VbStrConv ?LocaleID:Long
+	call String$ String Number:Long Character:&Variant
+	call String Variant Number:Long Character:&Variant
+	call Trim$ String String:String
+	call Trim Variant String:&Variant
+	call UCase$ String String:String
+	call UCase Variant String:&Variant
+	call StrComp Variant String1:&Variant String2:&Variant ?Compare:VbCompareMethod
+	call Format$ String Expression:&Variant ?Format:&Variant ?FirstDayOfWeek:VbDayOfWeek ?FirstWeekOfYear:VbFirstWeekOfYear
+	call Format Variant Expression:&Variant ?Format:&Variant ?FirstDayOfWeek:VbDayOfWeek ?FirstWeekOfYear:VbFirstWeekOfYear
+	call Len Variant Expression:&Variant
+	call LenB Variant Expression:&Variant
+	call AscB Byte String:String
+	call ChrB$ String CharCode:Byte
+	call ChrB Variant CharCode:Byte
+	call AscW Integer String:String
+	call ChrW$ String CharCode:Long
+	call ChrW Variant CharCode:Long
+	call FormatDateTime String Expression:&Variant ?NamedFormat:VbDateTimeFormat
+	call FormatNumber String Expression:&Variant ?NumDigitsAfterDecimal:Long ?IncludeLeadingDigit:VbTriState ?UseParensForNegativeNumbers:VbTriState ?GroupDigits:VbTriState
+	call FormatPercent String Expression:&Variant ?NumDigitsAfterDecimal:Long ?IncludeLeadingDigit:VbTriState ?UseParensForNegativeNumbers:VbTriState ?GroupDigits:VbTriState
+	call FormatCurrency String Expression:&Variant ?NumDigitsAfterDecimal:Long ?IncludeLeadingDigit:VbTriState ?UseParensForNegativeNumbers:VbTriState ?GroupDigits:VbTriState
+	call WeekdayName String Weekday:Long ?Abbreviate:Boolean ?FirstDayOfWeek:VbDayOfWeek
+	call MonthName String Month:Long ?Abbreviate:Boolean
+	call Replace String Expression:String Find:String Replace:String ?Start:Long ?Count:Long ?Compare:VbCompareMethod
+	call StrReverse String Expression:String
+	call Join String SourceArray:&Variant ?Delimiter:&Variant
+	call Filter Variant SourceArray:&Variant Match:String ?Include:Boolean ?Compare:VbCompareMethod
+	call InStrRev Long StringCheck:String StringMatch:String ?Start:Long ?Compare:VbCompareMethod
+	call Split Variant Expression:String ?Delimiter:&Variant ?Limit:Long ?Compare:VbCompareMethod
+module Conversion
+	call Hex$ String Number:&Variant
+	call Hex Variant Number:&Variant
+	call Oct$ String Number:&Variant
+	call Oct Variant Number:&Variant
+	call MacID Long Constant:String
+	call Str$ String Number:&Variant
+	call Str Variant Number:&Variant
+	call Val Double String:String
+	call CStr String Expression:&Variant
+	call CByte Byte Expression:&Variant
+	call CBool Boolean Expression:&Variant
+	call CCur Currency Expression:&Variant
+	call CDate Date Expression:&Variant
+	call CVDate Variant Expression:&Variant
+	call CInt Integer Expression:&Variant
+	call CLng Long Expression:&Variant
+	call CLngLng LongLong Expression:&Variant
+	call CLngPtr LONG_PTR Expression:&Variant
+	call CSng Single Expression:&Variant
+	call CDbl Double Expression:&Variant
+	call CVar Variant Expression:&Variant
+	call CVErr Variant Expression:&Variant
+	call Error$ String ?ErrorNumber:&Variant
+	call Error Variant ?ErrorNumber:&Variant
+	call Fix Variant Number:&Variant
+	call Int Variant Number:&Variant
+	call CDec Variant Expression:&Variant
+alias LONG_PTR
+	LongLong
+module FileSystem
+	call ChDir - Path:String
+	call ChDrive - Drive:String
+	call EOF Boolean FileNumber:Integer
+	call FileAttr Long FileNumber:Integer ?ReturnType:Integer
+	call FileCopy - Source:String Destination:String
+	call FileDateTime Variant PathName:String
+	call FileLen Long PathName:String
+	call GetAttr VbFileAttribute PathName:String
+	call Kill - PathName:&Variant
+	call Loc Long FileNumber:Integer
+	call LOF Long FileNumber:Integer
+	call MkDir - Path:String
+	call Reset -
+	call RmDir - Path:String
+	call Seek Long FileNumber:Integer
+	call SetAttr - PathName:String Attributes:VbFileAttribute
+	call CurDir$ String ?Drive:&Variant
+	call CurDir Variant ?Drive:&Variant
+	call FreeFile Integer ?RangeNumber:&Variant
+	call Dir String ?PathName:&Variant ?Attributes:VbFileAttribute
+module DateTime
+	get Date Variant
+	let Date$ - :String
+	let Date - :&Variant
+	get Date$ String
+	call DateSerial Variant Year:Integer Month:Integer Day:Integer
+	call DateValue Variant Date:String
+	call Day Variant Date:&Variant
+	call Hour Variant Time:&Variant
+	call Minute Variant Time:&Variant
+	call Month Variant Date:&Variant
+	get Now Variant
+	call Second Variant Time:&Variant
+	get Time Variant
+	let Time$ - :String
+	let Time - :&Variant
+	get Time$ String
+	get Timer Single
+	call TimeSerial Variant Hour:Integer Minute:Integer Second:Integer
+	call TimeValue Variant Time:String
+	call Weekday Variant Date:&Variant ?FirstDayOfWeek:VbDayOfWeek
+	call Year Variant Date:&Variant
+	call DateAdd Variant Interval:String Number:Double Date:&Variant
+	call DateDiff Variant Interval:String Date1:&Variant Date2:&Variant ?FirstDayOfWeek:VbDayOfWeek ?FirstWeekOfYear:VbFirstWeekOfYear
+	call DatePart Variant Interval:String Date:&Variant ?FirstDayOfWeek:VbDayOfWeek ?FirstWeekOfYear:VbFirstWeekOfYear
+	get Calendar VbCalendar
+	let Calendar - :VbCalendar
+module Information
+	call Erl Long
+	call Err ErrObject
+	call IMEStatus VbIMEStatus
+	call IsArray Boolean VarName:&Variant
+	call IsDate Boolean Expression:&Variant
+	call IsEmpty Boolean Expression:&Variant
+	call IsError Boolean Expression:&Variant
+	call IsMissing Boolean ArgName:&Variant
+	call IsNull Boolean Expression:&Variant
+	call IsNumeric Boolean Expression:&Variant
+	call IsObject Boolean Expression:&Variant
+	call TypeName String VarName:&Variant
+	call VarType VbVarType VarName:&Variant
+	call QBColor Long Color:Integer
+	call RGB Long Red:Integer Green:Integer Blue:Integer
+class ErrObject new
+	default implements _ErrObject
+interface _ErrObject
+	*get Number Long
+	*let Number - :Long
+	get Source String
+	let Source - :String
+	get Description String
+	let Description - :String
+	get HelpFile String
+	let HelpFile - :String
+	get HelpContext Long
+	let HelpContext - :Long
+	call Raise - Number:Long ?Source:&Variant ?Description:&Variant ?HelpFile:&Variant ?HelpContext:&Variant
+	call Clear -
+	get LastDllError Long
+module Interaction
+	call AppActivate - Title:&Variant ?Wait:&Variant
+	call Beep -
+	call CreateObject Variant Class:String ?ServerName:String
+	call DoEvents Integer
+	call GetObject Variant ?PathName:&Variant ?Class:&Variant
+	call InputBox String Prompt:&Variant ?Title:&Variant ?Default:&Variant ?XPos:&Variant ?YPos:&Variant ?HelpFile:&Variant ?Context:&Variant
+	call MacScript String Script:String
+	call MsgBox VbMsgBoxResult Prompt:&Variant ?Buttons:VbMsgBoxStyle ?Title:&Variant ?HelpFile:&Variant ?Context:&Variant
+	call SendKeys - String:String ?Wait:&Variant
+	call Shell Double PathName:&Variant ?WindowStyle:VbAppWinStyle
+	call Partition Variant Number:&Variant Start:&Variant Stop:&Variant Interval:&Variant
+	call Choose Variant Index:Single +Choice:&Variant()
+	call Environ Variant Expression:&Variant
+	call Environ$ String Expression:&Variant
+	call Switch Variant +VarExpr:&Variant()
+	call Command Variant
+	call Command$ String
+	call IIf Variant Expression:&Variant TruePart:&Variant FalsePart:&Variant
+	call GetSetting String AppName:String Section:String Key:String ?Default:Variant
+	call SaveSetting - AppName:String Section:String Key:String Setting:String
+	call DeleteSetting - AppName:String ?Section:Variant ?Key:Variant
+	call GetAllSettings Variant AppName:String Section:String
+	call CallByName Variant Object:Object ProcName:String CallType:VbCallType Args:&Variant()
+module Math
+	call Abs Variant Number:&Variant
+	call Atn Double Number:Double
+	call Cos Double Number:Double
+	call Exp Double Number:Double
+	call Log Double Number:Double
+	call Randomize - ?Number:&Variant
+	call Rnd Single ?Number:&Variant
+	call Sin Double Number:Double
+	call Sqr Double Number:Double
+	call Tan Double Number:Double
+	call Sgn Variant Number:&Variant
+	call Round Variant Number:&Variant ?NumDigitsAfterDecimal:Long
+module Financial
+	call SLN Double Cost:Double Salvage:Double Life:Double
+	call SYD Double Cost:Double Salvage:Double Life:Double Period:Double
+	call DDB Double Cost:Double Salvage:Double Life:Double Period:Double ?Factor:&Variant
+	call IPmt Double Rate:Double Per:Double NPer:Double PV:Double ?FV:&Variant ?Due:&Variant
+	call PPmt Double Rate:Double Per:Double NPer:Double PV:Double ?FV:&Variant ?Due:&Variant
+	call Pmt Double Rate:Double NPer:Double PV:Double ?FV:&Variant ?Due:&Variant
+	call PV Double Rate:Double NPer:Double Pmt:Double ?FV:&Variant ?Due:&Variant
+	call FV Double Rate:Double NPer:Double Pmt:Double ?PV:&Variant ?Due:&Variant
+	call NPer Double Rate:Double Pmt:Double PV:Double ?FV:&Variant ?Due:&Variant
+	call Rate Double NPer:Double Pmt:Double PV:Double ?FV:&Variant ?Due:&Variant ?Guess:&Variant
+	call IRR Double ValueArray:&Double() ?Guess:&Variant
+	call MIRR Double ValueArray:&Double() FinanceRate:Double ReinvestRate:Double
+	call NPV Double Rate:Double ValueArray:&Double()
+module _HiddenModule
+	call Array Variant +ArgList:&Variant()
+	call InputB$ String Number:Long FileNumber:Integer
+	call InputB Variant Number:Long FileNumber:Integer
+	call Input$ String Number:Long FileNumber:Integer
+	call Input Variant Number:Long FileNumber:Integer
+	call Width - FileNumber:Integer Width:Integer
+	call VarPtr LONG_PTR Ptr:&-
+	call StrPtr LONG_PTR Ptr:String
+	call ObjPtr LONG_PTR Ptr:Unknown
+interface _HiddenInterface
+	!LCase
+	!Left
+	!LTrim
+	!Right
+	!RTrim
+	!Space
+	!Trim
+	!String
+	!UCase
+	!Str
+	!Chr
+	!Date
+	!Time
+	!Hex
+	!Oct
+	!LeftB
+	!RightB
+	!Mid
+	!MidB
+	!StrConv
+	!Error
+	!CurDir
+	!Format
+	!Environ
+	!Command
+	!ChrB
+	!ChrW
+interface _Collection
+	*call Item Variant Index:&Variant
+	call Add - Item:&Variant ?Key:&Variant ?Before:&Variant ?After:&Variant
+	call Count Long
+	call Remove - Index:&Variant
+	call _NewEnum Unknown
+class Collection new
+	default implements _Collection
+interface IRegExp
+interface IMatch
+interface IMatchCollection
+interface ISubMatches
+class RegExp new
+	default implements IRegExp
+class Match
+	default implements IMatch
+class MatchCollection
+	default implements IMatchCollection
+class SubMatches
+	default implements ISubMatches
+interface VBEGlobal
+	base stdole.IUnknown
+	call Load - Object:Object
+	call Unload - Object:Object
+	get UserForms Object
+class Global global new predeclared
+	default implements VBEGlobal
+enum VbQueryClose
+	vbAppWindows
+	vbFormMDIForm
+	vbFormCode
+	vbFormControlMenu
+	vbAppTaskManager
+module KeyCodeConstants
+	const vbKeyLButton Integer
+	const vbKeyRButton Integer
+	const vbKeyCancel Integer
+	const vbKeyMButton Integer
+	const vbKeyBack Integer
+	const vbKeyTab Integer
+	const vbKeyClear Integer
+	const vbKeyReturn Integer
+	const vbKeyShift Integer
+	const vbKeyControl Integer
+	const vbKeyMenu Integer
+	const vbKeyPause Integer
+	const vbKeyCapital Integer
+	const vbKeyEscape Integer
+	const vbKeySpace Integer
+	const vbKeyPageUp Integer
+	const vbKeyPageDown Integer
+	const vbKeyEnd Integer
+	const vbKeyHome Integer
+	const vbKeyLeft Integer
+	const vbKeyUp Integer
+	const vbKeyRight Integer
+	const vbKeyDown Integer
+	const vbKeySelect Integer
+	const vbKeyPrint Integer
+	const vbKeyExecute Integer
+	const vbKeySnapshot Integer
+	const vbKeyInsert Integer
+	const vbKeyDelete Integer
+	const vbKeyHelp Integer
+	const vbKeyNumlock Integer
+	const vbKeyA Integer
+	const vbKeyB Integer
+	const vbKeyC Integer
+	const vbKeyD Integer
+	const vbKeyE Integer
+	const vbKeyF Integer
+	const vbKeyG Integer
+	const vbKeyH Integer
+	const vbKeyI Integer
+	const vbKeyJ Integer
+	const vbKeyK Integer
+	const vbKeyL Integer
+	const vbKeyM Integer
+	const vbKeyN Integer
+	const vbKeyO Integer
+	const vbKeyP Integer
+	const vbKeyQ Integer
+	const vbKeyR Integer
+	const vbKeyS Integer
+	const vbKeyT Integer
+	const vbKeyU Integer
+	const vbKeyV Integer
+	const vbKeyW Integer
+	const vbKeyX Integer
+	const vbKeyY Integer
+	const vbKeyZ Integer
+	const vbKey0 Integer
+	const vbKey1 Integer
+	const vbKey2 Integer
+	const vbKey3 Integer
+	const vbKey4 Integer
+	const vbKey5 Integer
+	const vbKey6 Integer
+	const vbKey7 Integer
+	const vbKey8 Integer
+	const vbKey9 Integer
+	const vbKeyNumpad0 Integer
+	const vbKeyNumpad1 Integer
+	const vbKeyNumpad2 Integer
+	const vbKeyNumpad3 Integer
+	const vbKeyNumpad4 Integer
+	const vbKeyNumpad5 Integer
+	const vbKeyNumpad6 Integer
+	const vbKeyNumpad7 Integer
+	const vbKeyNumpad8 Integer
+	const vbKeyNumpad9 Integer
+	const vbKeyMultiply Integer
+	const vbKeyAdd Integer
+	const vbKeySeparator Integer
+	const vbKeySubtract Integer
+	const vbKeyDecimal Integer
+	const vbKeyDivide Integer
+	const vbKeyF1 Integer
+	const vbKeyF2 Integer
+	const vbKeyF3 Integer
+	const vbKeyF4 Integer
+	const vbKeyF5 Integer
+	const vbKeyF6 Integer
+	const vbKeyF7 Integer
+	const vbKeyF8 Integer
+	const vbKeyF9 Integer
+	const vbKeyF10 Integer
+	const vbKeyF11 Integer
+	const vbKeyF12 Integer
+	const vbKeyF13 Integer
+	const vbKeyF14 Integer
+	const vbKeyF15 Integer
+	const vbKeyF16 Integer
+module ColorConstants
+	const vbBlack Long
+	const vbRed Long
+	const vbGreen Long
+	const vbYellow Long
+	const vbBlue Long
+	const vbMagenta Long
+	const vbCyan Long
+	const vbWhite Long
+module SystemColorConstants
+	const vbScrollBars Long
+	const vbDesktop Long
+	const vbActiveTitleBar Long
+	const vbInactiveTitleBar Long
+	const vbMenuBar Long
+	const vbWindowBackground Long
+	const vbWindowFrame Long
+	const vbMenuText Long
+	const vbWindowText Long
+	const vbTitleBarText Long
+	const vbActiveBorder Long
+	const vbInactiveBorder Long
+	const vbApplicationWorkspace Long
+	const vbHighlight Long
+	const vbHighlightText Long
+	const vbButtonFace Long
+	const vbButtonShadow Long
+	const vbGrayText Long
+	const vbButtonText Long
+	const vbInactiveCaptionText Long
+	const vb3DHighlight Long
+	const vb3DFace Long
+	const vbMsgBox Long
+	const vbMsgBoxText Long
+	const vb3DShadow Long
+	const vb3DDKShadow Long
+	const vb3DLight Long
+	const vbInfoText Long
+	const vbInfoBackground Long
+alias _FormShowConstants
+	FormShowConstants
+enum FormShowConstants
+	vbModeless
+	vbModal

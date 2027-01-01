@@ -1,0 +1,125 @@
+# `Implements`, and the procedures for the events of a class.
+no  C T|Implements A ## S A|
+no  C T|Implements T
+no  C T|Implements R ## S A|Type R\nx As Long\nEnd Type
+yes C T|Private WithEvents o As K\n ## C K|Event ev(a)
+no  C T|Private WithEvents o As K\n ## C K|
+no  C T|Private WithEvents o As K\n ## C K|Sub s()\nEnd Sub
+yes C T|Private WithEvents o As K\nPrivate Sub o_ev(a)\nEnd Sub ## C K|Event ev(a)
+yes C T|Private WithEvents o As K\nPrivate Sub o_ev(b)\nEnd Sub ## C K|Event ev(a)
+no  C T|Private WithEvents o As K\nPrivate Sub o_ev()\nEnd Sub ## C K|Event ev(a)
+no  C T|Private WithEvents o As K\nPrivate Sub o_ev(a As Long)\nEnd Sub ## C K|Event ev(a)
+no  C T|Private WithEvents o As K\nPrivate Sub o_ev(ByVal a)\nEnd Sub ## C K|Event ev(a)
+no  C T|Private WithEvents o As K\nPrivate Sub o_ev(a, b)\nEnd Sub ## C K|Event ev(a)
+yes C T|Private WithEvents o As K\nPrivate Sub o_zz()\nEnd Sub ## C K|Event ev(a)
+no  C T|Private WithEvents o As K\nPrivate Function o_ev(a)\nEnd Function ## C K|Event ev(a)
+yes C T|Private WithEvents o As K\nPublic Sub o_ev(a)\nEnd Sub ## C K|Event ev(a)
+yes C T|Private WithEvents o As K\nPrivate Sub O_EV(a)\nEnd Sub ## C K|Event ev(a)
+no  C T|Private WithEvents o As K\nPrivate Sub o_ev(Optional a)\nEnd Sub ## C K|Event ev(a)
+no! C T|Private WithEvents o As K\nPrivate Property Get o_ev(a)\nEnd Property ## C K|Event ev(a)
+no  C T|Private WithEvents o As K\nSub P()\no.ev 1\nEnd Sub ## C K|Event ev(a)
+no  C T|Private WithEvents o As K\nSub P()\no.zz\nEnd Sub ## C K|Event ev(a)
+yes C T|Private WithEvents o As K\nPrivate o_ev ## C K|Event ev(a)
+no  C T|Dim WithEvents o As A ## S A|
+no! C T|Dim WithEvents o As T\nEvent z()
+no  C T|Implements I\n ## I I|Sub s(a)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(a)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+yes C T|Implements I\nPublic Sub I_s(a)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+yes C T|Implements I\nFriend Sub I_s(a)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(b)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+no  C T|Implements I\nPrivate Sub I_s()\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+no  C T|Implements I\nPrivate Sub I_s(a As Long)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+no  C T|Implements I\nPrivate Sub I_s(ByVal a)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+no  C T|Implements I\nPrivate Sub I_s(Optional a)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+no  C T|Implements I\nPrivate Sub I_s(a)\nEnd Sub ## I I|Sub s(Optional a)\nEnd Sub
+no  C T|Implements I\nPrivate Function I_s(a)\nEnd Function ## I I|Sub s(a)\nEnd Sub
+no  C T|Implements I\nPrivate Function I_s() As Long\nEnd Function ## I I|Function s() As String\nEnd Function
+no  C T|Implements I\nPrivate Function I_s()\nEnd Function ## I I|Function s() As String\nEnd Function
+no  C T|Implements I\nPrivate Function I_s() As Object\nEnd Function ## I I|Function s() As Collection\nEnd Function
+no  C T|Implements I\nPrivate Sub I_s(a, b)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(a)\nEnd Sub\nPrivate Sub I_zz()\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+yes C T|Implements I\nPrivate Sub i_S(a)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+yes C T|Implements I\n ## I I|Private Sub s(a)\nEnd Sub
+yes C T|Implements I\n ## I I|Friend Sub s(a)\nEnd Sub
+yes C T|Implements I\n ## I I|
+yes C T|Implements I\n ## I I|Private Sub Class_Initialize()\nEnd Sub
+yes C T|Implements I\n ## I I|Event ev()
+yes C T|Implements I\n ## I I|Public Enum E1\nm\nEnd Enum
+no  C T|Implements I\n ## I I|Public v
+no  C T|Implements I\nPrivate Property Get I_v()\nEnd Property ## I I|Public v
+no  C T|Implements I\nPrivate Property Get I_v()\nEnd Property\nPrivate Property Let I_v(a)\nEnd Property ## I I|Public v
+no! C T|Implements I\nPrivate Property Get I_v()\nEnd Property\nPrivate Property Let I_v(ByVal RHS)\nEnd Property\nPrivate Property Set I_v(ByVal RHS)\nEnd Property ## I I|Public v
+yes C T|Implements I\nPrivate Property Get I_v()\nEnd Property\nPrivate Property Let I_v(RHS)\nEnd Property\nPrivate Property Set I_v(RHS)\nEnd Property ## I I|Public v
+yes C T|Implements I\nPrivate Property Get I_v() As Long\nEnd Property\nPrivate Property Let I_v(ByVal RHS As Long)\nEnd Property ## I I|Public v As Long
+no! C T|Implements I\nPrivate Property Get I_v() As Long\nEnd Property\nPrivate Property Let I_v(RHS As Long)\nEnd Property ## I I|Public v As Long
+yes C T|Implements I\nPrivate Property Get I_v() As Object\nEnd Property\nPrivate Property Set I_v(ByVal RHS As Object)\nEnd Property ## I I|Public v As Object
+no! C T|Implements I\nPrivate Property Get I_v() As Object\nEnd Property\nPrivate Property Set I_v(RHS As Object)\nEnd Property ## I I|Public v As Object
+no  C T|Implements I\nPrivate I_v ## I I|Public v
+no  C T|Implements I\nPublic I_v ## I I|Public v
+yes C T|Implements I\nPrivate Property Get I_v()\nEnd Property ## I I|Property Get v()\nEnd Property
+no  C T|Implements I\n ## I I|Property Get v()\nEnd Property
+no  C T|Implements I\nPrivate Property Get I_v()\nEnd Property ## I I|Property Get v()\nEnd Property\nProperty Let v(a)\nEnd Property
+yes C T|Implements I\nPrivate Property Let I_v(b)\nEnd Property ## I I|Property Let v(a)\nEnd Property
+no  C T|Implements I\nPrivate Function I_v()\nEnd Function ## I I|Property Get v()\nEnd Property
+yes C T|Implements I\nPrivate Property Get I_v()\nEnd Property\nPrivate Property Let I_v(a)\nEnd Property ## I I|Property Get v()\nEnd Property
+no! C T|Implements VBAProject.I ## I I|Sub s()\nEnd Sub
+no  C T|Implements I\nImplements I ## I I|
+no  C T|Implements I\nSub P()\nMe.I_s\nEnd Sub ## I I|Sub s()\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(o As K)\nEnd Sub ## I I|Sub s(o As K)\nEnd Sub ## C K|
+yes C T|Implements I\nPrivate Sub I_s(o As VBAProject.K)\nEnd Sub ## I I|Sub s(o As K)\nEnd Sub ## C K|
+yes C T|Implements I\nPrivate Sub I_s(ParamArray a())\nEnd Sub ## I I|Sub s(ParamArray a())\nEnd Sub
+no  C T|Implements I\nPrivate Sub I_s(a())\nEnd Sub ## I I|Sub s(ParamArray a())\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(a As Long)\nEnd Sub ## I I|Sub s(a&)\nEnd Sub
+no  C T|Implements I\nPrivate Sub I_s(a() As Long)\nEnd Sub ## I I|Sub s(a As Long)\nEnd Sub
+no! C T|Implements I\nPrivate Sub I_s(Optional a = 1)\nEnd Sub ## I I|Sub s(Optional a = 2)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(a As E1)\nEnd Sub ## I I|Enum E1\nm\nEnd Enum\nSub s(a As E1)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(a As Long)\nEnd Sub ## I I|Enum E1\nm\nEnd Enum\nSub s(a As E1)\nEnd Sub
+no  S T|Sub P()\nx = 1\nEnd Sub ## I K|Public Sub s()\nEnd Sub ## C J|Implements K\nPrivate Sub K_s()\nEnd Sub\nSub Q()\nDim o As J\no.K_s\nEnd Sub
+no  S T|Sub P()\nDim o As J\no.s\nEnd Sub ## I K|Public Sub s()\nEnd Sub ## C J|Implements K\nPrivate Sub K_s()\nEnd Sub
+no! C T|Implements I\nPrivate Property Get I_v() As String\nEnd Property\nPrivate Property Let I_v(RHS As String)\nEnd Property ## I I|Public v As String
+yes C T|Implements I\nPrivate Property Get I_v() As String\nEnd Property\nPrivate Property Let I_v(ByVal RHS As String)\nEnd Property ## I I|Public v As String
+no! C T|Implements I\nPrivate Property Get I_v() As Boolean\nEnd Property\nPrivate Property Let I_v(RHS As Boolean)\nEnd Property ## I I|Public v As Boolean
+yes C T|Implements I\nPrivate Property Get I_v() As Boolean\nEnd Property\nPrivate Property Let I_v(ByVal RHS As Boolean)\nEnd Property ## I I|Public v As Boolean
+no! C T|Implements I\nPrivate Property Get I_v() As Date\nEnd Property\nPrivate Property Let I_v(RHS As Date)\nEnd Property ## I I|Public v As Date
+yes C T|Implements I\nPrivate Property Get I_v() As Date\nEnd Property\nPrivate Property Let I_v(ByVal RHS As Date)\nEnd Property ## I I|Public v As Date
+yes C T|Implements I\nPrivate Property Get I_v() As Variant\nEnd Property\nPrivate Property Let I_v(RHS As Variant)\nEnd Property\nPrivate Property Set I_v(RHS As Variant)\nEnd Property ## I I|Public v As Variant
+no! C T|Implements I\nPrivate Property Get I_v() As Variant\nEnd Property\nPrivate Property Let I_v(ByVal RHS As Variant)\nEnd Property\nPrivate Property Set I_v(ByVal RHS As Variant)\nEnd Property ## I I|Public v As Variant
+no  C T|Implements I\nPrivate Property Get I_v() As K\nEnd Property\nPrivate Property Let I_v(RHS As K)\nEnd Property ## I I|Public v As K ## C K|
+no  C T|Implements I\nPrivate Property Get I_v() As K\nEnd Property\nPrivate Property Let I_v(ByVal RHS As K)\nEnd Property ## I I|Public v As K ## C K|
+no! C T|Implements I\nPrivate Property Get I_v() As K\nEnd Property\nPrivate Property Set I_v(RHS As K)\nEnd Property ## I I|Public v As K ## C K|
+yes C T|Implements I\nPrivate Property Get I_v() As K\nEnd Property\nPrivate Property Set I_v(ByVal RHS As K)\nEnd Property ## I I|Public v As K ## C K|
+no! C T|Implements I\nPrivate Property Get I_v() As Collection\nEnd Property\nPrivate Property Let I_v(RHS As Collection)\nEnd Property ## I I|Public v As Collection
+no! C T|Implements I\nPrivate Property Get I_v() As Collection\nEnd Property\nPrivate Property Let I_v(ByVal RHS As Collection)\nEnd Property ## I I|Public v As Collection
+no! C T|Implements I\nPrivate Property Get I_v() As Collection\nEnd Property\nPrivate Property Set I_v(RHS As Collection)\nEnd Property ## I I|Public v As Collection
+yes C T|Implements I\nPrivate Property Get I_v() As Collection\nEnd Property\nPrivate Property Set I_v(ByVal RHS As Collection)\nEnd Property ## I I|Public v As Collection
+no! C T|Implements I\nPrivate Property Get I_v() As E\nEnd Property\nPrivate Property Let I_v(RHS As E)\nEnd Property ## I I|Public v As E ## S A|Enum E\nq\nEnd Enum
+yes C T|Implements I\nPrivate Property Get I_v() As E\nEnd Property\nPrivate Property Let I_v(ByVal RHS As E)\nEnd Property ## I I|Public v As E ## S A|Enum E\nq\nEnd Enum
+no  C T|Implements I\nPrivate Property Get I_v() As E\nEnd Property\nPrivate Property Set I_v(RHS As E)\nEnd Property ## I I|Public v As E ## S A|Enum E\nq\nEnd Enum
+no  C T|Implements I\nPrivate Property Get I_v() As E\nEnd Property\nPrivate Property Set I_v(ByVal RHS As E)\nEnd Property ## I I|Public v As E ## S A|Enum E\nq\nEnd Enum
+no  C T|Implements I\nPrivate Property Let I_v(ByVal RHS As Long)\nEnd Property ## I I|Public v As Long
+no! C T|Implements I\nPrivate Property Get I_v() As String\nEnd Property\nPrivate Property Let I_v(ByVal RHS As String)\nEnd Property ## I I|Public v As Long
+no  C T|Implements I\nPrivate Property Get I_v() As Long\nEnd Property\nPrivate Property Let I_v(ByVal RHS As Long)\nEnd Property ## I I|Public v As Long, w As Long
+yes C T|Implements I\nPrivate Property Get I_v() As String\nEnd Property\nPrivate Property Let I_v(ByVal RHS As String)\nEnd Property ## I I|Public v$
+yes C T|Implements I\nPrivate Sub I_s(a As Variant)\nEnd Sub ## I I|Sub s(a)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(a As Excel.Range)\nEnd Sub ## I I|Sub s(a As Range)\nEnd Sub
+no  C T|Implements I\nPrivate Sub I_s(a As Worksheet)\nEnd Sub ## I I|Sub s(a As Range)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(a As LongLong)\nEnd Sub ## I I|Sub s(a As LongPtr)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(a As Long)\nEnd Sub ## I I|Sub s(a As XlDirection)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(a() As Long)\nEnd Sub ## I I|Sub s(a() As Long)\nEnd Sub
+yes C T|Implements I\nPrivate Function I_s() As Long()\nEnd Function ## I I|Function s() As Long()\nEnd Function
+no  C T|Implements I\nPrivate Function I_s() As Long\nEnd Function ## I I|Function s() As Long()\nEnd Function
+yes C T|Implements I\nPrivate Property Get I_s(j)\nEnd Property ## I I|Property Get s(i)\nEnd Property
+no  C T|Implements I\nPrivate Property Get I_s()\nEnd Property ## I I|Property Get s(i)\nEnd Property
+no  C T|Implements I\nPrivate Property Let I_s(i)\nEnd Property ## I I|Property Let s(ByVal i)\nEnd Property
+no  C T|Implements I\nPrivate Property Let I_s(i)\nEnd Property ## I I|Property Set s(i As Object)\nEnd Property
+yes C T|Implements I\n ## I I|Private v\nDim w
+no! C T|Implements I\nPrivate Sub I_a_b()\nEnd Sub ## I I|Public Sub a_b()\nEnd Sub
+no  C T|Implements I\n ## I I|Implements J ## I J|Sub z()\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s()\nEnd Sub\nPublic Property Get I_s2()\nEnd Property ## I I|Sub s()\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(b, a)\nEnd Sub ## I I|Sub s(a, b)\nEnd Sub
+yes C T|Implements I\nPrivate Sub I_s(o As R)\nEnd Sub ## I I|Sub s(o As R)\nEnd Sub ## S A|Type R\nx As Long\nEnd Type
+no! C T|Implements I\nPrivate Sub I_s(Optional a)\nEnd Sub ## I I|Sub s(Optional a = 1)\nEnd Sub
+no! C T|Implements I\nPrivate Sub I_s(Optional a As Long = 0)\nEnd Sub ## I I|Sub s(Optional a As Long)\nEnd Sub
+no! C T|Implements Collection2
+no! C T|Implements ThisWorkbook
+no! C T|Implements A.K ## S A| ## I K|

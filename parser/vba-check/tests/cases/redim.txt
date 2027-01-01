@@ -1,0 +1,27 @@
+# `ReDim` with a name that is not a variable. It can declare a new one, from that line.
+yes S|Sub s0()\nEnd Sub\nSub P()\nReDim s0(1)\ns0(0) = 1\nEnd Sub
+yes S|Sub s0()\nEnd Sub\nSub P()\ns0\nReDim s0(1)\nEnd Sub
+no  S|Sub s0()\nEnd Sub\nSub P()\nReDim s0(1)\ns0\nEnd Sub
+yes S|Sub s0()\nEnd Sub\nSub P()\nReDim s0(1)\nErase s0\nDebug.Print UBound(s0)\nEnd Sub
+yes S|Sub s0(a)\nEnd Sub\nSub P()\nReDim s0(1)\nDebug.Print s0(0)\nEnd Sub
+yes S|Function f()\nEnd Function\nSub P()\nReDim f(1)\nEnd Sub
+yes S|Function f() As Long\nEnd Function\nSub P()\nReDim f(1)\nf(1) = 2\nEnd Sub
+yes S|Property Get f()\nEnd Property\nSub P()\nReDim f(1)\nEnd Sub
+no! S|Property Let f(v)\nEnd Property\nSub P()\nReDim f(1)\nEnd Sub
+yes S|Private Declare PtrSafe Sub f Lib "k" ()\nSub P()\nReDim f(1)\nEnd Sub
+no  S|Const f = 1\nSub P()\nReDim f(1)\nEnd Sub
+no  S|Enum e\nf\nEnd Enum\nSub P()\nReDim f(1)\nEnd Sub
+yes S|Sub P()\nReDim P(1)\nEnd Sub
+no  S|Sub P()\nReDim x(1)\nDim x\nEnd Sub
+no  S|Sub P()\nReDim x(1)\nConst x = 1\nEnd Sub
+no! S|Sub P()\nReDim x(1) As Long\nx = 1\nEnd Sub
+yes S|Sub P()\nReDim x(1) As Long\nx(1, 2) = 1\nEnd Sub
+no! S|Sub P()\nReDim x(1) As Long\nReDim x(1) As String\nEnd Sub
+no! S|Sub P()\nx = 1\nReDim x(1) As Long\nEnd Sub
+no! S|Option Explicit\nSub P()\nx(1) = 1\nReDim x(1) As Long\nEnd Sub
+yes S|Option Explicit\nSub P()\nReDim x(1) As Long\nx(1) = 1\nEnd Sub
+yes S|Enum e\nf\nEnd Enum\nSub P()\nReDim e(1)\nEnd Sub
+no! S|Sub P()\nReDim x(1) As Long\nDebug.Print x.y\nEnd Sub
+yes C|Event f()\nSub P()\nReDim f(1)\nEnd Sub
+yes C|Private Sub s0()\nEnd Sub\nSub P()\nReDim s0(1)\ns0(1) = 2\nEnd Sub
+no  C|Private Sub s0()\nEnd Sub\nSub P()\nReDim Me.s0(1)\nEnd Sub

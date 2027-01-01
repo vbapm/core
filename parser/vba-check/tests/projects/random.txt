@@ -1,0 +1,117 @@
+# Random projects that compile.
+yes S T|Sub Test()\nDim po As K\npo.s0\nEnd Sub ## S A|Public Property Get po() As Object\nEnd Property\nPublic Property Set po(p1 As Object)\nEnd Property ## C K|Public Sub s0()\nEnd Sub
+yes C T|Dim WithEvents X As I\nPrivate Sub X_e()\nEnd Sub\nSub X_zz()\nEnd Sub ## C I|Event e() ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Sub Test()\nDim n As New Q\nx = n.v\nEnd Sub ## S A|Public v ## P Q|Public v
+yes C T|Implements I\nPrivate Property Get I_n0(p1()) As String\nEnd Property ## I I|Property Get n0(p1()) As String\nEnd Property ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Sub Test()\nfo.K = 1\nEnd Sub ## S B|Public Function fo() As Object\nEnd Function ## C K|
+yes S T|Sub Test()\nSelect Case m1\nCase fk(1).pg\nEnd Select\nEnd Sub ## S B|Public Function fk(p1) As K\nEnd Function\nPublic Property Get pg()\nEnd Property ## C K|Public Enum E\nm1\nm2\nEnd Enum\nPublic Property Get pg()\nEnd Property
+yes C T|Event ev(p1)\nSub Test()\nRaiseEvent ev(1)\nEnd Sub
+yes S T|Sub Test()\nx = av.x Is Nothing\nEnd Sub ## P Q|Private av()
+yes S T|Sub Test()\nStatic pi\nEnd Sub ## P Q|Public Property Get pi(p1) As Long\nEnd Property\nPublic Property Let pi(p1, p2 As Long)\nEnd Property
+yes S T|Sub Test()\nDebug.Print fl\nEnd Sub ## C K|Public Function fl() As Long\nEnd Function
+yes C T|Implements I\nPrivate Property Get I_n0() As E\nEnd Property\nPrivate Property Let I_n0(ByVal p1 As E)\nEnd Property ## I I|Public n0 As E\nPrivate Sub n1()\nEnd Sub ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nK.sl\nEnd Sub ## S A|Public Sub sl(p1 As Long)\nEnd Sub ## C K| ## P Q|Private Sub sl(p1 As Long)\nEnd Sub
+yes S T|Sub Test()\nn.av p1:=1\nEnd Sub ## P Q|Private av()
+yes S T|Sub Test()\nSet o.po = Nothing\nEnd Sub ## S A|Public o As New K ## C K|Friend Property Get po() As Object\nEnd Property\nFriend Property Set po(p1 As Object)\nEnd Property
+yes C T|Implements I\nPrivate Function I_n0(p1)\nEnd Function\nPrivate Property Let I_n1(ByVal p1 As Long)\nEnd Property\nPrivate Property Get I_n2() As Long\nEnd Property\nPrivate Property Let I_n2(ByVal p1 As E)\nEnd Property ## I I|Public n2 As E\nFunction n0(p1)\nEnd Function\nProperty Let n1(ByVal p1 As Long)\nEnd Property ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nErase A.af\nEnd Sub ## S A|Public af(1, 2) As String
+yes S T|Sub Test()\nFor Each v In ad!z\nNext\nEnd Sub ## S A|Public v ## C K|Private ad() As Long
+yes S T|Sub Test()\nf1: x = 1\nEnd Sub ## S A|Public Function f1(p1) As Long\nEnd Function
+yes S T|Sub Test()\nx = K.pl\nEnd Sub ## S A|Public Property Let pl(p1)\nEnd Property ## C K|Public Property Let pl(p1)\nEnd Property
+yes S T|Sub Test()\nIf m1 Then x = 1\nEnd Sub ## S A|Public Enum E\nm1\nm2\nEnd Enum
+yes S T|Sub Test()\nfk.fl = q.A(1)\nEnd Sub ## S A|Private q As K\nPrivate Function fk() As K\nEnd Function ## S B|Public Function fl() As Long\nEnd Function ## C K|
+yes C T|Implements I\nPrivate Property Get I_n0() As Long\nEnd Property\nPrivate Property Let I_n0(ByVal p1 As Long)\nEnd Property ## I I|Public n0 As Long ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Implements I\nPrivate Function I_n0(p1 As A.R)\nEnd Function\nPrivate Function I_n1(p1 As R) As K\nEnd Function ## I I|Function n0(p1 As A.R)\nEnd Function\nFunction n1(p1 As R) As K\nEnd Function ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nDim pg\npg = 1\nx = pg\nEnd Sub ## P Q|Public Property Get pg()\nEnd Property
+yes C T|Implements I\nPrivate Function I_n1(p1())\nEnd Function\nPrivate Sub I_n2(p1 As String)\nEnd Sub ## I I|Private Sub n0()\nEnd Sub\nFunction n1(p1())\nEnd Function\nSub n2(p1 As String)\nEnd Sub ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Sub Test()\nSet Q.q = Nothing\nEnd Sub ## C K| ## P Q|Public q As K
+yes S T|Sub Test()\nDim n As K\nx = n.v\nEnd Sub ## S B|Public v ## C K|Public v
+yes S T|Sub Test()\nQ.fo 1\nEnd Sub ## P Q|Public Function fo() As Object\nEnd Function
+yes S T|Private Function fu() As R\nEnd Function\nSub Test()\nReDim fu(1)\nEnd Sub ## P Q|Public Enum R\nx\nEnd Enum
+yes S T|Sub Test()\nA.fo 1\nEnd Sub ## S A|Public Function fo() As Object\nEnd Function
+yes C T|Sub Test()\nCall u.x(1)\nEnd Sub ## C K|Private u As R ## P Q|Public Enum R\nx\nEnd Enum
+yes S T|Sub Test()\nx = UBound(o.K)\nEnd Sub ## S A|Public o As Object ## C K|
+yes S T|Sub Test()\nDim n As K\nn.fk = 1\nEnd Sub ## C K|Public Function fk() As K\nEnd Function
+yes S T|Public q As K\nSub Test()\nA.o.s0 o.q\nEnd Sub ## S A|Public o As Object\nPublic Sub s0()\nEnd Sub ## C K|
+yes S T|Sub Test()\nWith af\n.pi\nEnd With\nEnd Sub ## S B|Public Property Get pi(p1) As Long\nEnd Property\nPublic Property Let pi(p1, p2 As Long)\nEnd Property ## C K|Private af(1, 2) As String ## P Q|Friend Property Get pi(p1) As Long\nEnd Property\nFriend Property Let pi(p1, p2 As Long)\nEnd Property
+yes C T|Sub Test()\nQ.fk = 1\nEnd Sub ## C K| ## P Q|Public Function fk() As K\nEnd Function
+yes S T|Sub Test()\nDim n As K\nn.fl\nEnd Sub ## C K|Public Function fl() As Long\nEnd Function
+yes S T|Sub Test()\nCall A.d(1)\nEnd Sub ## S A|Public Declare PtrSafe Sub d Lib "l" (ByVal p1 As Long)
+yes S T|Sub Test()\nSet A.po = Nothing\nEnd Sub ## S A|Public Property Get po() As Object\nEnd Property\nPublic Property Set po(p1 As Object)\nEnd Property
+yes C T|Sub Test()\nConst z = A.k\nEnd Sub ## S A|Public Const k = 1
+yes S T|Sub Test()\nDim fl As K\nfl.s0\nEnd Sub ## C K|Friend Function fl() As Long\nEnd Function\nPublic Sub s0()\nEnd Sub
+yes C T|Dim WithEvents X As I\nPrivate Sub X_e(p1 As Object)\nEnd Sub ## C I|Event e(p1 As Object) ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nDim n As New Q\nx = n.fa\nEnd Sub ## S A|Public Function fa() As Long()\nEnd Function ## P Q|Public Function fa() As Long()\nEnd Function
+yes S T|Sub Test()\nWith u.x\n.x = 1\nEnd With\nEnd Sub ## S A|Public Enum R\nx\nEnd Enum ## P Q|Private u As R
+yes C T|Implements I\nPrivate Sub I_n0(p1, p2)\nEnd Sub ## I I|Sub n0(p1, p2)\nEnd Sub ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Public Enum E\nm1\nm2\nEnd Enum\nSub Test()\nQ.fe\nEnd Sub ## P Q|Public Function fe() As E\nEnd Function
+yes S T|Public Function fa() As Long()\nEnd Function\nSub Test()\nn.fa = 1\nEnd Sub
+yes C T|Sub Test()\nSelect Case E.m1\nCase en\nEnd Select\nEnd Sub ## S A|Public en As E ## S B|Private Enum E\nm1\nm2\nEnd Enum ## P Q|Public Enum E\nm1\nm2\nEnd Enum
+yes S T|Sub Test()\nx = v.x Is Nothing\nEnd Sub ## C K|Public v
+yes S T|Sub Test()\nStatic T\nEnd Sub
+yes C T|Implements I\nPrivate Function I_n0(p1 As E) As Long\nEnd Function\nPrivate Property Get I_n1() As Long\nEnd Property\nPrivate Property Let I_n1(ByVal p1 As E)\nEnd Property ## I I|Public n1 As E\nFunction n0(p1 As E) As E\nEnd Function ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Sub Test()\nK.s2\nEnd Sub ## C K|Private Sub s2(p1, Optional p2)\nEnd Sub
+yes S T|Sub Test()\nK.pi p1:=1\nEnd Sub ## C K|Public Property Get pi(p1) As Long\nEnd Property\nPublic Property Let pi(p1, p2 As Long)\nEnd Property
+yes C T|Implements I\nPrivate Property Get I_n0(p1 As A.R)\nEnd Property\nPrivate Property Get I_n1(p1) As E\nEnd Property\nPrivate Property Get I_n2() As Long\nEnd Property\nPrivate Property Let I_n2(ByVal p1 As Long)\nEnd Property ## I I|Public n2 As Long\nProperty Get n0(p1 As A.R)\nEnd Property\nProperty Get n1(p1) As E\nEnd Property ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nErase o.fv\nEnd Sub ## S A|Public o As Object\nPublic Function fv()\nEnd Function
+yes C T|Sub Test()\nFor Each v In o.q\nNext\nEnd Sub ## S B|Public v ## C K|Private o As K ## P Q|Public v\nPublic q As K
+yes S T|Sub Test()\nRange: x = 1\nEnd Sub ## S A|Public Const Range = 1 ## P Q|Public Function Range(p1) As Long\nEnd Function
+yes S T|Sub Test()\nIf o.B Then x = 1\nEnd Sub ## S A|Private o As Object ## S B|
+yes S T|Sub Test()\nQ.o.ad = k\nEnd Sub ## S B|Public o As K ## C K|Private ad() As Long ## P Q|Public o As Object\nPrivate Const k As String = "a"
+yes C T|Implements I\nPrivate Property Get I_n0() As Date\nEnd Property\nPrivate Property Let I_n0(ByVal p1 As Date)\nEnd Property ## I I|Public n0 As Date ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Implements I\nPrivate Property Get I_n1(ByVal p1 As Long)\nEnd Property ## I I|Private Sub n0()\nEnd Sub\nProperty Get n1(ByVal p1 As Long)\nEnd Property ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nDim Range\nRange = 1\nx = Range\nEnd Sub ## S A|Public Function Range(p1) As Long\nEnd Function
+yes C T|Implements I\nPrivate Function I_n0(p1, p2) As K\nEnd Function\nPrivate Property Let I_n2(ByVal p1 As Long)\nEnd Property ## I I|Function n0(p1, p2) As K\nEnd Function\nFriend Sub n1()\nEnd Sub\nProperty Let n2(ByVal p1 As Long)\nEnd Property ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nSet Q.pm = Nothing\nEnd Sub ## P Q|Public Property Get pm()\nEnd Property\nPrivate Property Let pm(p1)\nEnd Property
+yes S T|Sub Test()\nDim n As K\nx = n.fl\nEnd Sub ## C K|Public Function fl() As Long\nEnd Function
+yes C T|Sub Test()\nQ.f1 1\nEnd Sub ## C K|Public Function f1(p1) As Long\nEnd Function ## P Q|Public Function f1(p1) As Long\nEnd Function
+yes S T|Sub Test()\nReDim f1(1)\nEnd Sub ## S A|Public Function f1(p1) As Long\nEnd Function
+yes S T|Sub Test()\nA.f1 1\nEnd Sub ## S A|Public Function f1(p1) As Long\nEnd Function
+yes S T|Sub Test()\nCall q.o(1)\nEnd Sub ## S A|Public o As K ## C K|Private q As K
+yes S T|Sub Test()\nx = UBound(k)\nEnd Sub ## P Q|Private Const k As String = "a"
+yes S T|Sub Test()\nn.fv 1\nEnd Sub ## S A|Public Function fv()\nEnd Function
+yes S T|Sub Test()\nfo.k New K\nEnd Sub ## S B|Private Function fo() As Object\nEnd Function ## C K|Private Const k = 1
+yes C T|Sub Test()\nReDim A.av(1)\nEnd Sub ## S A|Public av()
+yes S T|Public Property Let pl(p1)\nEnd Property\nSub Test()\nWith Q.o.Left\n.pl\nEnd With\nEnd Sub ## S B|Public o As Object ## P Q|Public o As Object\nPrivate Function Left(p1)\nEnd Function
+yes C T|Sub Test()\nQ.s = 1\nEnd Sub ## P Q|Public s As String
+yes C T|Public Enum R\nx\nEnd Enum\nSub Test()\nu.x Cells, 1\nEnd Sub ## P Q|Private u As R
+yes S T|Sub Test()\nCall A.s0\nEnd Sub ## S A|Public Sub s0()\nEnd Sub
+yes C T|Sub Test()\nSet A.fv = Nothing\nEnd Sub ## S A|Public Function fv()\nEnd Function
+yes C T|Sub Test()\nConst z = A.m1\nEnd Sub ## S A|Public Enum E\nm1\nm2\nEnd Enum
+yes S T|Sub Test()\nDim k As K\nk.s0\nEnd Sub ## C K|Public Sub s0()\nEnd Sub ## P Q|Private Const k = 1
+yes C T|Dim WithEvents X As I\nPrivate Sub X_e(p1 As String)\nEnd Sub ## C I|Event e(p1 As String) ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nDim n As New Q\nx = n.o\nEnd Sub ## C K|Public o As Object ## P Q|Public o As New K
+yes S T|Private Sub s2(p1, Optional p2)\nEnd Sub\nSub Test()\nWith o.s2\n.x = 1\nEnd With\nEnd Sub ## C K| ## P Q|Public o As New K
+yes C T|Implements I\nPrivate Property Let I_n0(ByVal p1 As E)\nEnd Property ## I I|Property Let n0(ByVal p1 As Long)\nEnd Property ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Sub Test()\nQ.fl\nEnd Sub ## P Q|Public Function fl() As Long\nEnd Function
+yes S T|Sub Test()\nfo.T = 1\nEnd Sub ## S A|Public Function fo() As Object\nEnd Function
+yes S T|Sub Test()\nx = K.fv Is Nothing\nEnd Sub ## C K|Public Function fv()\nEnd Function
+yes S T|Public Enum E\nm1\nm2\nEnd Enum\nSub Test()\nStatic fe\nEnd Sub ## S A|Public Function fe() As E\nEnd Function ## S B|Public Function fe() As E\nEnd Function
+yes S T|Sub Test()\nDebug.Print o.s0\nEnd Sub ## S A|Private Sub s0()\nEnd Sub ## P Q|Public o As Object
+yes C T|Implements I\nPrivate Property Let I_n0(ByVal p1 As Long)\nEnd Property\nPrivate Property Get I_n1() As Long\nEnd Property\nPrivate Property Let I_n1(ByVal p1 As Long)\nEnd Property ## I I|Public n1 As Long\nProperty Let n0(ByVal p1 As Long)\nEnd Property ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\no.R\nEnd Sub ## S A|Public Enum R\nx\nEnd Enum ## C K|Public o As K
+yes S T|Sub Test()\nd p1:=1\nEnd Sub ## S A|Public Declare PtrSafe Sub d Lib "l" (ByVal p1 As Long) ## P Q|Private Declare PtrSafe Sub d Lib "l" (ByVal p1 As Long)
+yes C T|Implements I\nPrivate Property Get I_n2(p1)\nEnd Property ## I I|Friend Sub n0()\nEnd Sub\nFriend Sub n1()\nEnd Sub\nProperty Get n2(p1)\nEnd Property ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Implements I\n ## I I|Private Sub n0()\nEnd Sub\nPrivate Sub n1()\nEnd Sub ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Sub Test()\nad: x = 1\nEnd Sub ## C K|Private ad() As Long
+yes S T|Sub Test()\nStatic d\nEnd Sub ## S A|Public Declare PtrSafe Sub d Lib "l" (ByVal p1 As Long)
+yes C T|Dim WithEvents X As I\nPrivate Sub X_e(p1())\nEnd Sub ## C I|Event e(p1()) ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes D ThisWorkbook|Sub Test()\nDim pg As K\npg.s0\nEnd Sub ## S A|Private Sub s0()\nEnd Sub ## S B|Public Property Get pg()\nEnd Property ## C K|Public Property Get pg()\nEnd Property\nPublic Sub s0()\nEnd Sub
+yes C T|Sub Test()\nCall fu.x\nEnd Sub ## S B|Public Enum R\nx\nEnd Enum ## P Q|Private Function fu() As R\nEnd Function
+yes C T|Implements I\nPrivate Property Get I_n1() As Long\nEnd Property\nPrivate Property Let I_n1(ByVal p1 As Long)\nEnd Property ## I I|Public n1 As E\nPrivate Sub n0()\nEnd Sub\nPrivate Sub n2()\nEnd Sub ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nDebug.Print A.fl\nEnd Sub ## S A|Public Function fl() As Long\nEnd Function
+yes D ThisWorkbook|Sub Test()\nErase K.pm\nEnd Sub ## C K|Public Property Get pm()\nEnd Property\nPrivate Property Let pm(p1)\nEnd Property
+yes C T|Implements I\nPrivate Property Get I_n1() As Long\nEnd Property\nPrivate Property Let I_n1(ByVal p1 As E)\nEnd Property ## I I|Public n1 As E\nFriend Sub n0()\nEnd Sub ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Sub Test()\nIf n.B Then x = 1\nEnd Sub ## S B|
+yes C T|Implements I\nPrivate Function I_n0(p1, p2) As Long()\nEnd Function ## I I|Function n0(p1, p2) As Long()\nEnd Function ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes S T|Sub Test()\nfv = y0\nEnd Sub ## S A|Public Function fv()\nEnd Function
+yes S T|Sub Test()\nWith fo.o.zz\n.x = 1\nEnd With\nEnd Sub ## P Q|Public o As Object\nPublic Function fo() As Object\nEnd Function
+yes S T|Sub Test()\nu.x 1\nEnd Sub ## S B|Public Enum R\nx\nEnd Enum ## P Q|Private u As R
+yes C T|Event ev(p1)\nSub Test()\nRaiseEvent ev(1)\nEnd Sub
+yes C T|Option Explicit\nDim x, y0\n\nSub Test()\nDim Range\nRange = 1\nx = Range\nEnd Sub ## P Q|Private Const Range = 1
+yes C T|Public Sub s0()\nEnd Sub\nSub Test()\nReDim s0(1)\nEnd Sub ## P Q|Public Sub s0()\nEnd Sub
+yes C T|Implements I\nPrivate Property Get I_n0() As Date\nEnd Property\nPrivate Property Let I_n0(ByVal p1 As Date)\nEnd Property ## I I|Public n0 As Date ## S A|Public Type R\nx As Long\nEnd Type\nPublic Enum E\nm1\nEnd Enum ## C K|
+yes C T|Sub Test()\nDim n As K\nx = n.fl\nEnd Sub ## C K|Public Function fl() As Long\nEnd Function
+yes C T|Sub Test()\nA.Range 1\nEnd Sub ## S A|Public Function Range(p1) As Long\nEnd Function
+yes C T|Sub Test()\nSet A.q = Nothing\nEnd Sub ## S A|Public q As K ## C K|Public q As K
+yes S T|Option Explicit\nDim x, y0\n\nSub Test()\nCall A.fv\nEnd Sub ## S A|Public Function fv()\nEnd Function ## P Q|Public Function fv()\nEnd Function

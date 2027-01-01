@@ -1,0 +1,160 @@
+# Functions in constant values, and properties whose `Let` takes any value.
+yes S|Const k = 1\nDim v\nSub P()\nDim a(Len("a")) As Long\nEnd Sub
+yes S|Const k = 1\nDim v\nSub P()\nDim a(LenB("a")) As Long\nEnd Sub
+yes S|Const k = 1\nDim v\nSub P()\nDim a(Abs(1)) As Long\nEnd Sub
+yes S|Const k = 1\nDim v\nSub P()\nDim a(Int(1)) As Long\nEnd Sub
+yes S|Const k = 1\nDim v\nSub P()\nDim a(Fix(1)) As Long\nEnd Sub
+yes S|Const k = 1\nDim v\nSub P()\nDim a(Sgn(1)) As Long\nEnd Sub
+yes S|Const k = 1\nDim v\nSub P()\nDim a(CLng(1)) As Long\nEnd Sub
+yes S|Const k = 1\nDim v\nSub P()\nDim a(CInt(1)) As Long\nEnd Sub
+yes S|Const k = 1\nDim v\nSub P()\nDim a(CStr(1)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(Asc("a")) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(AscW("a")) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(Chr(1)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(Rnd(1)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(Sqr(4)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(UBound(1)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(Range(1)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(RGB(1, 2, 3)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(Val("1")) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(InStr("a", "a")) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(IIf(True, 1, 2)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(VBA.Len("a")) As Long\nEnd Sub
+no! S|Const k = 1\nDim v\nSub P()\nDim a(Len(k)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(Len(v)) As Long\nEnd Sub
+no! S|Const k = 1\nDim v\nSub P()\nDim a(Rnd) As Long\nEnd Sub
+no! S|Const k = 1\nDim v\nSub P()\nDim a(Now) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(CLngPtr(1)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(VarType(1)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(Hex(1)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(Year(1)) As Long\nEnd Sub
+no  S|Const k = 1\nDim v\nSub P()\nDim a(zz(1)) As Long\nEnd Sub
+yes S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = Abs(1))\nEnd Sub
+yes S|Enum e\nx = Abs(1)\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+yes S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = CLng(1))\nEnd Sub
+yes S|Enum e\nx = CLng(1)\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+no  S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = Chr(1))\nEnd Sub
+no  S|Enum e\nx = Chr(1)\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+no  S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = Asc("a"))\nEnd Sub
+no  S|Enum e\nx = Asc("a")\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+yes S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = Sgn(1))\nEnd Sub
+yes S|Enum e\nx = Sgn(1)\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+no  S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = VBA.Len("a"))\nEnd Sub
+no  S|Enum e\nx = VBA.Len("a")\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+no  S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = Range(1))\nEnd Sub
+no  S|Enum e\nx = Range(1)\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+no  S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = Sqr(4))\nEnd Sub
+no  S|Enum e\nx = Sqr(4)\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+no  S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = v(1))\nEnd Sub
+no  S|Enum e\nx = v(1)\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+no  S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = g(1))\nEnd Sub
+no  S|Enum e\nx = g(1)\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+yes S|Dim v\nFunction g(a)\nEnd Function\nSub P(Optional a = Len("a") + 1)\nEnd Sub
+yes S|Enum e\nx = Len("a") + 1\nEnd Enum\nDim v\nFunction g(a)\nEnd Function
+no  S|Const c = Abs(1)
+yes S|Dim a(Abs(1)) As Long
+yes S|Type u\nx(Abs(1)) As Long\nEnd Type
+no  S|Dim s As String * Abs(1)
+yes S|Dim a(1 To Abs(1)) As Long
+no  S|Const c = CLng(1)
+yes S|Dim a(CLng(1)) As Long
+yes S|Type u\nx(CLng(1)) As Long\nEnd Type
+no  S|Dim s As String * CLng(1)
+yes S|Dim a(1 To CLng(1)) As Long
+no  S|Const c = Chr(1)
+no  S|Dim a(Chr(1)) As Long
+no  S|Type u\nx(Chr(1)) As Long\nEnd Type
+no  S|Dim s As String * Chr(1)
+no  S|Dim a(1 To Chr(1)) As Long
+no  S|Const c = Len("a")
+yes S|Dim a(Len("a")) As Long
+yes S|Type u\nx(Len("a")) As Long\nEnd Type
+no  S|Dim s As String * Len("a")
+yes S|Dim a(1 To Len("a")) As Long
+no  S|Const c = Int(1)
+yes S|Dim a(Int(1)) As Long
+yes S|Type u\nx(Int(1)) As Long\nEnd Type
+no  S|Dim s As String * Int(1)
+yes S|Dim a(1 To Int(1)) As Long
+yes S|Property Let p(x)\nEnd Property\nProperty Get p() As Collection\nEnd Property
+yes S|Property Let p(x)\nEnd Property\nProperty Get p() As Object\nEnd Property
+yes S|Property Let p(x)\nEnd Property\nProperty Get p() As VBA.Collection\nEnd Property
+yes S|Property Let p(x As Variant)\nEnd Property\nProperty Get p() As Collection\nEnd Property
+no  S|Property Let p(x As Object)\nEnd Property\nProperty Get p() As Collection\nEnd Property
+no  S|Property Let p(x As Collection)\nEnd Property\nProperty Get p() As Object\nEnd Property
+no  S|Property Let p(x)\nEnd Property\nProperty Get p() As Long\nEnd Property
+no  S|Property Let p(x As Long)\nEnd Property\nProperty Get p()\nEnd Property
+no  S|Property Let p(x As Collection)\nEnd Property\nProperty Get p()\nEnd Property
+no  S|Property Let p(x As Object)\nEnd Property\nProperty Get p()\nEnd Property
+no! S|Property Let p(x As Long)\nEnd Property\nProperty Get p() As Collection\nEnd Property
+no! S|Property Let p(x As Collection)\nEnd Property\nProperty Get p() As Long\nEnd Property
+no  S|Property Let p(x As Integer)\nEnd Property\nProperty Get p() As Long\nEnd Property
+no  S|Property Let p(x As Long)\nEnd Property\nProperty Get p() As Date\nEnd Property
+yes S|Property Let p(x)\nEnd Property\nProperty Get p() As Excel.Range\nEnd Property
+no  S|Property Let p(x As Worksheet)\nEnd Property\nProperty Get p() As Range\nEnd Property
+no  S|Property Let p(x As Excel.Range)\nEnd Property\nProperty Get p() As VBA.Collection\nEnd Property
+yes S|Property Get p() As Collection\nEnd Property\nProperty Let p(x)\nEnd Property
+yes S|Property Get p() As Object\nEnd Property\nProperty Let p(x)\nEnd Property
+yes S|Property Get p() As VBA.Collection\nEnd Property\nProperty Let p(x)\nEnd Property
+yes S|Property Get p() As Collection\nEnd Property\nProperty Let p(x As Variant)\nEnd Property
+no  S|Property Get p() As Collection\nEnd Property\nProperty Let p(x As Object)\nEnd Property
+no  S|Property Get p() As Object\nEnd Property\nProperty Let p(x As Collection)\nEnd Property
+no  S|Property Get p() As Long\nEnd Property\nProperty Let p(x)\nEnd Property
+no  S|Property Get p()\nEnd Property\nProperty Let p(x As Long)\nEnd Property
+no  S|Property Get p()\nEnd Property\nProperty Let p(x As Collection)\nEnd Property
+no  S|Property Get p()\nEnd Property\nProperty Let p(x As Object)\nEnd Property
+no! S|Property Get p() As Collection\nEnd Property\nProperty Let p(x As Long)\nEnd Property
+no! S|Property Get p() As Long\nEnd Property\nProperty Let p(x As Collection)\nEnd Property
+no  S|Property Get p() As Long\nEnd Property\nProperty Let p(x As Integer)\nEnd Property
+no  S|Property Get p() As Date\nEnd Property\nProperty Let p(x As Long)\nEnd Property
+yes S|Property Get p() As Excel.Range\nEnd Property\nProperty Let p(x)\nEnd Property
+no  S|Property Get p() As Range\nEnd Property\nProperty Let p(x As Worksheet)\nEnd Property
+no  S|Property Get p() As VBA.Collection\nEnd Property\nProperty Let p(x As Excel.Range)\nEnd Property
+yes S|Private Property Let p(x)\nEnd Property\nPrivate Property Get p() As VBA.Collection\nEnd Property
+yes S|Private Property Get p() As VBA.Collection\nEnd Property\nPrivate Property Let p(x)\nEnd Property
+no! S|Dim a(CBool(1)) As Long
+yes S|Dim a(CByte(1)) As Long
+yes S|Dim a(CCur(1)) As Long
+yes S|Dim a(CDate(1)) As Long
+yes S|Dim a(CDbl(1)) As Long
+no  S|Dim a(CDec(1)) As Long
+yes S|Dim a(CSng(1)) As Long
+yes S|Dim a(CVar(1)) As Long
+no  S|Dim a(CLngLng(1)) As Long
+no  S|Dim a(CVErr(1)) As Long
+no! S|Dim a(Not(1)) As Long
+no  S|Dim a(Oct(1)) As Long
+no  S|Dim a(Str(1)) As Long
+no  S|Dim a(Mid(1)) As Long
+no  S|Dim a(Left(1)) As Long
+no  S|Dim a(LBound(1)) As Long
+no  S|Dim a(Array(1)) As Long
+no  S|Dim a(Date(1)) As Long
+no  S|Dim a(Error(1)) As Long
+no  S|Dim a(Trim(1)) As Long
+no  S|Dim a(LCase(1)) As Long
+no  S|Dim a(Space(1)) As Long
+no  S|Dim a(String(1)) As Long
+no  S|Dim a(Round(1)) As Long
+no  S|Dim a(Exp(1)) As Long
+yes S|Const k = 1\nDim a(Abs(k)) As Long
+no  S|Dim v\nDim a(Abs(v)) As Long
+yes S|Dim a(Abs(Abs(1)) + 1) As Long
+no  S|Dim a(Abs(Sqr(4))) As Long
+yes S|Const k = "a"\nDim a(Len(k)) As Long
+no  S|Sub P()\nConst c = 1 + Abs(1)\nEnd Sub
+no! S|Dim a(Abs(number:=1)) As Long
+yes S|Sub P(Optional a As String = CStr(1))\nEnd Sub
+yes S|Enum e\nx = CBool(1)\nEnd Enum
+yes S|Option Base 1\nType u\ny(0) As Integer\nEnd Type
+no  S|Option Base 1\nType u\ny(-1) As Integer\nEnd Type
+no  S|Type u\ny(-1) As Integer\nEnd Type
+no  S|Option Base 1\nType u\ny(3 To 1) As Integer\nEnd Type
+no  S|Option Base 1\nPrivate y(0) As Integer
+no  S|Option Base 1\nSub P()\nStatic y(0) As Integer\nEnd Sub
+yes S|Option Base 1\nSub P()\nReDim y(0) As Integer\nEnd Sub
+no  S|Option Base 1\nSub P()\nDim y(1, 0) As Integer\nEnd Sub
+yes S|Option Base 1\nType u\ny(1, 0) As Integer\nEnd Type
+yes S|Option Base 0\nDim y(0) As Integer
+yes S|Dim y(0) As Integer
+no  S|Dim y(0 To -1) As Integer

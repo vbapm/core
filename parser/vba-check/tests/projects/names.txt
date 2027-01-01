@@ -1,0 +1,243 @@
+# Names of other modules, with and without the name of the module.
+yes S T|Option Explicit\nSub P()\nx = 1\nEnd Sub ## S A|Public x
+no! S T|Option Explicit\nSub P()\nx = 1\nEnd Sub ## S A|Dim x
+no! S T|Option Explicit\nSub P()\nx = 1\nEnd Sub ## S A|Private x
+yes S T|Option Explicit\nSub P()\nx = 1\nEnd Sub ## S A|Global x
+no  S T|Option Explicit\nSub P()\nx = 1\nEnd Sub ## S A|Public Const x = 1
+no! S T|Option Explicit\nSub P()\nx = 1\nEnd Sub ## S A|Const x = 1
+no! S T|Option Explicit\nSub P()\nx = 1\nEnd Sub ## S A|Private Const x = 1
+yes S T|Option Explicit\nSub P()\nA.x = 1\nEnd Sub ## S A|Public x
+no  S T|Option Explicit\nSub P()\nA.x = 1\nEnd Sub ## S A|Dim x
+no  S T|Option Explicit\nSub P()\nA.x = 1\nEnd Sub ## S A|Private x
+yes S T|Option Explicit\nSub P()\nA.x = 1\nEnd Sub ## S A|Global x
+no  S T|Option Explicit\nSub P()\nA.x = 1\nEnd Sub ## S A|Public Const x = 1
+no  S T|Option Explicit\nSub P()\nA.x = 1\nEnd Sub ## S A|Const x = 1
+no  S T|Option Explicit\nSub P()\nA.x = 1\nEnd Sub ## S A|Private Const x = 1
+yes S T|Sub P()\nx = 1\nEnd Sub ## S A|Dim x
+yes S T|Sub P()\nx = 1\nEnd Sub ## S A|Private Const x = 1
+yes S T|Sub P()\ns 1\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+yes S T|Sub P()\nA.s 1\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no! S T|Sub P()\ns 1\nEnd Sub ## S A|Private Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.s 1\nEnd Sub ## S A|Private Sub s(a)\nEnd Sub
+yes S T|Sub P()\ns 1\nEnd Sub ## S A|Sub s(a)\nEnd Sub
+yes S T|Sub P()\nA.s 1\nEnd Sub ## S A|Sub s(a)\nEnd Sub
+no  S T|Sub P()\ns 1\nEnd Sub ## S A|Friend Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.s 1\nEnd Sub ## S A|Friend Sub s(a)\nEnd Sub
+no  S T|Sub P()\ns\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.s\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\ns 1, 2\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.s 1, 2\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\ns b:=1\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.s b:=1\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+yes S T|Sub P()\nA.s a:=1\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+yes S T|Sub P()\nCall A.s(1)\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nCall A.s\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nx = A.s(1)\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nx = s(1)\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\ns = 1\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.s = 1\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.zz\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nx = A.zz\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.zz = 1\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.s(1).x\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nA.s.x\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+yes S T|Public Sub s()\nEnd Sub\nSub P()\ns\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Public Sub s()\nEnd Sub\nSub P()\nA.s\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+yes S T|Private s\nSub P()\ns = 1\nEnd Sub ## S A|Public Sub s(a)\nEnd Sub
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Function s()\nEnd Function
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Function s()\nEnd Function
+yes S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Private Sub s()\nEnd Sub
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Private Sub s()\nEnd Sub
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Public s
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Public s
+yes S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Dim s
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Dim s
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Public Const s = 1
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Public Const s = 1
+yes S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Const s = 1
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Const s = 1
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Private Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Private Enum E1\ns\nEnd Enum
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Property Get s()\nEnd Property
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Property Get s()\nEnd Property
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Declare PtrSafe Function s Lib "kernel32" ()
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Declare PtrSafe Function s Lib "kernel32" ()
+yes S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Private Declare PtrSafe Function s Lib "kernel32" ()
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Private Declare PtrSafe Function s Lib "kernel32" ()
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Type s\nx As Long\nEnd Type
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Type s\nx As Long\nEnd Type
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Enum s\nxx\nEnd Enum
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Enum s\nxx\nEnd Enum
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Public s ## S B|Public s
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Public s ## S B|Public s
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Public s ## S B|Public Const s = 1
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Public s ## S B|Public Const s = 1
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Public s ## S B|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Public s ## S B|Public Enum E1\ns\nEnd Enum
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Public s ## S B|Enum s\nxx\nEnd Enum
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Public s ## S B|Enum s\nxx\nEnd Enum
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Public Const s = 1 ## S B|Public Const s = 1
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Public Const s = 1 ## S B|Public Const s = 1
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Public Const s = 1 ## S B|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Public Const s = 1 ## S B|Public Enum E1\ns\nEnd Enum
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Public Const s = 1 ## S B|Type s\nx As Long\nEnd Type
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Public Const s = 1 ## S B|Type s\nx As Long\nEnd Type
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Property Get s()\nEnd Property ## S B|Property Get s()\nEnd Property
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Property Get s()\nEnd Property ## S B|Property Get s()\nEnd Property
+yes S T|Sub P()\nx = s\nEnd Sub ## S A|Declare PtrSafe Function s Lib "kernel32" () ## S B|Declare PtrSafe Function s Lib "kernel32" ()
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Declare PtrSafe Function s Lib "kernel32" () ## S B|Declare PtrSafe Function s Lib "kernel32" ()
+yes S T|Sub P()\nx = s\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum ## S B|Private Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum ## S B|Private Enum E1\ns\nEnd Enum
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Property Get s()\nEnd Property ## S B|Public s
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Property Get s()\nEnd Property ## S B|Public s
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum ## S B|Public Enum E2\ns\nEnd Enum
+yes S T|Sub P()\nx = E1.s\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum ## S B|Public Enum E2\ns\nEnd Enum
+no  S T|Sub P()\nx = E1.s\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum ## S B|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = 1\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Function s()\nEnd Function
+no  S T|Option Explicit\nSub P()\ns = 1\nEnd Sub ## S A|Public s ## S B|Public s
+yes S T|Sub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## C K|Function s()\nEnd Function
+no  S T|Sub P()\nx = s\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum ## C K|Public Enum E2\ns\nEnd Enum
+yes S T|Sub P()\nx = s\nEnd Sub ## C K|Function s()\nEnd Function
+yes S T|Sub P()\nx = s\nEnd Sub ## C K|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = E1.s\nEnd Sub ## C K|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = K.s\nEnd Sub ## C K|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = A.s\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = A.E1.s\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum
+no  S T|Sub P()\nx = A.E1.zz\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum
+no  S T|Sub P()\nx = E1.zz\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum
+yes S T|Sub P()\nx = E1.zz\nEnd Sub ## S A|Private Enum E1\ns\nEnd Enum
+no! S T|Sub P()\nx = E1\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum
+no  S T|Sub P()\ns = 1\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum
+no  S T|Sub P()\nE1.s = 1\nEnd Sub ## S A|Public Enum E1\ns\nEnd Enum
+yes S T|Const s = 5\nSub P()\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Function s()\nEnd Function
+yes S T|Sub P()\nDim s\nx = s\nEnd Sub ## S A|Function s()\nEnd Function ## S B|Function s()\nEnd Function
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nA\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nCall A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nA 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nx = A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nSet x = A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nx = A(1)\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nA = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nSet A = Nothing\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nWith A\nEnd With\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nWith A\n.s\nEnd With\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nWith A\n.zz\nEnd With\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nDebug.Print A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nA!x = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nIf A Is Nothing Then x = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nErase A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+yes S T|Public Function ff(a)\nEnd Function\nSub P()\nReDim A(1)\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nFor A = 1 To 2\nNext\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nFor Each A In x\nNext\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nx = TypeName(A)\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nx = -A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nx = A + 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nA.A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+yes S T|Public Function ff(a)\nEnd Function\nSub P()\nDim A\nA = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+yes S T|Public Function ff(a)\nEnd Function\nSub P()\nDim A\nA.zz\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nDim A As Long\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+yes S T|Public Function ff(a)\nEnd Function\nSub P()\nA:\nGoTo A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+yes S T|Public Function ff(a)\nEnd Function\nSub P()\nx.A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nDim x As A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nDim x As New A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nSet x = New A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nx = VarPtr(A)\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nx = Array(A)\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Function ff(a)\nEnd Function\nSub P()\nff A\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no! S T|Sub P()\nK\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nK\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Sub P()\nCall K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nCall K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nx = K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nx = K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nSet x = K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nSet x = K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Sub P()\nx = K(1)\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nx = K(1)\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nK = 1\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nK = 1\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nSet K = Nothing\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nSet K = Nothing\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nWith K\nEnd With\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nWith K\nEnd With\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nK.s\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nK.s\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nK.zz\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nK.zz\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nDebug.Print K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nDebug.Print K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nErase K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nErase K\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nReDim K(1)\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Option Explicit\nDim x\nSub P()\nReDim K(1)\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nFor K = 1 To 2\nNext\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nFor K = 1 To 2\nNext\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nIf K Is Nothing Then x = 1\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nIf K Is Nothing Then x = 1\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nDim K\nK = 1\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Option Explicit\nDim x\nSub P()\nDim K\nK = 1\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nDim K As New K\nK.s\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Option Explicit\nDim x\nSub P()\nDim K As New K\nK.s\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Sub P()\nx = Array(K)\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+no! S T|Option Explicit\nDim x\nSub P()\nx = Array(K)\nEnd Sub ## C K|Public Sub s()\nEnd Sub
+yes S T|Public Sub A()\nEnd Sub\nSub P()\nA\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Public Sub A()\nEnd Sub\nSub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+yes S T|Dim A\nSub P()\nA = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+yes S T|Dim A\nSub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Dim A As Long\nSub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Const A = 1\nSub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub
+no  S T|Sub P()\nA\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Sub A()\nEnd Sub
+no  S T|Sub P()\nx = A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Sub A()\nEnd Sub
+no  S T|Sub P()\nA = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Sub A()\nEnd Sub
+yes S T|Sub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Sub A()\nEnd Sub
+no  S T|Sub P()\nx = A.yy\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Sub A()\nEnd Sub
+no  S T|Sub P()\nx = B.A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Sub A()\nEnd Sub
+no  S T|Sub P()\nA\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public A
+no  S T|Sub P()\nx = A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public A
+no  S T|Sub P()\nA = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public A
+yes S T|Sub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public A
+no  S T|Sub P()\nx = A.yy\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public A
+yes S T|Sub P()\nx = B.A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public A
+no  S T|Sub P()\nA\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Const A = 1
+no  S T|Sub P()\nx = A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Const A = 1
+no  S T|Sub P()\nA = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Const A = 1
+yes S T|Sub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Const A = 1
+no  S T|Sub P()\nx = A.yy\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Const A = 1
+yes S T|Sub P()\nx = B.A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Public Const A = 1
+no  S T|Sub P()\nA\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum E1\nA\nEnd Enum
+no  S T|Sub P()\nx = A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum E1\nA\nEnd Enum
+no  S T|Sub P()\nA = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum E1\nA\nEnd Enum
+yes S T|Sub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum E1\nA\nEnd Enum
+no  S T|Sub P()\nx = A.yy\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum E1\nA\nEnd Enum
+yes S T|Sub P()\nx = B.A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum E1\nA\nEnd Enum
+no  S T|Sub P()\nA\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum A\nyy\nEnd Enum
+no  S T|Sub P()\nx = A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum A\nyy\nEnd Enum
+no  S T|Sub P()\nA = 1\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum A\nyy\nEnd Enum
+no  S T|Sub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum A\nyy\nEnd Enum
+no  S T|Sub P()\nx = A.yy\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum A\nyy\nEnd Enum
+no  S T|Sub P()\nx = B.A\nEnd Sub ## S A|Public Sub s()\nEnd Sub ## S B|Enum A\nyy\nEnd Enum
+no  S T|Sub P()\nA\nEnd Sub ## S A|Public Sub s()\nEnd Sub\nPublic Sub A()\nEnd Sub
+yes S T|Sub P()\nA.A\nEnd Sub ## S A|Public Sub s()\nEnd Sub\nPublic Sub A()\nEnd Sub
+yes S T|Sub P()\nA.s\nEnd Sub ## S A|Public Sub s()\nEnd Sub\nPublic Sub A()\nEnd Sub
+no  S T|Public v\nDim q\nPrivate Sub P2()\nEnd Sub\nSub P()\nT\nEnd Sub
+yes S T|Public v\nDim q\nPrivate Sub P2()\nEnd Sub\nSub P()\nT.P2\nEnd Sub
+no  S T|Public v\nDim q\nPrivate Sub P2()\nEnd Sub\nSub P()\nT.zz\nEnd Sub
+yes S T|Public v\nDim q\nPrivate Sub P2()\nEnd Sub\nSub P()\nx = T.v\nEnd Sub
+yes S T|Public v\nDim q\nPrivate Sub P2()\nEnd Sub\nSub P()\nx = T.q\nEnd Sub
+yes S T|Public v\nDim q\nPrivate Sub P2()\nEnd Sub\nSub P()\nT.v = 1\nEnd Sub
+no  S T|Public v\nDim q\nPrivate Sub P2()\nEnd Sub\nSub P()\nT.P2 1\nEnd Sub
+yes S T|Dim T\nSub P()\nT = 1\nEnd Sub
+no  S T|Dim T As Long\nSub P()\nT.P\nEnd Sub
+no! S T|Sub P()\nx = VBA.s\nEnd Sub ## S A|Public Function s()\nEnd Function
+yes S T|Sub P()\nx = VBAProject.A.s\nEnd Sub ## S A|Public Function s()\nEnd Function
+no! S T|Sub P()\nx = VBAProject.A.zz\nEnd Sub ## S A|Public Function s()\nEnd Function
+yes S T|Sub P()\nx = Application.s\nEnd Sub ## S A|Public Function s()\nEnd Function
+no  S T|Sub P()\nx = Left("abc", 1)\nEnd Sub ## S A|Public Function Left(a)\nEnd Function
+yes S T|Sub P()\nx = VBA.Left("abc", 1)\nEnd Sub ## S A|Public Function Left(a)\nEnd Function
+yes S T|Sub P()\nx = Left("abc")\nEnd Sub ## S A|Public Function Left(a)\nEnd Function
+no  S T|Sub P()\nx = Range(1, 2)\nEnd Sub ## S A|Public Function Range(a)\nEnd Function
+no  S T|Sub P()\nx = Range(1)\nEnd Sub ## S A|Public Sub Range(a)\nEnd Sub
+no  S T|Sub P()\nx = xlUp\nEnd Sub ## S A|Public Sub xlUp()\nEnd Sub
+no! S T|Sub P()\nx = Len(1, 2)\nEnd Sub ## S A|Public Sub Len2()\nEnd Sub

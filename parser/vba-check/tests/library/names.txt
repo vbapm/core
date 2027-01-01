@@ -1,0 +1,432 @@
+# Names that nothing declares, and members that a class does not have.
+no  S|Sub P()\nDim o As Excel.Adjustments\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.CalloutFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ColorFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.LineFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ShapeNode\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ShapeNodes\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PictureFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ShadowFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.TextEffectFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ThreeDFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.FillFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DiagramNodes\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DiagramNodeChildren\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DiagramNode\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.TextFrame2\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Model3DFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel._Chart\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Sheets\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel._Worksheet\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel._Global\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbooks\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PublishObject\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DefaultWebOptions\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WebOptions\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.TreeviewControl\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.CubeField\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.CubeFields\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As VBA.IRegExp\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As VBA.IMatch\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As VBA.IMatchCollection\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As VBA.ISubMatches\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.IMsoDropLines\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.OfficeDataSourceObject\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.IMsoContactCard\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.Sync\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.SmartArtLayouts\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.TabStops2\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.IMsoChart\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office._CommandBarComboBox\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.GradientStop\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.SensitivityLabelInitInfo\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.DiagramNode\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.FillFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.PropertyTest\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.ThreeDFormat\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.Permission\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ModuleView\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.AutoFilter\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ErrorCheckingOptions\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.SparklineGroups\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.SoundNote\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.SlicerCacheLevels\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Filters\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Windows\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Office.SignatureProvider\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.CustomViews\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Tab\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DataLabel\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Picture\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Office.EncryptionProvider\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.SmartTag\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Lines\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Office.Points\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DrawingObjects\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogFrame\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.FullSeriesCollection\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.XmlMaps\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListBoxes\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDown\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel._Application\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel._IOLEObject\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ChartObject\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Office.SeriesGradientStopData\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Oval\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Ovals\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Trendlines\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TickLabels\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.FileExportConverters\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DefaultPivotTableLayoutOptions\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TimelineViewState\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PageSetup\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.CellControl\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Modules\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Error\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.HiLoLines\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.VPageBreak\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.UsedObjects\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.UserAccess\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Panes\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.AxisTitle\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ICharts\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IConnectorFormat\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IDownBars\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IModelConnection\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ISlicerItem\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IRtdServer\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ITableObject\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IPublishedDoc\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ILinkFormat\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IPlotArea\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IUsedObjects\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IWalls\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.QueryTable\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Global\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.OLEObject\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.CommandBars\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.CommandBarComboBox\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.CommandBarButton\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.MsoEnvelope\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.CustomXMLSchemaCollection\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.CustomXMLPart\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.CustomXMLParts\no.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Office.CustomTaskPane\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As Office.SensitivityLabel\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As VBA.ErrObject\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As VBA.Collection\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As VBA.RegExp\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As VBA.Match\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As VBA.MatchCollection\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As VBA.SubMatches\no.zzq\nEnd Sub
+no! S|Sub P()\nDim o As VBA.Global\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As stdole.StdFont\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As stdole.StdPicture\no.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Application\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Application\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Application\nEnd Sub
+yes S|Sub P()\nDim o As Range\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Range\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Range\nEnd Sub
+no  S|Sub P()\nDim o As Worksheet\nx = o.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Worksheet\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Worksheet\nEnd Sub
+yes S|Sub P()\nDim o As Workbook\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Workbook\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Workbook\nEnd Sub
+no  S|Sub P()\nDim o As Sheets\nx = o.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Sheets\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Sheets\nEnd Sub
+yes S|Sub P()\nDim o As Worksheets\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Worksheets\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Worksheets\nEnd Sub
+no  S|Sub P()\nDim o As Chart\nx = o.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Chart\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Chart\nEnd Sub
+yes S|Sub P()\nDim o As Font\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Font\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Font\nEnd Sub
+yes S|Sub P()\nDim o As Shape\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Shape\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Shape\nEnd Sub
+yes S|Sub P()\nDim o As Collection\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Collection\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Collection\nEnd Sub
+yes S|Sub P()\nDim o As ErrObject\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As ErrObject\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As ErrObject\nEnd Sub
+yes S|Sub P()\nDim o As Window\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Window\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Window\nEnd Sub
+yes S|Sub P()\nDim o As Name\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Name\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Name\nEnd Sub
+yes S|Sub P()\nDim o As Names\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As Names\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As Names\nEnd Sub
+yes S|Sub P()\nDim o As WorksheetFunction\nx = o.zzq\nEnd Sub
+yes S|Sub P()\nDim o As WorksheetFunction\no.zzq = 1\nEnd Sub
+yes S|Sub P()\nDim o As WorksheetFunction\nEnd Sub
+no  S|Sub P()\nzzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nzzq\nEnd Sub
+no  S|Sub P()\nzzq 1\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nzzq 1\nEnd Sub
+no  S|Sub P()\nCall zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nCall zzq\nEnd Sub
+yes S|Sub P()\nx = zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = zzq\nEnd Sub
+no  S|Sub P()\nx = zzq(1)\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = zzq(1)\nEnd Sub
+no  S|Sub P()\nx = zzq(1, 2)\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = zzq(1, 2)\nEnd Sub
+yes S|Sub P()\nzzq = 1\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nzzq = 1\nEnd Sub
+no  S|Sub P()\nzzq(1) = 1\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nzzq(1) = 1\nEnd Sub
+yes S|Sub P()\nSet zzq = Nothing\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nSet zzq = Nothing\nEnd Sub
+yes S|Sub P()\nzzq.a\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nzzq.a\nEnd Sub
+yes S|Sub P()\nzzq.a 1\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nzzq.a 1\nEnd Sub
+yes S|Sub P()\nx = zzq.a\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = zzq.a\nEnd Sub
+yes S|Sub P()\nx = zzq!a\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = zzq!a\nEnd Sub
+yes S|Sub P()\nWith zzq\nEnd With\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nWith zzq\nEnd With\nEnd Sub
+yes S|Sub P()\nDebug.Print zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nDebug.Print zzq\nEnd Sub
+no  S|Sub P()\nDebug.Print zzq(1)\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nDebug.Print zzq(1)\nEnd Sub
+yes S|Sub P()\nFor Each x In zzq\nNext\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nFor Each x In zzq\nNext\nEnd Sub
+yes S|Sub P()\nFor zzq = 1 To 2\nNext\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nFor zzq = 1 To 2\nNext\nEnd Sub
+yes S|Sub P()\nErase zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nErase zzq\nEnd Sub
+yes S|Sub P()\nReDim zzq(1)\nEnd Sub
+yes S|Option Explicit\nSub P()\nDim x\nReDim zzq(1)\nEnd Sub
+no  S|Sub P()\nReDim Preserve zzq(1)\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nReDim Preserve zzq(1)\nEnd Sub
+yes S|Sub P()\nx = UBound(zzq)\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = UBound(zzq)\nEnd Sub
+yes S|Sub P()\nx = Array(zzq)\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = Array(zzq)\nEnd Sub
+yes S|Sub P()\nx = TypeOf zzq Is Range\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = TypeOf zzq Is Range\nEnd Sub
+no  S|Sub P()\nx = TypeOf x Is zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = TypeOf x Is zzq\nEnd Sub
+no  S|Sub P()\nSet x = New zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nSet x = New zzq\nEnd Sub
+no  S|Sub P()\nDim o As zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nDim o As zzq\nEnd Sub
+no  S|Sub P()\nDim o As VBA.zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nDim o As VBA.zzq\nEnd Sub
+no  S|Sub P()\nDim o As Excel.zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nDim o As Excel.zzq\nEnd Sub
+no  S|Sub P()\nDim o As zzq.a\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nDim o As zzq.a\nEnd Sub
+no  S|Sub P()\nx = VBA.zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = VBA.zzq\nEnd Sub
+no  S|Sub P()\nVBA.zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nVBA.zzq\nEnd Sub
+no  S|Sub P()\nx = Excel.zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = Excel.zzq\nEnd Sub
+yes S|Sub P()\nx = Application.zzq\nEnd Sub
+yes S|Option Explicit\nSub P()\nDim x\nx = Application.zzq\nEnd Sub
+yes S|Sub P()\nApplication.zzq\nEnd Sub
+yes S|Option Explicit\nSub P()\nDim x\nApplication.zzq\nEnd Sub
+yes S|Sub P()\nx = ActiveSheet.zzq\nEnd Sub
+yes S|Option Explicit\nSub P()\nDim x\nx = ActiveSheet.zzq\nEnd Sub
+yes S|Sub P()\nx = ActiveCell.zzq\nEnd Sub
+yes S|Option Explicit\nSub P()\nDim x\nx = ActiveCell.zzq\nEnd Sub
+no! S|Sub P()\nx = ThisWorkbook.zzq\nEnd Sub
+no! S|Option Explicit\nSub P()\nDim x\nx = ThisWorkbook.zzq\nEnd Sub
+no! S|Sub P()\nThisWorkbook.zzq\nEnd Sub
+no! S|Option Explicit\nSub P()\nDim x\nThisWorkbook.zzq\nEnd Sub
+yes S|Sub P()\nx = Err.zzq\nEnd Sub
+yes S|Option Explicit\nSub P()\nDim x\nx = Err.zzq\nEnd Sub
+no  S|Sub P()\nDebug.zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nDebug.zzq\nEnd Sub
+yes S|Sub P()\nx = zzq$\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = zzq$\nEnd Sub
+yes S|Sub P()\nzzq$ = 1\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nzzq$ = 1\nEnd Sub
+no  S|Sub P()\nzzq$\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nzzq$\nEnd Sub
+yes S|Sub P()\nx = [zzq]\nEnd Sub
+yes S|Option Explicit\nSub P()\nDim x\nx = [zzq]\nEnd Sub
+yes S|Sub P()\nx = [A1]\nEnd Sub
+yes S|Option Explicit\nSub P()\nDim x\nx = [A1]\nEnd Sub
+no  S|Sub P()\nx = AddressOf zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = AddressOf zzq\nEnd Sub
+no  S|Sub P()\nMsgBox AddressOf zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nMsgBox AddressOf zzq\nEnd Sub
+no! S|Sub P()\nx = VBAProject.zzq\nEnd Sub
+no! S|Option Explicit\nSub P()\nDim x\nx = VBAProject.zzq\nEnd Sub
+yes S|Sub P()\nGet #1, , zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nGet #1, , zzq\nEnd Sub
+yes S|Sub P()\nInput #1, zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nInput #1, zzq\nEnd Sub
+yes S|Sub P()\nOpen zzq For Input As #1\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nOpen zzq For Input As #1\nEnd Sub
+no  S|Sub P()\nDim a(zzq)\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nDim a(zzq)\nEnd Sub
+no  S|Sub P()\nConst c = zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nConst c = zzq\nEnd Sub
+yes S|Sub P()\nStatic zzq: zzq = 1\nEnd Sub
+yes S|Option Explicit\nSub P()\nDim x\nStatic zzq: zzq = 1\nEnd Sub
+yes S|Sub P()\nSelect Case zzq\nEnd Select\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nSelect Case zzq\nEnd Select\nEnd Sub
+yes S|Sub P()\nIf zzq Then\nEnd If\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nIf zzq Then\nEnd If\nEnd Sub
+yes S|Sub P()\nLSet zzq = 1\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nLSet zzq = 1\nEnd Sub
+yes S|Sub P()\nMid(zzq, 1) = 1\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nMid(zzq, 1) = 1\nEnd Sub
+no  S|Sub P()\nRaiseEvent zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nRaiseEvent zzq\nEnd Sub
+no  S|Sub P()\nGoTo zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nGoTo zzq\nEnd Sub
+no  S|Sub P()\nx = Me.zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = Me.zzq\nEnd Sub
+yes S|Sub P()\nx = zzq Is Nothing\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x\nx = zzq Is Nothing\nEnd Sub
+yes S|Sub P()\nDim x As Collection\nSet x = zzq\nEnd Sub
+no  S|Option Explicit\nSub P()\nDim x As Collection\nSet x = zzq\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Adjustments\nEnd Sub
+yes S|Sub P()\nDim o As Excel.CalloutFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ColorFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.LineFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ShapeNode\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ShapeNodes\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PictureFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ShadowFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TextEffectFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ThreeDFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.FillFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DiagramNodes\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DiagramNodeChildren\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DiagramNode\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TextFrame2\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Model3DFormat\nEnd Sub
+no  S|Sub P()\nDim o As Excel._Chart\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Sheets\nEnd Sub
+no  S|Sub P()\nDim o As Excel._Worksheet\nEnd Sub
+no  S|Sub P()\nDim o As Excel._Global\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbooks\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PublishObject\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DefaultWebOptions\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WebOptions\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TreeviewControl\nEnd Sub
+yes S|Sub P()\nDim o As Excel.CubeField\nEnd Sub
+yes S|Sub P()\nDim o As Excel.CubeFields\nEnd Sub
+yes S|Sub P()\nDim o As VBA.IRegExp\nEnd Sub
+yes S|Sub P()\nDim o As VBA.IMatch\nEnd Sub
+yes S|Sub P()\nDim o As VBA.IMatchCollection\nEnd Sub
+yes S|Sub P()\nDim o As VBA.ISubMatches\nEnd Sub
+yes S|Sub P()\nDim o As Office.IMsoDropLines\nEnd Sub
+yes S|Sub P()\nDim o As Office.OfficeDataSourceObject\nEnd Sub
+yes S|Sub P()\nDim o As Office.IMsoContactCard\nEnd Sub
+yes S|Sub P()\nDim o As Office.Sync\nEnd Sub
+yes S|Sub P()\nDim o As Office.SmartArtLayouts\nEnd Sub
+yes S|Sub P()\nDim o As Office.TabStops2\nEnd Sub
+yes S|Sub P()\nDim o As Office.IMsoChart\nEnd Sub
+no  S|Sub P()\nDim o As Office._CommandBarComboBox\nEnd Sub
+yes S|Sub P()\nDim o As Office.GradientStop\nEnd Sub
+yes S|Sub P()\nDim o As Office.SensitivityLabelInitInfo\nEnd Sub
+yes S|Sub P()\nDim o As Office.DiagramNode\nEnd Sub
+yes S|Sub P()\nDim o As Office.FillFormat\nEnd Sub
+yes S|Sub P()\nDim o As Office.PropertyTest\nEnd Sub
+yes S|Sub P()\nDim o As Office.ThreeDFormat\nEnd Sub
+yes S|Sub P()\nDim o As Office.Permission\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ModuleView\nEnd Sub
+yes S|Sub P()\nDim o As Excel.AutoFilter\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ErrorCheckingOptions\nEnd Sub
+yes S|Sub P()\nDim o As Excel.SparklineGroups\nEnd Sub
+yes S|Sub P()\nDim o As Excel.SoundNote\nEnd Sub
+yes S|Sub P()\nDim o As Excel.SlicerCacheLevels\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Filters\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Windows\nEnd Sub
+yes S|Sub P()\nDim o As Office.SignatureProvider\nEnd Sub
+yes S|Sub P()\nDim o As Excel.CustomViews\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Tab\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DataLabel\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Picture\nEnd Sub
+yes S|Sub P()\nDim o As Office.EncryptionProvider\nEnd Sub
+yes S|Sub P()\nDim o As Excel.SmartTag\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Lines\nEnd Sub
+yes S|Sub P()\nDim o As Office.Points\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DrawingObjects\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogFrame\nEnd Sub
+yes S|Sub P()\nDim o As Excel.FullSeriesCollection\nEnd Sub
+yes S|Sub P()\nDim o As Excel.XmlMaps\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListBoxes\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDown\nEnd Sub
+no  S|Sub P()\nDim o As Excel._Application\nEnd Sub
+no  S|Sub P()\nDim o As Excel._IOLEObject\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ChartObject\nEnd Sub
+yes S|Sub P()\nDim o As Office.SeriesGradientStopData\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Oval\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Ovals\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Trendlines\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TickLabels\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\nEnd Sub
+yes S|Sub P()\nDim o As Excel.FileExportConverters\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DefaultPivotTableLayoutOptions\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TimelineViewState\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PageSetup\nEnd Sub
+yes S|Sub P()\nDim o As Excel.CellControl\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Modules\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Error\nEnd Sub
+yes S|Sub P()\nDim o As Excel.HiLoLines\nEnd Sub
+yes S|Sub P()\nDim o As Excel.VPageBreak\nEnd Sub
+yes S|Sub P()\nDim o As Excel.UsedObjects\nEnd Sub
+yes S|Sub P()\nDim o As Excel.UserAccess\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Panes\nEnd Sub
+yes S|Sub P()\nDim o As Excel.AxisTitle\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ICharts\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IConnectorFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IDownBars\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IModelConnection\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ISlicerItem\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IRtdServer\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ITableObject\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IPublishedDoc\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ILinkFormat\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IPlotArea\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IUsedObjects\nEnd Sub
+yes S|Sub P()\nDim o As Excel.IWalls\nEnd Sub
+yes S|Sub P()\nDim o As Excel.QueryTable\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Global\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nEnd Sub
+yes S|Sub P()\nDim o As Excel.OLEObject\nEnd Sub
+yes S|Sub P()\nDim o As Office.CommandBars\nEnd Sub
+yes S|Sub P()\nDim o As Office.CommandBarComboBox\nEnd Sub
+yes S|Sub P()\nDim o As Office.CommandBarButton\nEnd Sub
+yes S|Sub P()\nDim o As Office.MsoEnvelope\nEnd Sub
+yes S|Sub P()\nDim o As Office.CustomXMLSchemaCollection\nEnd Sub
+yes S|Sub P()\nDim o As Office.CustomXMLPart\nEnd Sub
+yes S|Sub P()\nDim o As Office.CustomXMLParts\nEnd Sub
+yes S|Sub P()\nDim o As Office.CustomTaskPane\nEnd Sub
+yes S|Sub P()\nDim o As Office.SensitivityLabel\nEnd Sub
+yes S|Sub P()\nDim o As VBA.ErrObject\nEnd Sub
+yes S|Sub P()\nDim o As VBA.Collection\nEnd Sub
+yes S|Sub P()\nDim o As VBA.RegExp\nEnd Sub
+yes S|Sub P()\nDim o As VBA.Match\nEnd Sub
+yes S|Sub P()\nDim o As VBA.MatchCollection\nEnd Sub
+yes S|Sub P()\nDim o As VBA.SubMatches\nEnd Sub
+yes S|Sub P()\nDim o As VBA.Global\nEnd Sub
+yes S|Sub P()\nDim o As stdole.StdFont\nEnd Sub
+yes S|Sub P()\nDim o As stdole.StdPicture\nEnd Sub
+# A constant of `#If` is not a variable
+yes S|Option Explicit\n#Const zzq = True\nSub P()\n#If zzq Then\nDim x\n#ElseIf zzr Then\nDim x\n#End If\nEnd Sub

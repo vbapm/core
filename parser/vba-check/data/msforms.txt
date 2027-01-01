@@ -1,0 +1,1628 @@
+library MSForms {0D452EE1-E08F-101A-852E-02608C4D0BB4} 2.0
+alias OLE_COLOR
+	Long
+alias OLE_HANDLE
+	Long
+alias OLE_OPTEXCLUSIVE
+	Boolean
+interface IFont
+interface Font
+	var Name String
+	var Size Currency
+	var Bold Boolean
+	var Italic Boolean
+	var Underline Boolean
+	var Strikethrough Boolean
+	var Weight Integer
+	var Charset Integer
+enum fmDropEffect
+	fmDropEffectNone
+	fmDropEffectCopy
+	fmDropEffectMove
+	fmDropEffectCopyOrMove
+enum fmAction
+	fmActionCut
+	fmActionCopy
+	fmActionPaste
+	fmActionDragDrop
+interface IDataAutoWrapper closed
+	call Clear -
+	call GetFormat Boolean Format:Variant
+	call GetText String ?Format:Variant
+	call SetText - Text:String ?Format:Variant
+	call PutInClipboard -
+	call GetFromClipboard -
+	call StartDrag fmDropEffect ?OKEffect:Variant
+interface IReturnInteger
+interface IReturnBoolean
+interface IReturnString
+interface IReturnSingle
+interface IReturnEffect
+class ReturnInteger new
+	default implements IReturnInteger
+class ReturnBoolean new
+	default implements IReturnBoolean
+class ReturnString new
+	default implements IReturnString
+class ReturnSingle new
+	default implements IReturnSingle
+class ReturnEffect new
+	default implements IReturnEffect
+class DataObject new
+	default implements IDataAutoWrapper
+enum fmMode
+	fmModeInherit
+	fmModeOn
+	fmModeOff
+enum fmMousePointer
+	fmMousePointerDefault
+	fmMousePointerArrow
+	fmMousePointerCross
+	fmMousePointerIBeam
+	fmMousePointerSizeNESW
+	fmMousePointerSizeNS
+	fmMousePointerSizeNWSE
+	fmMousePointerSizeWE
+	fmMousePointerUpArrow
+	fmMousePointerHourGlass
+	fmMousePointerNoDrop
+	fmMousePointerAppStarting
+	fmMousePointerHelp
+	fmMousePointerSizeAll
+	fmMousePointerCustom
+enum fmScrollBars
+	fmScrollBarsNone
+	fmScrollBarsHorizontal
+	fmScrollBarsVertical
+	fmScrollBarsBoth
+enum fmScrollAction
+	fmScrollActionNoChange
+	fmScrollActionLineUp
+	fmScrollActionLineDown
+	fmScrollActionPageUp
+	fmScrollActionPageDown
+	fmScrollActionBegin
+	fmScrollActionEnd
+	_fmScrollActionAbsoluteChange
+	fmScrollActionPropertyChange
+	fmScrollActionControlRequest
+	fmScrollActionFocusRequest
+enum fmCycle
+	fmCycleAllForms
+	fmCycleCurrentForm
+enum fmZOrder
+	fmZOrderFront
+	fmZOrderBack
+enum fmBorderStyle
+	fmBorderStyleNone
+	fmBorderStyleSingle
+enum fmTextAlign
+	fmTextAlignLeft
+	fmTextAlignCenter
+	fmTextAlignRight
+enum fmAlignment
+	fmAlignmentLeft
+	fmAlignmentRight
+enum fmBorders
+	fmBordersNone
+	fmBordersBox
+	fmBordersLeft
+	fmBordersTop
+enum fmBackStyle
+	fmBackStyleTransparent
+	fmBackStyleOpaque
+enum fmButtonStyle
+	fmButtonStylePushButton
+	fmButtonStyleToggleButton
+enum fmPicPosition
+	fmPicPositionCenter
+	fmPicPositionTopLeft
+	fmPicPositionTopCenter
+	fmPicPositionTopRight
+	fmPicPositionCenterLeft
+	fmPicPositionCenterRight
+	fmPicPositionBottomLeft
+	fmPicPositionBottomCenter
+	fmPicPositionBottomRight
+enum fmVerticalScrollBarSide
+	fmVerticalScrollBarSideRight
+	fmVerticalScrollBarSideLeft
+enum fmLayoutEffect
+	fmLayoutEffectNone
+	fmLayoutEffectInitiate
+	_fmLayoutEffectRespond
+enum fmSpecialEffect
+	fmSpecialEffectFlat
+	fmSpecialEffectRaised
+	fmSpecialEffectSunken
+	fmSpecialEffectEtched
+	fmSpecialEffectBump
+enum fmDragState
+	fmDragStateEnter
+	fmDragStateLeave
+	fmDragStateOver
+enum fmPictureSizeMode
+	fmPictureSizeModeClip
+	fmPictureSizeModeStretch
+	fmPictureSizeModeZoom
+enum fmPictureAlignment
+	fmPictureAlignmentTopLeft
+	fmPictureAlignmentTopRight
+	fmPictureAlignmentCenter
+	fmPictureAlignmentBottomLeft
+	fmPictureAlignmentBottomRight
+interface IControl
+interface Controls
+	get Count Long
+	get _NewEnum Unknown
+	*call Item Object varg:Variant
+	call Clear -
+	call _Move - cx:Long cy:Long
+	call SelectAll -
+	call _AddByClass Control clsid:&Long
+	call AlignToGrid -
+	call BringForward -
+	call BringToFront -
+	call Copy -
+	call Cut -
+	call Enum Unknown
+	call _GetItemByIndex Control lIndex:Long
+	call _GetItemByName Control pstr:String
+	call _GetItemByID Control ID:Long
+	call SendBackward -
+	call SendToBack -
+	call Move - cx:Single cy:Single
+	call Add Control bstrProgID:String ?Name:Variant ?Visible:Variant
+	call Remove - varg:Variant
+interface IOptionFrame
+	get ActiveControl Control
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let BorderColor - :OLE_COLOR
+	get BorderColor OLE_COLOR
+	let BorderStyle - :fmBorderStyle
+	get BorderStyle fmBorderStyle
+	get CanPaste Boolean
+	get CanRedo Boolean
+	get CanUndo Boolean
+	let Caption - :String
+	get Caption String
+	*get Controls Controls
+	let Cycle - :fmCycle
+	get Cycle fmCycle
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let _Font_Reserved - :Font
+	set Font - :Font
+	get Font Font
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	call _GetInsideHeight - InsideHeight:&Long
+	get InsideHeight Single
+	call _GetInsideWidth - InsideWidth:&Long
+	get InsideWidth Single
+	let KeepScrollBarsVisible - :fmScrollBars
+	get KeepScrollBarsVisible fmScrollBars
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	let PictureAlignment - :fmPictureAlignment
+	get PictureAlignment fmPictureAlignment
+	let Picture - :stdole.Picture
+	set Picture - :stdole.Picture
+	get Picture stdole.Picture
+	let PictureSizeMode - :fmPictureSizeMode
+	get PictureSizeMode fmPictureSizeMode
+	let PictureTiling - :Boolean
+	get PictureTiling Boolean
+	let ScrollBars - :fmScrollBars
+	get ScrollBars fmScrollBars
+	call _SetScrollHeight - ScrollHeight:Long
+	call _GetScrollHeight - ScrollHeight:&Long
+	let ScrollHeight - :Single
+	get ScrollHeight Single
+	call _SetScrollLeft - ScrollLeft:Long
+	call _GetScrollLeft - ScrollLeft:&Long
+	let ScrollLeft - :Single
+	get ScrollLeft Single
+	call _SetScrollTop - ScrollTop:Long
+	call _GetScrollTop - ScrollTop:&Long
+	let ScrollTop - :Single
+	get ScrollTop Single
+	call _SetScrollWidth - ScrollWidth:Long
+	call _GetScrollWidth - ScrollWidth:&Long
+	let ScrollWidth - :Single
+	get ScrollWidth Single
+	get Selected Controls
+	let SpecialEffect - :fmSpecialEffect
+	get SpecialEffect fmSpecialEffect
+	let VerticalScrollBarSide - :fmVerticalScrollBarSide
+	get VerticalScrollBarSide fmVerticalScrollBarSide
+	let Zoom - :Integer
+	get Zoom Integer
+	call Copy -
+	call Cut -
+	call Paste -
+	call RedoAction -
+	call Repaint -
+	call Scroll - ?xAction:Variant ?yAction:Variant
+	call SetDefaultTabOrder -
+	call UndoAction -
+	let DesignMode - :fmMode
+	get DesignMode fmMode
+	let ShowToolbox - :fmMode
+	get ShowToolbox fmMode
+	let ShowGridDots - :fmMode
+	get ShowGridDots fmMode
+	let SnapToGrid - :fmMode
+	get SnapToGrid fmMode
+	let GridX - :Single
+	get GridX Single
+	call _SetGridX - GridX:Long
+	call _GetGridX - GridX:&Long
+	let GridY - :Single
+	get GridY Single
+	call _SetGridY - GridY:Long
+	call _GetGridY - GridY:&Long
+interface _UserForm
+	get ActiveControl Control
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let BorderColor - :OLE_COLOR
+	get BorderColor OLE_COLOR
+	let BorderStyle - :fmBorderStyle
+	get BorderStyle fmBorderStyle
+	get CanPaste Boolean
+	get CanRedo Boolean
+	get CanUndo Boolean
+	let Caption - :String
+	get Caption String
+	*get Controls Controls
+	let Cycle - :fmCycle
+	get Cycle fmCycle
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let _Font_Reserved - :Font
+	set Font - :Font
+	get Font Font
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	call _GetInsideHeight - InsideHeight:&Long
+	get InsideHeight Single
+	call _GetInsideWidth - InsideWidth:&Long
+	get InsideWidth Single
+	let KeepScrollBarsVisible - :fmScrollBars
+	get KeepScrollBarsVisible fmScrollBars
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	let PictureAlignment - :fmPictureAlignment
+	get PictureAlignment fmPictureAlignment
+	let Picture - :stdole.Picture
+	set Picture - :stdole.Picture
+	get Picture stdole.Picture
+	let PictureSizeMode - :fmPictureSizeMode
+	get PictureSizeMode fmPictureSizeMode
+	let PictureTiling - :Boolean
+	get PictureTiling Boolean
+	let ScrollBars - :fmScrollBars
+	get ScrollBars fmScrollBars
+	call _SetScrollHeight - ScrollHeight:Long
+	call _GetScrollHeight - ScrollHeight:&Long
+	let ScrollHeight - :Single
+	get ScrollHeight Single
+	call _SetScrollLeft - ScrollLeft:Long
+	call _GetScrollLeft - ScrollLeft:&Long
+	let ScrollLeft - :Single
+	get ScrollLeft Single
+	call _SetScrollTop - ScrollTop:Long
+	call _GetScrollTop - ScrollTop:&Long
+	let ScrollTop - :Single
+	get ScrollTop Single
+	call _SetScrollWidth - ScrollWidth:Long
+	call _GetScrollWidth - ScrollWidth:&Long
+	let ScrollWidth - :Single
+	get ScrollWidth Single
+	get Selected Controls
+	let SpecialEffect - :fmSpecialEffect
+	get SpecialEffect fmSpecialEffect
+	let VerticalScrollBarSide - :fmVerticalScrollBarSide
+	get VerticalScrollBarSide fmVerticalScrollBarSide
+	let Zoom - :Integer
+	get Zoom Integer
+	call Copy -
+	call Cut -
+	call Paste -
+	call RedoAction -
+	call Repaint -
+	call Scroll - ?xAction:Variant ?yAction:Variant
+	call SetDefaultTabOrder -
+	call UndoAction -
+	let DesignMode - :fmMode
+	get DesignMode fmMode
+	let ShowToolbox - :fmMode
+	get ShowToolbox fmMode
+	let ShowGridDots - :fmMode
+	get ShowGridDots fmMode
+	let SnapToGrid - :fmMode
+	get SnapToGrid fmMode
+	let GridX - :Single
+	get GridX Single
+	call _SetGridX - GridX:Long
+	call _GetGridX - GridX:&Long
+	let GridY - :Single
+	get GridY Single
+	call _SetGridY - GridY:Long
+	call _GetGridY - GridY:&Long
+	let DrawBuffer - :Long
+	get DrawBuffer Long
+interface ControlEvents
+	call Enter -
+	call Exit - Cancel:ReturnBoolean
+	call BeforeUpdate - Cancel:ReturnBoolean
+	call AfterUpdate -
+class Control new
+	default implements IControl
+	default source ControlEvents
+interface FormEvents
+	call AddControl - Control:Control
+	call BeforeDragOver - Cancel:ReturnBoolean Control:Control Data:DataObject X:Single Y:Single State:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Control:Control Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call Layout -
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+	call RemoveControl - Control:Control
+	call Scroll - ActionX:fmScrollAction ActionY:fmScrollAction RequestDx:Single RequestDy:Single ActualDx:ReturnSingle ActualDy:ReturnSingle
+	call Zoom - Percent:&Integer
+interface OptionFrameEvents
+	call AddControl - Control:Control
+	call BeforeDragOver - Cancel:ReturnBoolean Control:Control Data:DataObject X:Single Y:Single State:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Control:Control Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call Layout -
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+	call RemoveControl - Control:Control
+	call Scroll - ActionX:fmScrollAction ActionY:fmScrollAction RequestDx:Single RequestDy:Single ActualDx:ReturnSingle ActualDy:ReturnSingle
+	call Zoom - Percent:&Integer
+class UserForm
+	default implements _UserForm
+	default source FormEvents
+class Frame
+	default implements IOptionFrame
+	default source OptionFrameEvents
+enum fmButtonEffect
+	fmButtonEffectFlat
+	fmButtonEffectSunken
+enum fmOrientation
+	fmOrientationAuto
+	fmOrientationVertical
+	fmOrientationHorizontal
+enum fmSnapPoint
+	fmSnapPointTopLeft
+	fmSnapPointTopCenter
+	fmSnapPointTopRight
+	fmSnapPointCenterLeft
+	fmSnapPointCenter
+	fmSnapPointCenterRight
+	fmSnapPointBottomLeft
+	fmSnapPointBottomCenter
+	fmSnapPointBottomRight
+enum fmPicturePosition
+	fmPicturePositionLeftTop
+	fmPicturePositionLeftCenter
+	fmPicturePositionLeftBottom
+	fmPicturePositionRightTop
+	fmPicturePositionRightCenter
+	fmPicturePositionRightBottom
+	fmPicturePositionAboveLeft
+	fmPicturePositionAboveCenter
+	fmPicturePositionAboveRight
+	fmPicturePositionBelowLeft
+	fmPicturePositionBelowCenter
+	fmPicturePositionBelowRight
+	fmPicturePositionCenter
+enum fmDisplayStyle
+	fmDisplayStyleText
+	fmDisplayStyleList
+	fmDisplayStyleCombo
+	fmDisplayStyleCheckBox
+	fmDisplayStyleOptionButton
+	fmDisplayStyleToggle
+	fmDisplayStyleDropList
+enum fmShowListWhen
+	fmShowListWhenNever
+	fmShowListWhenButton
+	fmShowListWhenFocus
+	fmShowListWhenAlways
+enum fmShowDropButtonWhen
+	fmShowDropButtonWhenNever
+	fmShowDropButtonWhenFocus
+	fmShowDropButtonWhenAlways
+enum fmMultiSelect
+	fmMultiSelectSingle
+	fmMultiSelectMulti
+	fmMultiSelectExtended
+enum fmListStyle
+	fmListStylePlain
+	fmListStyleOption
+enum fmEnterFieldBehavior
+	fmEnterFieldBehaviorSelectAll
+	fmEnterFieldBehaviorRecallSelection
+enum fmDragBehavior
+	fmDragBehaviorDisabled
+	fmDragBehaviorEnabled
+enum fmMatchEntry
+	fmMatchEntryFirstLetter
+	fmMatchEntryComplete
+	fmMatchEntryNone
+enum fmDropButtonStyle
+	fmDropButtonStylePlain
+	fmDropButtonStyleArrow
+	fmDropButtonStyleEllipsis
+	fmDropButtonStyleReduce
+enum fmStyle
+	fmStyleDropDownCombo
+	fmStyleDropDownList
+enum fmTabOrientation
+	fmTabOrientationTop
+	fmTabOrientationBottom
+	fmTabOrientationLeft
+	fmTabOrientationRight
+enum fmTabStyle
+	fmTabStyleTabs
+	fmTabStyleButtons
+	fmTabStyleNone
+enum fmIMEMode
+	fmIMEModeNoControl
+	fmIMEModeOn
+	fmIMEModeOff
+	fmIMEModeDisable
+	fmIMEModeHiragana
+	fmIMEModeKatakana
+	fmIMEModeKatakanaHalf
+	fmIMEModeAlphaFull
+	fmIMEModeAlpha
+	fmIMEModeHangulFull
+	fmIMEModeHangul
+	fmIMEModeHanziFull
+	fmIMEModeHanzi
+interface ILabelControl
+	let AutoSize - :Boolean
+	get AutoSize Boolean
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let BackStyle - :fmBackStyle
+	get BackStyle fmBackStyle
+	let BorderColor - :OLE_COLOR
+	get BorderColor OLE_COLOR
+	let BorderStyle - :fmBorderStyle
+	get BorderStyle fmBorderStyle
+	*let Caption - :String
+	*get Caption String
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let _Font_Reserved - :Font
+	set Font - :Font
+	get Font Font
+	let FontItalic - :Boolean
+	get FontItalic Boolean
+	let FontBold - :Boolean
+	get FontBold Boolean
+	let FontName - :String
+	get FontName String
+	let FontSize - :Currency
+	get FontSize Currency
+	let FontStrikethru - :Boolean
+	get FontStrikethru Boolean
+	let FontUnderline - :Boolean
+	get FontUnderline Boolean
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	let Picture - :stdole.Picture
+	set Picture - :stdole.Picture
+	get Picture stdole.Picture
+	let PicturePosition - :fmPicturePosition
+	get PicturePosition fmPicturePosition
+	let SpecialEffect - :fmSpecialEffect
+	get SpecialEffect fmSpecialEffect
+	let TextAlign - :fmTextAlign
+	get TextAlign fmTextAlign
+	let WordWrap - :Boolean
+	get WordWrap Boolean
+	let Accelerator - :String
+	get Accelerator String
+	let FontWeight - :Integer
+	get FontWeight Integer
+	let _Value - :String
+	get _Value String
+interface ICommandButton
+alias PIROWSET
+	Unknown
+interface IMdcText
+	let AutoSize - :Boolean
+	get AutoSize Boolean
+	let AutoTab - :Boolean
+	get AutoTab Boolean
+	let AutoWordSelect - :Boolean
+	get AutoWordSelect Boolean
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let BackStyle - :fmBackStyle
+	get BackStyle fmBackStyle
+	let BorderColor - :OLE_COLOR
+	get BorderColor OLE_COLOR
+	let BorderStyle - :fmBorderStyle
+	get BorderStyle fmBorderStyle
+	let BordersSuppress - :Boolean
+	get BordersSuppress Boolean
+	get CanPaste Boolean
+	let CurLine - :Long
+	get CurLine Long
+	get CurTargetX Long
+	get CurTargetY Long
+	let CurX - :Long
+	get CurX Long
+	let CurY - :Long
+	get CurY Long
+	let DropButtonStyle - :fmDropButtonStyle
+	get DropButtonStyle fmDropButtonStyle
+	let EnterKeyBehavior - :Boolean
+	get EnterKeyBehavior Boolean
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let _Font_Reserved - :Font
+	set Font - :Font
+	get Font Font
+	let FontBold - :Boolean
+	get FontBold Boolean
+	let FontItalic - :Boolean
+	get FontItalic Boolean
+	let FontName - :String
+	get FontName String
+	let FontSize - :Currency
+	get FontSize Currency
+	let FontStrikethru - :Boolean
+	get FontStrikethru Boolean
+	let FontUnderline - :Boolean
+	get FontUnderline Boolean
+	let FontWeight - :Integer
+	get FontWeight Integer
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	let HideSelection - :Boolean
+	get HideSelection Boolean
+	let IntegralHeight - :Boolean
+	get IntegralHeight Boolean
+	get LineCount Long
+	let Locked - :Boolean
+	get Locked Boolean
+	let MaxLength - :Long
+	get MaxLength Long
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	let MultiLine - :Boolean
+	get MultiLine Boolean
+	let PasswordChar - :String
+	get PasswordChar String
+	let ScrollBars - :fmScrollBars
+	get ScrollBars fmScrollBars
+	let SelectionMargin - :Boolean
+	get SelectionMargin Boolean
+	let SelLength - :Long
+	get SelLength Long
+	let SelStart - :Long
+	get SelStart Long
+	let SelText - :String
+	get SelText String
+	let ShowDropButtonWhen - :fmShowDropButtonWhen
+	get ShowDropButtonWhen fmShowDropButtonWhen
+	let SpecialEffect - :fmSpecialEffect
+	get SpecialEffect fmSpecialEffect
+	let TabKeyBehavior - :Boolean
+	get TabKeyBehavior Boolean
+	let Text - :String
+	get Text String
+	let TextAlign - :fmTextAlign
+	get TextAlign fmTextAlign
+	get TextLength Long
+	get Valid Boolean
+	*let Value - :&Variant
+	*get Value Variant
+	let WordWrap - :Boolean
+	get WordWrap Boolean
+	call Copy -
+	call Cut -
+	call Paste -
+	let IMEMode - :fmIMEMode
+	get IMEMode fmIMEMode
+	let EnterFieldBehavior - :fmEnterFieldBehavior
+	get EnterFieldBehavior fmEnterFieldBehavior
+	let DragBehavior - :fmDragBehavior
+	get DragBehavior fmDragBehavior
+	get DisplayStyle fmDisplayStyle
+interface IMdcList
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let BorderColor - :OLE_COLOR
+	get BorderColor OLE_COLOR
+	let BorderStyle - :fmBorderStyle
+	get BorderStyle fmBorderStyle
+	let BordersSuppress - :Boolean
+	get BordersSuppress Boolean
+	let BoundColumn - :&Variant
+	get BoundColumn Variant
+	let ColumnCount - :Long
+	get ColumnCount Long
+	let ColumnHeads - :Boolean
+	get ColumnHeads Boolean
+	let ColumnWidths - :String
+	get ColumnWidths String
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let _Font_Reserved - :Font
+	set Font - :Font
+	get Font Font
+	let FontBold - :Boolean
+	get FontBold Boolean
+	let FontItalic - :Boolean
+	get FontItalic Boolean
+	let FontName - :String
+	get FontName String
+	let FontSize - :Currency
+	get FontSize Currency
+	let FontStrikethru - :Boolean
+	get FontStrikethru Boolean
+	let FontUnderline - :Boolean
+	get FontUnderline Boolean
+	let FontWeight - :Integer
+	get FontWeight Integer
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	let IntegralHeight - :Boolean
+	get IntegralHeight Boolean
+	get ListCount Long
+	let ListCursor - :PIROWSET
+	get ListCursor PIROWSET
+	let ListIndex - :&Variant
+	get ListIndex Variant
+	let ListStyle - :fmListStyle
+	get ListStyle fmListStyle
+	let ListWidth - :&Variant
+	get ListWidth Variant
+	let Locked - :Boolean
+	get Locked Boolean
+	let MatchEntry - :fmMatchEntry
+	get MatchEntry fmMatchEntry
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	let MultiSelect - :fmMultiSelect
+	get MultiSelect fmMultiSelect
+	let SpecialEffect - :fmSpecialEffect
+	get SpecialEffect fmSpecialEffect
+	let Text - :String
+	get Text String
+	let TextColumn - :&Variant
+	get TextColumn Variant
+	let TopIndex - :&Variant
+	get TopIndex Variant
+	get Valid Boolean
+	*let Value - :&Variant
+	*get Value Variant
+	get Column Variant ?pvargColumn:&Variant ?pvargIndex:&Variant
+	let Column - ?pvargColumn:&Variant ?pvargIndex:&Variant ?:&Variant
+	get List Variant ?pvargIndex:&Variant ?pvargColumn:&Variant
+	let List - ?pvargIndex:&Variant ?pvargColumn:&Variant ?:&Variant
+	get Selected Boolean pvargIndex:&Variant
+	let Selected - pvargIndex:&Variant :Boolean
+	call AddItem - ?pvargItem:&Variant ?pvargIndex:&Variant
+	call Clear -
+	call RemoveItem - pvargIndex:&Variant
+	let IMEMode - :fmIMEMode
+	get IMEMode fmIMEMode
+	get DisplayStyle fmDisplayStyle
+	let TextAlign - :fmTextAlign
+	get TextAlign fmTextAlign
+interface IMdcCombo
+	let AutoSize - :Boolean
+	get AutoSize Boolean
+	let AutoTab - :Boolean
+	get AutoTab Boolean
+	let AutoWordSelect - :Boolean
+	get AutoWordSelect Boolean
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let BackStyle - :fmBackStyle
+	get BackStyle fmBackStyle
+	let BorderColor - :OLE_COLOR
+	get BorderColor OLE_COLOR
+	let BorderStyle - :fmBorderStyle
+	get BorderStyle fmBorderStyle
+	let BordersSuppress - :Boolean
+	get BordersSuppress Boolean
+	let BoundColumn - :&Variant
+	get BoundColumn Variant
+	get CanPaste Boolean
+	let ColumnCount - :Long
+	get ColumnCount Long
+	let ColumnHeads - :Boolean
+	get ColumnHeads Boolean
+	let ColumnWidths - :String
+	get ColumnWidths String
+	get CurTargetX Long
+	get CurTargetY Long
+	let CurX - :Long
+	get CurX Long
+	let DropButtonStyle - :fmDropButtonStyle
+	get DropButtonStyle fmDropButtonStyle
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let _Font_Reserved - :Font
+	set Font - :Font
+	get Font Font
+	let FontBold - :Boolean
+	get FontBold Boolean
+	let FontItalic - :Boolean
+	get FontItalic Boolean
+	let FontName - :String
+	get FontName String
+	let FontSize - :Currency
+	get FontSize Currency
+	let FontStrikethru - :Boolean
+	get FontStrikethru Boolean
+	let FontUnderline - :Boolean
+	get FontUnderline Boolean
+	let FontWeight - :Integer
+	get FontWeight Integer
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	let HideSelection - :Boolean
+	get HideSelection Boolean
+	get LineCount Long
+	get ListCount Long
+	let ListCursor - :PIROWSET
+	get ListCursor PIROWSET
+	let ListIndex - :&Variant
+	get ListIndex Variant
+	let ListRows - :Long
+	get ListRows Long
+	let ListStyle - :fmListStyle
+	get ListStyle fmListStyle
+	let ListWidth - :&Variant
+	get ListWidth Variant
+	let Locked - :Boolean
+	get Locked Boolean
+	let MatchEntry - :fmMatchEntry
+	get MatchEntry fmMatchEntry
+	get MatchFound Boolean
+	let MatchRequired - :Boolean
+	get MatchRequired Boolean
+	let MaxLength - :Long
+	get MaxLength Long
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	let SelectionMargin - :Boolean
+	get SelectionMargin Boolean
+	let SelLength - :Long
+	get SelLength Long
+	let SelStart - :Long
+	get SelStart Long
+	let SelText - :String
+	get SelText String
+	let ShowDropButtonWhen - :fmShowDropButtonWhen
+	get ShowDropButtonWhen fmShowDropButtonWhen
+	let SpecialEffect - :fmSpecialEffect
+	get SpecialEffect fmSpecialEffect
+	let Style - :fmStyle
+	get Style fmStyle
+	let Text - :String
+	get Text String
+	let TextAlign - :fmTextAlign
+	get TextAlign fmTextAlign
+	let TextColumn - :&Variant
+	get TextColumn Variant
+	get TextLength Long
+	let TopIndex - :&Variant
+	get TopIndex Variant
+	get Valid Boolean
+	*let Value - :&Variant
+	*get Value Variant
+	get Column Variant ?pvargColumn:&Variant ?pvargIndex:&Variant
+	let Column - ?pvargColumn:&Variant ?pvargIndex:&Variant ?:&Variant
+	get List Variant ?pvargIndex:&Variant ?pvargColumn:&Variant
+	let List - ?pvargIndex:&Variant ?pvargColumn:&Variant ?:&Variant
+	call AddItem - ?pvargItem:&Variant ?pvargIndex:&Variant
+	call Clear -
+	call DropDown -
+	call RemoveItem - pvargIndex:&Variant
+	call Copy -
+	call Cut -
+	call Paste -
+	let IMEMode - :fmIMEMode
+	get IMEMode fmIMEMode
+	let EnterFieldBehavior - :fmEnterFieldBehavior
+	get EnterFieldBehavior fmEnterFieldBehavior
+	let DragBehavior - :fmDragBehavior
+	get DragBehavior fmDragBehavior
+	get DisplayStyle fmDisplayStyle
+interface IMdcCheckBox
+	let Accelerator - :String
+	get Accelerator String
+	let Alignment - :fmAlignment
+	get Alignment fmAlignment
+	let AutoSize - :Boolean
+	get AutoSize Boolean
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let BackStyle - :fmBackStyle
+	get BackStyle fmBackStyle
+	let BordersSuppress - :Boolean
+	get BordersSuppress Boolean
+	let Caption - :String
+	get Caption String
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let _Font_Reserved - :Font
+	set Font - :Font
+	get Font Font
+	let FontBold - :Boolean
+	get FontBold Boolean
+	let FontItalic - :Boolean
+	get FontItalic Boolean
+	let FontName - :String
+	get FontName String
+	let FontSize - :Currency
+	get FontSize Currency
+	let FontStrikethru - :Boolean
+	get FontStrikethru Boolean
+	let FontUnderline - :Boolean
+	get FontUnderline Boolean
+	let FontWeight - :Integer
+	get FontWeight Integer
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	let Locked - :Boolean
+	get Locked Boolean
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	let MultiSelect - :fmMultiSelect
+	get MultiSelect fmMultiSelect
+	let Picture - :stdole.Picture
+	set Picture - :stdole.Picture
+	get Picture stdole.Picture
+	let PicturePosition - :fmPicturePosition
+	get PicturePosition fmPicturePosition
+	let SpecialEffect - :fmButtonEffect
+	get SpecialEffect fmButtonEffect
+	let TripleState - :Boolean
+	get TripleState Boolean
+	get Valid Boolean
+	*let Value - :&Variant
+	*get Value Variant
+	let WordWrap - :Boolean
+	get WordWrap Boolean
+	get DisplayStyle fmDisplayStyle
+	let GroupName - :String
+	get GroupName String
+	let TextAlign - :fmTextAlign
+	get TextAlign fmTextAlign
+interface IMdcOptionButton
+	let Accelerator - :String
+	get Accelerator String
+	let Alignment - :fmAlignment
+	get Alignment fmAlignment
+	let AutoSize - :Boolean
+	get AutoSize Boolean
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let BackStyle - :fmBackStyle
+	get BackStyle fmBackStyle
+	let BordersSuppress - :Boolean
+	get BordersSuppress Boolean
+	let Caption - :String
+	get Caption String
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let _Font_Reserved - :Font
+	set Font - :Font
+	get Font Font
+	let FontBold - :Boolean
+	get FontBold Boolean
+	let FontItalic - :Boolean
+	get FontItalic Boolean
+	let FontName - :String
+	get FontName String
+	let FontSize - :Currency
+	get FontSize Currency
+	let FontStrikethru - :Boolean
+	get FontStrikethru Boolean
+	let FontUnderline - :Boolean
+	get FontUnderline Boolean
+	let FontWeight - :Integer
+	get FontWeight Integer
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	let Locked - :Boolean
+	get Locked Boolean
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	let MultiSelect - :fmMultiSelect
+	get MultiSelect fmMultiSelect
+	let Picture - :stdole.Picture
+	set Picture - :stdole.Picture
+	get Picture stdole.Picture
+	let PicturePosition - :fmPicturePosition
+	get PicturePosition fmPicturePosition
+	let SpecialEffect - :fmButtonEffect
+	get SpecialEffect fmButtonEffect
+	let TripleState - :Boolean
+	get TripleState Boolean
+	get Valid Boolean
+	*let Value - :&Variant
+	*get Value Variant
+	let WordWrap - :Boolean
+	get WordWrap Boolean
+	get DisplayStyle fmDisplayStyle
+	let GroupName - :String
+	get GroupName String
+	let TextAlign - :fmTextAlign
+	get TextAlign fmTextAlign
+interface IMdcToggleButton
+	let Accelerator - :String
+	get Accelerator String
+	let Alignment - :fmAlignment
+	get Alignment fmAlignment
+	let AutoSize - :Boolean
+	get AutoSize Boolean
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let BackStyle - :fmBackStyle
+	get BackStyle fmBackStyle
+	let BordersSuppress - :Boolean
+	get BordersSuppress Boolean
+	let Caption - :String
+	get Caption String
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let _Font_Reserved - :Font
+	set Font - :Font
+	get Font Font
+	let FontBold - :Boolean
+	get FontBold Boolean
+	let FontItalic - :Boolean
+	get FontItalic Boolean
+	let FontName - :String
+	get FontName String
+	let FontSize - :Currency
+	get FontSize Currency
+	let FontStrikethru - :Boolean
+	get FontStrikethru Boolean
+	let FontUnderline - :Boolean
+	get FontUnderline Boolean
+	let FontWeight - :Integer
+	get FontWeight Integer
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	let Locked - :Boolean
+	get Locked Boolean
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	let MultiSelect - :fmMultiSelect
+	get MultiSelect fmMultiSelect
+	let Picture - :stdole.Picture
+	set Picture - :stdole.Picture
+	get Picture stdole.Picture
+	let PicturePosition - :fmPicturePosition
+	get PicturePosition fmPicturePosition
+	let SpecialEffect - :fmButtonEffect
+	get SpecialEffect fmButtonEffect
+	let TripleState - :Boolean
+	get TripleState Boolean
+	get Valid Boolean
+	*let Value - :&Variant
+	*get Value Variant
+	let WordWrap - :Boolean
+	get WordWrap Boolean
+	get DisplayStyle fmDisplayStyle
+	let GroupName - :String
+	get GroupName String
+	let TextAlign - :fmTextAlign
+	get TextAlign fmTextAlign
+interface IScrollbar
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	*let Value - :Long
+	*get Value Long
+	let Min - :Long
+	get Min Long
+	let Max - :Long
+	get Max Long
+	let SmallChange - :Long
+	get SmallChange Long
+	let LargeChange - :Long
+	get LargeChange Long
+	let ProportionalThumb - :Boolean
+	get ProportionalThumb Boolean
+	let Orientation - :fmOrientation
+	get Orientation fmOrientation
+	let Delay - :Long
+	get Delay Long
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+interface Tab
+	let Caption - :String
+	get Caption String
+	let ControlTipText - :String
+	get ControlTipText String
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let Index - :Long
+	get Index Long
+	let Name - :String
+	get Name String
+	let Tag - :String
+	get Tag String
+	let Visible - :Boolean
+	get Visible Boolean
+	let Accelerator - :String
+	get Accelerator String
+interface Tabs
+	get Count Long
+	get _NewEnum Unknown
+	call _GetItemByIndex Tab lIndex:Long
+	call _GetItemByName Tab bstr:String
+	*call Item Object varg:Variant
+	call Enum Unknown
+	call Add Tab ?bstrName:Variant ?bstrCaption:Variant ?lIndex:Variant
+	call _Add Tab bstrName:String bstrCaption:String
+	call _Insert Tab bstrName:String bstrCaption:String lIndex:Long
+	call Remove - varg:Variant
+	call Clear -
+interface ITabStrip
+interface ISpinbutton
+	let BackColor - :OLE_COLOR
+	get BackColor OLE_COLOR
+	let ForeColor - :OLE_COLOR
+	get ForeColor OLE_COLOR
+	let Enabled - :Boolean
+	get Enabled Boolean
+	let MousePointer - :fmMousePointer
+	get MousePointer fmMousePointer
+	*let Value - :Long
+	*get Value Long
+	let Min - :Long
+	get Min Long
+	let Max - :Long
+	get Max Long
+	let SmallChange - :Long
+	get SmallChange Long
+	let Orientation - :fmOrientation
+	get Orientation fmOrientation
+	let MouseIcon - :stdole.Picture
+	set MouseIcon - :stdole.Picture
+	get MouseIcon stdole.Picture
+	let Delay - :Long
+	get Delay Long
+interface IImage
+interface IWHTMLSubmitButton
+	let Action - :String
+	get Action String
+	let Caption - :String
+	get Caption String
+	let Encoding - :String
+	get Encoding String
+	let Method - :String
+	get Method String
+	let HTMLName - :String
+	get HTMLName String
+	let HTMLType - :String
+	get HTMLType String
+interface IWHTMLImage
+	let Action - :String
+	get Action String
+	let Source - :String
+	get Source String
+	let Encoding - :String
+	get Encoding String
+	let Method - :String
+	get Method String
+	let HTMLName - :String
+	get HTMLName String
+	let HTMLType - :String
+	get HTMLType String
+interface IWHTMLReset
+	let Caption - :String
+	get Caption String
+	let HTMLName - :String
+	get HTMLName String
+	let HTMLType - :String
+	get HTMLType String
+interface IWHTMLCheckbox
+	let HTMLName - :String
+	get HTMLName String
+	let Value - :String
+	get Value String
+	*let Checked - :Boolean
+	*get Checked Boolean
+	let HTMLType - :String
+	get HTMLType String
+interface IWHTMLOption
+	let HTMLName - :String
+	get HTMLName String
+	let Value - :String
+	get Value String
+	*let Checked - :Boolean
+	*get Checked Boolean
+	let HTMLType - :String
+	get HTMLType String
+	get DisplayStyle fmDisplayStyle
+interface IWHTMLText
+	let HTMLName - :String
+	get HTMLName String
+	*let Value - :String
+	*get Value String
+	let MaxLength - :Long
+	get MaxLength Long
+	let Width - :Long
+	get Width Long
+	let HTMLType - :String
+	get HTMLType String
+interface IWHTMLHidden
+	let HTMLName - :String
+	get HTMLName String
+	*let Value - :String
+	*get Value String
+	let HTMLType - :String
+	get HTMLType String
+interface IWHTMLPassword
+	let HTMLName - :String
+	get HTMLName String
+	*let Value - :String
+	*get Value String
+	let MaxLength - :Long
+	get MaxLength Long
+	let Width - :Long
+	get Width Long
+	let HTMLType - :String
+	get HTMLType String
+interface IWHTMLSelect
+	let HTMLName - :String
+	get HTMLName String
+	let Values - :&Variant
+	get Values Variant
+	let DisplayValues - :&Variant
+	get DisplayValues Variant
+	let Selected - :String
+	get Selected String
+	let MultiSelect - :Boolean
+	get MultiSelect Boolean
+	let Size - :Long
+	get Size Long
+interface IWHTMLTextArea
+	let HTMLName - :String
+	get HTMLName String
+	*let Value - :String
+	*get Value String
+	let Rows - :Long
+	get Rows Long
+	let Columns - :Long
+	get Columns Long
+	let WordWrap - :String
+	get WordWrap String
+interface LabelControlEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+class Label
+	default implements ILabelControl
+	default source LabelControlEvents
+interface CommandButtonEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+class CommandButton
+	default implements ICommandButton
+	default source CommandButtonEvents
+interface MdcTextEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call DblClick - Cancel:ReturnBoolean
+	call DropButtonClick -
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+class TextBox
+	default implements IMdcText
+	default source MdcTextEvents
+interface MdcListEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+class ListBox
+	default implements IMdcList
+	default source MdcListEvents
+interface MdcComboEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call DropButtonClick -
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+class ComboBox
+	default implements IMdcCombo
+	default source MdcComboEvents
+interface MdcCheckBoxEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+interface MdcOptionButtonEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+interface MdcToggleButtonEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+class CheckBox
+	default implements IMdcCheckBox
+	default source MdcCheckBoxEvents
+class OptionButton
+	default implements IMdcOptionButton
+	default source MdcOptionButtonEvents
+class ToggleButton
+	default implements IMdcToggleButton
+	default source MdcToggleButtonEvents
+class NewFont new
+	implements stdole.IUnknown
+	default implements Font
+interface ScrollbarEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call Scroll -
+class ScrollBar
+	default implements IScrollbar
+	default source ScrollbarEvents
+interface TabStripEvents
+	call BeforeDragOver - Index:Long Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Index:Long Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call Click - Index:Long
+	call DblClick - Index:Long Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call MouseDown - Index:Long Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Index:Long Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Index:Long Button:Integer Shift:Integer X:Single Y:Single
+class TabStrip
+	default implements ITabStrip
+	default source TabStripEvents
+interface SpinbuttonEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call SpinUp -
+	call SpinDown -
+class SpinButton
+	default implements ISpinbutton
+	default source SpinbuttonEvents
+interface ImageEvents
+	call BeforeDragOver - Cancel:ReturnBoolean Data:DataObject X:Single Y:Single DragState:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Cancel:ReturnBoolean Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Click -
+	call DblClick - Cancel:ReturnBoolean
+	call Error - Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call MouseDown - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Button:Integer Shift:Integer X:Single Y:Single
+class Image new
+	default implements IImage
+	default source ImageEvents
+interface WHTMLControlEvents
+	call Click -
+interface WHTMLControlEvents1
+	call Click -
+interface WHTMLControlEvents2
+	call Click -
+interface WHTMLControlEvents3
+	call Click -
+interface WHTMLControlEvents4
+	call Click -
+interface WHTMLControlEvents5
+	call Click -
+interface WHTMLControlEvents6
+	call Click -
+interface WHTMLControlEvents7
+	call Click -
+interface WHTMLControlEvents9
+	call Click -
+interface WHTMLControlEvents10
+	call Click -
+class HTMLSubmit
+	default implements IWHTMLSubmitButton
+	default source WHTMLControlEvents
+class HTMLImage
+	default implements IWHTMLImage
+	default source WHTMLControlEvents1
+class HTMLReset
+	default implements IWHTMLReset
+	default source WHTMLControlEvents2
+class HTMLCheckbox
+	default implements IWHTMLCheckbox
+	default source WHTMLControlEvents3
+class HTMLOption
+	default implements IWHTMLOption
+	default source WHTMLControlEvents4
+class HTMLText
+	default implements IWHTMLText
+	default source WHTMLControlEvents5
+class HTMLHidden
+	default implements IWHTMLHidden
+	default source WHTMLControlEvents6
+class HTMLPassword
+	default implements IWHTMLPassword
+	default source WHTMLControlEvents7
+class HTMLSelect
+	default implements IWHTMLSelect
+	default source WHTMLControlEvents9
+class HTMLTextArea
+	default implements IWHTMLTextArea
+	default source WHTMLControlEvents10
+enum fmTransitionEffect
+	fmTransitionEffectNone
+	fmTransitionEffectCoverUp
+	fmTransitionEffectCoverRightUp
+	fmTransitionEffectCoverRight
+	fmTransitionEffectCoverRightDown
+	fmTransitionEffectCoverDown
+	fmTransitionEffectCoverLeftDown
+	fmTransitionEffectCoverLeft
+	fmTransitionEffectCoverLeftUp
+	fmTransitionEffectPushUp
+	fmTransitionEffectPushRight
+	fmTransitionEffectPushDown
+	fmTransitionEffectPushLeft
+interface IPage
+interface Pages
+	get Count Long
+	get _NewEnum Unknown
+	*call Item Object varg:Variant
+	call Enum Unknown
+	call Add Page ?bstrName:Variant ?bstrCaption:Variant ?lIndex:Variant
+	call _AddCtrl Page clsid:&Long bstrName:String bstrCaption:String
+	call _InsertCtrl Page clsid:&Long bstrName:String bstrCaption:String lIndex:Long
+	call _GetItemByIndex Control lIndex:Long
+	call _GetItemByName Control pstrName:String
+	call Remove - varg:Variant
+	call Clear -
+interface IMultiPage
+interface MultiPageEvents
+	call AddControl - Index:Long Control:Control
+	call BeforeDragOver - Index:Long Cancel:ReturnBoolean Control:Control Data:DataObject X:Single Y:Single State:fmDragState Effect:ReturnEffect Shift:Integer
+	call BeforeDropOrPaste - Index:Long Cancel:ReturnBoolean Control:Control Action:fmAction Data:DataObject X:Single Y:Single Effect:ReturnEffect Shift:Integer
+	call Change -
+	call Click - Index:Long
+	call DblClick - Index:Long Cancel:ReturnBoolean
+	call Error - Index:Long Number:Integer Description:ReturnString SCode:Long Source:String HelpFile:String HelpContext:Long CancelDisplay:ReturnBoolean
+	call KeyDown - KeyCode:ReturnInteger Shift:Integer
+	call KeyPress - KeyAscii:ReturnInteger
+	call KeyUp - KeyCode:ReturnInteger Shift:Integer
+	call Layout - Index:Long
+	call MouseDown - Index:Long Button:Integer Shift:Integer X:Single Y:Single
+	call MouseMove - Index:Long Button:Integer Shift:Integer X:Single Y:Single
+	call MouseUp - Index:Long Button:Integer Shift:Integer X:Single Y:Single
+	call RemoveControl - Index:Long Control:Control
+	call Scroll - Index:Long ActionX:fmScrollAction ActionY:fmScrollAction RequestDx:Single RequestDy:Single ActualDx:ReturnSingle ActualDy:ReturnSingle
+	call Zoom - Index:Long Percent:&Integer
+class MultiPage
+	default implements IMultiPage
+	default source MultiPageEvents
+class Page new
+	default implements IPage
+enum fmListBoxStyles
+	_fmListBoxStylesNone
+	_fmListBoxStylesListBox
+	_fmListBoxStylesComboBox
+enum fmRepeatDirection
+	_fmRepeatDirectionHorizontal
+	_fmRepeatDirectionVertical
+enum fmEnAutoSize
+	_fmEnAutoSizeNone
+	_fmEnAutoSizeHorizontal
+	_fmEnAutoSizeVertical
+	_fmEnAutoSizeBoth
+class TextBox2
+	default implements IMdcText
+	default source MdcTextEvents
+class CommandButton2
+	default implements ICommandButton
+	default source CommandButtonEvents
+class Image2 new
+	default implements IImage
+	default source ImageEvents
+class Label2
+	default implements ILabelControl
+	default source LabelControlEvents
+class ScrollBar2
+	default implements IScrollbar
+	default source ScrollbarEvents
+class SpinButton2
+	default implements ISpinbutton
+	default source SpinbuttonEvents
+class TabStrip2
+	default implements ITabStrip
+	default source TabStripEvents
+class ListBox2
+	default implements IMdcList
+	default source MdcListEvents
+class ComboBox2
+	default implements IMdcCombo
+	default source MdcComboEvents
+class CheckBox2
+	default implements IMdcCheckBox
+	default source MdcCheckBoxEvents
+class OptionButton2
+	default implements IMdcOptionButton
+	default source MdcOptionButtonEvents
+class ToggleButton2
+	default implements IMdcToggleButton
+	default source MdcToggleButtonEvents
+class UserForm2
+	default implements _UserForm
+	default source FormEvents
+class Frame2
+	default implements IOptionFrame
+	default source OptionFrameEvents
+class DataObject2
+	default implements IDataAutoWrapper
+class MultiPage2
+	default implements IMultiPage
+	default source MultiPageEvents
+class HTMLSubmit2
+	default implements IWHTMLSubmitButton
+	default source WHTMLControlEvents
+class HTMLImage2
+	default implements IWHTMLImage
+	default source WHTMLControlEvents1
+class HTMLReset2
+	default implements IWHTMLReset
+	default source WHTMLControlEvents2
+class HTMLCheckbox2
+	default implements IWHTMLCheckbox
+	default source WHTMLControlEvents3
+class HTMLOption2
+	default implements IWHTMLOption
+	default source WHTMLControlEvents4
+class HTMLText2
+	default implements IWHTMLText
+	default source WHTMLControlEvents5
+class HTMLHidden2
+	default implements IWHTMLHidden
+	default source WHTMLControlEvents6
+class HTMLPassword2
+	default implements IWHTMLPassword
+	default source WHTMLControlEvents7
+class HTMLSelect2
+	default implements IWHTMLSelect
+	default source WHTMLControlEvents9
+class HTMLTextArea2
+	default implements IWHTMLTextArea
+	default source WHTMLControlEvents10

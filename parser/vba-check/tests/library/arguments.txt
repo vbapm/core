@@ -1,0 +1,2159 @@
+# The functions of VBA and members of Excel, with too few, enough and too many arguments.
+yes S|Sub P()\nx = Asc(v)\nEnd Sub
+no  S|Sub P()\nx = Asc\nEnd Sub
+no  S|Sub P()\nx = Asc(v, v)\nEnd Sub
+yes S|Sub P()\nAsc v\nEnd Sub
+no  S|Sub P()\nAsc(v) = v\nEnd Sub
+yes S|Sub P()\nx = Asc(String:=v)\nEnd Sub
+no  S|Sub P()\nx = Asc(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Chr$(v)\nEnd Sub
+no  S|Sub P()\nx = Chr$\nEnd Sub
+no  S|Sub P()\nx = Chr$(v, v)\nEnd Sub
+yes S|Sub P()\nChr$ v\nEnd Sub
+no  S|Sub P()\nChr$(v) = v\nEnd Sub
+yes S|Sub P()\nx = Chr$(CharCode:=v)\nEnd Sub
+no  S|Sub P()\nx = Chr$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Chr(v)\nEnd Sub
+no  S|Sub P()\nx = Chr\nEnd Sub
+no  S|Sub P()\nx = Chr(v, v)\nEnd Sub
+yes S|Sub P()\nChr v\nEnd Sub
+yes S|Sub P()\nChr(v) = v\nEnd Sub
+yes S|Sub P()\nx = Chr(CharCode:=v)\nEnd Sub
+no  S|Sub P()\nx = Chr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = LCase$(v)\nEnd Sub
+no  S|Sub P()\nx = LCase$\nEnd Sub
+no  S|Sub P()\nx = LCase$(v, v)\nEnd Sub
+yes S|Sub P()\nLCase$ v\nEnd Sub
+no  S|Sub P()\nLCase$(v) = v\nEnd Sub
+yes S|Sub P()\nx = LCase$(String:=v)\nEnd Sub
+no  S|Sub P()\nx = LCase$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = LCase(v)\nEnd Sub
+no  S|Sub P()\nx = LCase\nEnd Sub
+no  S|Sub P()\nx = LCase(v, v)\nEnd Sub
+yes S|Sub P()\nLCase v\nEnd Sub
+yes S|Sub P()\nLCase(v) = v\nEnd Sub
+yes S|Sub P()\nx = LCase(String:=v)\nEnd Sub
+no  S|Sub P()\nx = LCase(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Mid$(v, v)\nEnd Sub
+no  S|Sub P()\nx = Mid$(v)\nEnd Sub
+no  S|Sub P()\nx = Mid$(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Mid$(v, v, v)\nEnd Sub
+no! S|Sub P()\nMid$ v, v\nEnd Sub
+yes S|Sub P()\nMid$(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Mid$(String:=v, Start:=v)\nEnd Sub
+no  S|Sub P()\nx = Mid$(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Mid(v, v)\nEnd Sub
+no  S|Sub P()\nx = Mid(v)\nEnd Sub
+no  S|Sub P()\nx = Mid(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Mid(v, v, v)\nEnd Sub
+no  S|Sub P()\nMid v, v\nEnd Sub
+yes S|Sub P()\nMid(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Mid(String:=v, Start:=v)\nEnd Sub
+no  S|Sub P()\nx = Mid(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = MidB$(v, v)\nEnd Sub
+no  S|Sub P()\nx = MidB$(v)\nEnd Sub
+no  S|Sub P()\nx = MidB$(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = MidB$(v, v, v)\nEnd Sub
+no! S|Sub P()\nMidB$ v, v\nEnd Sub
+yes S|Sub P()\nMidB$(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = MidB$(String:=v, Start:=v)\nEnd Sub
+no  S|Sub P()\nx = MidB$(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = MidB(v, v)\nEnd Sub
+no  S|Sub P()\nx = MidB(v)\nEnd Sub
+no  S|Sub P()\nx = MidB(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = MidB(v, v, v)\nEnd Sub
+no  S|Sub P()\nMidB v, v\nEnd Sub
+yes S|Sub P()\nMidB(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = MidB(String:=v, Start:=v)\nEnd Sub
+no  S|Sub P()\nx = MidB(v, v, zzq:=v)\nEnd Sub
+no! S|Sub P()\nx = InStr\nEnd Sub
+no  S|Sub P()\nx = InStr(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = InStr(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nInStr\nEnd Sub
+yes S|Sub P()\nInStr = v\nEnd Sub
+no! S|Sub P()\nx = InStr(Start:=v)\nEnd Sub
+no  S|Sub P()\nx = InStr(zzq:=v)\nEnd Sub
+no! S|Sub P()\nx = InStrB\nEnd Sub
+no  S|Sub P()\nx = InStrB(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = InStrB(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nInStrB\nEnd Sub
+yes S|Sub P()\nInStrB = v\nEnd Sub
+no! S|Sub P()\nx = InStrB(Start:=v)\nEnd Sub
+no  S|Sub P()\nx = InStrB(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Left$(v, v)\nEnd Sub
+no  S|Sub P()\nx = Left$(v)\nEnd Sub
+no  S|Sub P()\nx = Left$(v, v, v)\nEnd Sub
+yes S|Sub P()\nLeft$ v, v\nEnd Sub
+no  S|Sub P()\nLeft$(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Left$(String:=v, Length:=v)\nEnd Sub
+no  S|Sub P()\nx = Left$(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Left(v, v)\nEnd Sub
+no  S|Sub P()\nx = Left(v)\nEnd Sub
+no  S|Sub P()\nx = Left(v, v, v)\nEnd Sub
+yes S|Sub P()\nLeft v, v\nEnd Sub
+yes S|Sub P()\nLeft(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Left(String:=v, Length:=v)\nEnd Sub
+no  S|Sub P()\nx = Left(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = LeftB$(v, v)\nEnd Sub
+no  S|Sub P()\nx = LeftB$(v)\nEnd Sub
+no  S|Sub P()\nx = LeftB$(v, v, v)\nEnd Sub
+yes S|Sub P()\nLeftB$ v, v\nEnd Sub
+no  S|Sub P()\nLeftB$(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = LeftB$(String:=v, Length:=v)\nEnd Sub
+no  S|Sub P()\nx = LeftB$(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = LeftB(v, v)\nEnd Sub
+no  S|Sub P()\nx = LeftB(v)\nEnd Sub
+no  S|Sub P()\nx = LeftB(v, v, v)\nEnd Sub
+yes S|Sub P()\nLeftB v, v\nEnd Sub
+yes S|Sub P()\nLeftB(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = LeftB(String:=v, Length:=v)\nEnd Sub
+no  S|Sub P()\nx = LeftB(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = LTrim$(v)\nEnd Sub
+no  S|Sub P()\nx = LTrim$\nEnd Sub
+no  S|Sub P()\nx = LTrim$(v, v)\nEnd Sub
+yes S|Sub P()\nLTrim$ v\nEnd Sub
+no  S|Sub P()\nLTrim$(v) = v\nEnd Sub
+yes S|Sub P()\nx = LTrim$(String:=v)\nEnd Sub
+no  S|Sub P()\nx = LTrim$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = LTrim(v)\nEnd Sub
+no  S|Sub P()\nx = LTrim\nEnd Sub
+no  S|Sub P()\nx = LTrim(v, v)\nEnd Sub
+yes S|Sub P()\nLTrim v\nEnd Sub
+yes S|Sub P()\nLTrim(v) = v\nEnd Sub
+yes S|Sub P()\nx = LTrim(String:=v)\nEnd Sub
+no  S|Sub P()\nx = LTrim(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = RightB$(v, v)\nEnd Sub
+no  S|Sub P()\nx = RightB$(v)\nEnd Sub
+no  S|Sub P()\nx = RightB$(v, v, v)\nEnd Sub
+yes S|Sub P()\nRightB$ v, v\nEnd Sub
+no  S|Sub P()\nRightB$(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = RightB$(String:=v, Length:=v)\nEnd Sub
+no  S|Sub P()\nx = RightB$(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = RightB(v, v)\nEnd Sub
+no  S|Sub P()\nx = RightB(v)\nEnd Sub
+no  S|Sub P()\nx = RightB(v, v, v)\nEnd Sub
+yes S|Sub P()\nRightB v, v\nEnd Sub
+yes S|Sub P()\nRightB(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = RightB(String:=v, Length:=v)\nEnd Sub
+no  S|Sub P()\nx = RightB(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Right$(v, v)\nEnd Sub
+no  S|Sub P()\nx = Right$(v)\nEnd Sub
+no  S|Sub P()\nx = Right$(v, v, v)\nEnd Sub
+yes S|Sub P()\nRight$ v, v\nEnd Sub
+no  S|Sub P()\nRight$(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Right$(String:=v, Length:=v)\nEnd Sub
+no  S|Sub P()\nx = Right$(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Right(v, v)\nEnd Sub
+no  S|Sub P()\nx = Right(v)\nEnd Sub
+no  S|Sub P()\nx = Right(v, v, v)\nEnd Sub
+yes S|Sub P()\nRight v, v\nEnd Sub
+yes S|Sub P()\nRight(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Right(String:=v, Length:=v)\nEnd Sub
+no  S|Sub P()\nx = Right(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = RTrim$(v)\nEnd Sub
+no  S|Sub P()\nx = RTrim$\nEnd Sub
+no  S|Sub P()\nx = RTrim$(v, v)\nEnd Sub
+yes S|Sub P()\nRTrim$ v\nEnd Sub
+no  S|Sub P()\nRTrim$(v) = v\nEnd Sub
+yes S|Sub P()\nx = RTrim$(String:=v)\nEnd Sub
+no  S|Sub P()\nx = RTrim$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = RTrim(v)\nEnd Sub
+no  S|Sub P()\nx = RTrim\nEnd Sub
+no  S|Sub P()\nx = RTrim(v, v)\nEnd Sub
+yes S|Sub P()\nRTrim v\nEnd Sub
+yes S|Sub P()\nRTrim(v) = v\nEnd Sub
+yes S|Sub P()\nx = RTrim(String:=v)\nEnd Sub
+no  S|Sub P()\nx = RTrim(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Space$(v)\nEnd Sub
+no  S|Sub P()\nx = Space$\nEnd Sub
+no  S|Sub P()\nx = Space$(v, v)\nEnd Sub
+yes S|Sub P()\nSpace$ v\nEnd Sub
+no  S|Sub P()\nSpace$(v) = v\nEnd Sub
+yes S|Sub P()\nx = Space$(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Space$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Space(v)\nEnd Sub
+no  S|Sub P()\nx = Space\nEnd Sub
+no  S|Sub P()\nx = Space(v, v)\nEnd Sub
+yes S|Sub P()\nSpace v\nEnd Sub
+yes S|Sub P()\nSpace(v) = v\nEnd Sub
+yes S|Sub P()\nx = Space(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Space(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = StrConv(v, v)\nEnd Sub
+no  S|Sub P()\nx = StrConv(v)\nEnd Sub
+no  S|Sub P()\nx = StrConv(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = StrConv(v, v, v)\nEnd Sub
+yes S|Sub P()\nStrConv v, v\nEnd Sub
+yes S|Sub P()\nStrConv(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = StrConv(String:=v, Conversion:=v)\nEnd Sub
+no  S|Sub P()\nx = StrConv(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = String$(v, v)\nEnd Sub
+no  S|Sub P()\nx = String$(v)\nEnd Sub
+no  S|Sub P()\nx = String$(v, v, v)\nEnd Sub
+no  S|Sub P()\nString$ v, v\nEnd Sub
+no  S|Sub P()\nString$(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = String$(Number:=v, Character:=v)\nEnd Sub
+no  S|Sub P()\nx = String$(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = String(v, v)\nEnd Sub
+no  S|Sub P()\nx = String(v)\nEnd Sub
+no  S|Sub P()\nx = String(v, v, v)\nEnd Sub
+no  S|Sub P()\nString v, v\nEnd Sub
+no  S|Sub P()\nString(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = String(Number:=v, Character:=v)\nEnd Sub
+no  S|Sub P()\nx = String(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Trim$(v)\nEnd Sub
+no  S|Sub P()\nx = Trim$\nEnd Sub
+no  S|Sub P()\nx = Trim$(v, v)\nEnd Sub
+yes S|Sub P()\nTrim$ v\nEnd Sub
+no  S|Sub P()\nTrim$(v) = v\nEnd Sub
+yes S|Sub P()\nx = Trim$(String:=v)\nEnd Sub
+no  S|Sub P()\nx = Trim$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Trim(v)\nEnd Sub
+no  S|Sub P()\nx = Trim\nEnd Sub
+no  S|Sub P()\nx = Trim(v, v)\nEnd Sub
+yes S|Sub P()\nTrim v\nEnd Sub
+yes S|Sub P()\nTrim(v) = v\nEnd Sub
+yes S|Sub P()\nx = Trim(String:=v)\nEnd Sub
+no  S|Sub P()\nx = Trim(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = UCase$(v)\nEnd Sub
+no  S|Sub P()\nx = UCase$\nEnd Sub
+no  S|Sub P()\nx = UCase$(v, v)\nEnd Sub
+yes S|Sub P()\nUCase$ v\nEnd Sub
+no  S|Sub P()\nUCase$(v) = v\nEnd Sub
+yes S|Sub P()\nx = UCase$(String:=v)\nEnd Sub
+no  S|Sub P()\nx = UCase$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = UCase(v)\nEnd Sub
+no  S|Sub P()\nx = UCase\nEnd Sub
+no  S|Sub P()\nx = UCase(v, v)\nEnd Sub
+yes S|Sub P()\nUCase v\nEnd Sub
+yes S|Sub P()\nUCase(v) = v\nEnd Sub
+yes S|Sub P()\nx = UCase(String:=v)\nEnd Sub
+no  S|Sub P()\nx = UCase(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = StrComp(v, v)\nEnd Sub
+no  S|Sub P()\nx = StrComp(v)\nEnd Sub
+no  S|Sub P()\nx = StrComp(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = StrComp(v, v, v)\nEnd Sub
+yes S|Sub P()\nStrComp v, v\nEnd Sub
+yes S|Sub P()\nStrComp(v, v) = v\nEnd Sub
+no! S|Sub P()\nx = StrComp(String1:=v, String2:=v)\nEnd Sub
+no  S|Sub P()\nx = StrComp(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Format$(v)\nEnd Sub
+no  S|Sub P()\nx = Format$\nEnd Sub
+no  S|Sub P()\nx = Format$(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Format$(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nFormat$ v\nEnd Sub
+no  S|Sub P()\nFormat$(v) = v\nEnd Sub
+yes S|Sub P()\nx = Format$(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = Format$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Format(v)\nEnd Sub
+no  S|Sub P()\nx = Format\nEnd Sub
+no  S|Sub P()\nx = Format(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Format(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nFormat v\nEnd Sub
+yes S|Sub P()\nFormat(v) = v\nEnd Sub
+yes S|Sub P()\nx = Format(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = Format(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Len(v)\nEnd Sub
+no  S|Sub P()\nx = Len\nEnd Sub
+no  S|Sub P()\nx = Len(v, v)\nEnd Sub
+no  S|Sub P()\nLen v\nEnd Sub
+no  S|Sub P()\nLen(v) = v\nEnd Sub
+no! S|Sub P()\nx = Len(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = Len(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = LenB(v)\nEnd Sub
+no  S|Sub P()\nx = LenB\nEnd Sub
+no  S|Sub P()\nx = LenB(v, v)\nEnd Sub
+no  S|Sub P()\nLenB v\nEnd Sub
+no  S|Sub P()\nLenB(v) = v\nEnd Sub
+no! S|Sub P()\nx = LenB(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = LenB(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = AscB(v)\nEnd Sub
+no  S|Sub P()\nx = AscB\nEnd Sub
+no  S|Sub P()\nx = AscB(v, v)\nEnd Sub
+yes S|Sub P()\nAscB v\nEnd Sub
+no  S|Sub P()\nAscB(v) = v\nEnd Sub
+yes S|Sub P()\nx = AscB(String:=v)\nEnd Sub
+no  S|Sub P()\nx = AscB(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = ChrB$(v)\nEnd Sub
+no  S|Sub P()\nx = ChrB$\nEnd Sub
+no  S|Sub P()\nx = ChrB$(v, v)\nEnd Sub
+yes S|Sub P()\nChrB$ v\nEnd Sub
+no  S|Sub P()\nChrB$(v) = v\nEnd Sub
+yes S|Sub P()\nx = ChrB$(CharCode:=v)\nEnd Sub
+no  S|Sub P()\nx = ChrB$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = ChrB(v)\nEnd Sub
+no  S|Sub P()\nx = ChrB\nEnd Sub
+no  S|Sub P()\nx = ChrB(v, v)\nEnd Sub
+yes S|Sub P()\nChrB v\nEnd Sub
+yes S|Sub P()\nChrB(v) = v\nEnd Sub
+yes S|Sub P()\nx = ChrB(CharCode:=v)\nEnd Sub
+no  S|Sub P()\nx = ChrB(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = AscW(v)\nEnd Sub
+no  S|Sub P()\nx = AscW\nEnd Sub
+no  S|Sub P()\nx = AscW(v, v)\nEnd Sub
+yes S|Sub P()\nAscW v\nEnd Sub
+no  S|Sub P()\nAscW(v) = v\nEnd Sub
+yes S|Sub P()\nx = AscW(String:=v)\nEnd Sub
+no  S|Sub P()\nx = AscW(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = ChrW$(v)\nEnd Sub
+no  S|Sub P()\nx = ChrW$\nEnd Sub
+no  S|Sub P()\nx = ChrW$(v, v)\nEnd Sub
+yes S|Sub P()\nChrW$ v\nEnd Sub
+no  S|Sub P()\nChrW$(v) = v\nEnd Sub
+yes S|Sub P()\nx = ChrW$(CharCode:=v)\nEnd Sub
+no  S|Sub P()\nx = ChrW$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = ChrW(v)\nEnd Sub
+no  S|Sub P()\nx = ChrW\nEnd Sub
+no  S|Sub P()\nx = ChrW(v, v)\nEnd Sub
+yes S|Sub P()\nChrW v\nEnd Sub
+yes S|Sub P()\nChrW(v) = v\nEnd Sub
+yes S|Sub P()\nx = ChrW(CharCode:=v)\nEnd Sub
+no  S|Sub P()\nx = ChrW(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = FormatDateTime(v)\nEnd Sub
+no  S|Sub P()\nx = FormatDateTime\nEnd Sub
+no  S|Sub P()\nx = FormatDateTime(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = FormatDateTime(v, v)\nEnd Sub
+yes S|Sub P()\nFormatDateTime v\nEnd Sub
+no  S|Sub P()\nFormatDateTime(v) = v\nEnd Sub
+yes S|Sub P()\nx = FormatDateTime(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = FormatDateTime(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = FormatNumber(v)\nEnd Sub
+no  S|Sub P()\nx = FormatNumber\nEnd Sub
+no  S|Sub P()\nx = FormatNumber(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = FormatNumber(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nFormatNumber v\nEnd Sub
+no  S|Sub P()\nFormatNumber(v) = v\nEnd Sub
+yes S|Sub P()\nx = FormatNumber(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = FormatNumber(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = FormatPercent(v)\nEnd Sub
+no  S|Sub P()\nx = FormatPercent\nEnd Sub
+no  S|Sub P()\nx = FormatPercent(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = FormatPercent(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nFormatPercent v\nEnd Sub
+no  S|Sub P()\nFormatPercent(v) = v\nEnd Sub
+yes S|Sub P()\nx = FormatPercent(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = FormatPercent(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = FormatCurrency(v)\nEnd Sub
+no  S|Sub P()\nx = FormatCurrency\nEnd Sub
+no  S|Sub P()\nx = FormatCurrency(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = FormatCurrency(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nFormatCurrency v\nEnd Sub
+no  S|Sub P()\nFormatCurrency(v) = v\nEnd Sub
+yes S|Sub P()\nx = FormatCurrency(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = FormatCurrency(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = WeekdayName(v)\nEnd Sub
+no  S|Sub P()\nx = WeekdayName\nEnd Sub
+no  S|Sub P()\nx = WeekdayName(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = WeekdayName(v, v, v)\nEnd Sub
+yes S|Sub P()\nWeekdayName v\nEnd Sub
+no  S|Sub P()\nWeekdayName(v) = v\nEnd Sub
+yes S|Sub P()\nx = WeekdayName(Weekday:=v)\nEnd Sub
+no  S|Sub P()\nx = WeekdayName(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = MonthName(v)\nEnd Sub
+no  S|Sub P()\nx = MonthName\nEnd Sub
+no  S|Sub P()\nx = MonthName(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = MonthName(v, v)\nEnd Sub
+yes S|Sub P()\nMonthName v\nEnd Sub
+no  S|Sub P()\nMonthName(v) = v\nEnd Sub
+yes S|Sub P()\nx = MonthName(Month:=v)\nEnd Sub
+no  S|Sub P()\nx = MonthName(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Replace(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = Replace(v, v)\nEnd Sub
+no  S|Sub P()\nx = Replace(v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Replace(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nReplace v, v, v\nEnd Sub
+no  S|Sub P()\nReplace(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Replace(Expression:=v, Find:=v, Replace:=v)\nEnd Sub
+no  S|Sub P()\nx = Replace(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = StrReverse(v)\nEnd Sub
+no  S|Sub P()\nx = StrReverse\nEnd Sub
+no  S|Sub P()\nx = StrReverse(v, v)\nEnd Sub
+yes S|Sub P()\nStrReverse v\nEnd Sub
+no  S|Sub P()\nStrReverse(v) = v\nEnd Sub
+yes S|Sub P()\nx = StrReverse(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = StrReverse(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Join(v)\nEnd Sub
+no  S|Sub P()\nx = Join\nEnd Sub
+no  S|Sub P()\nx = Join(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Join(v, v)\nEnd Sub
+yes S|Sub P()\nJoin v\nEnd Sub
+no  S|Sub P()\nJoin(v) = v\nEnd Sub
+yes S|Sub P()\nx = Join(SourceArray:=v)\nEnd Sub
+no  S|Sub P()\nx = Join(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Filter(v, v)\nEnd Sub
+no  S|Sub P()\nx = Filter(v)\nEnd Sub
+no  S|Sub P()\nx = Filter(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Filter(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nFilter v, v\nEnd Sub
+yes S|Sub P()\nFilter(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Filter(SourceArray:=v, Match:=v)\nEnd Sub
+no  S|Sub P()\nx = Filter(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = InStrRev(v, v)\nEnd Sub
+no  S|Sub P()\nx = InStrRev(v)\nEnd Sub
+no  S|Sub P()\nx = InStrRev(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = InStrRev(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nInStrRev v, v\nEnd Sub
+no  S|Sub P()\nInStrRev(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = InStrRev(StringCheck:=v, StringMatch:=v)\nEnd Sub
+no  S|Sub P()\nx = InStrRev(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Split(v)\nEnd Sub
+no  S|Sub P()\nx = Split\nEnd Sub
+no  S|Sub P()\nx = Split(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Split(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nSplit v\nEnd Sub
+yes S|Sub P()\nSplit(v) = v\nEnd Sub
+yes S|Sub P()\nx = Split(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = Split(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Hex$(v)\nEnd Sub
+no  S|Sub P()\nx = Hex$\nEnd Sub
+no  S|Sub P()\nx = Hex$(v, v)\nEnd Sub
+yes S|Sub P()\nHex$ v\nEnd Sub
+no  S|Sub P()\nHex$(v) = v\nEnd Sub
+yes S|Sub P()\nx = Hex$(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Hex$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Hex(v)\nEnd Sub
+no  S|Sub P()\nx = Hex\nEnd Sub
+no  S|Sub P()\nx = Hex(v, v)\nEnd Sub
+yes S|Sub P()\nHex v\nEnd Sub
+yes S|Sub P()\nHex(v) = v\nEnd Sub
+yes S|Sub P()\nx = Hex(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Hex(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Oct$(v)\nEnd Sub
+no  S|Sub P()\nx = Oct$\nEnd Sub
+no  S|Sub P()\nx = Oct$(v, v)\nEnd Sub
+yes S|Sub P()\nOct$ v\nEnd Sub
+no  S|Sub P()\nOct$(v) = v\nEnd Sub
+yes S|Sub P()\nx = Oct$(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Oct$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Oct(v)\nEnd Sub
+no  S|Sub P()\nx = Oct\nEnd Sub
+no  S|Sub P()\nx = Oct(v, v)\nEnd Sub
+yes S|Sub P()\nOct v\nEnd Sub
+yes S|Sub P()\nOct(v) = v\nEnd Sub
+yes S|Sub P()\nx = Oct(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Oct(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = MacID(v)\nEnd Sub
+no  S|Sub P()\nx = MacID\nEnd Sub
+no  S|Sub P()\nx = MacID(v, v)\nEnd Sub
+yes S|Sub P()\nMacID v\nEnd Sub
+no  S|Sub P()\nMacID(v) = v\nEnd Sub
+yes S|Sub P()\nx = MacID(Constant:=v)\nEnd Sub
+no  S|Sub P()\nx = MacID(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Str$(v)\nEnd Sub
+no  S|Sub P()\nx = Str$\nEnd Sub
+no  S|Sub P()\nx = Str$(v, v)\nEnd Sub
+yes S|Sub P()\nStr$ v\nEnd Sub
+no  S|Sub P()\nStr$(v) = v\nEnd Sub
+yes S|Sub P()\nx = Str$(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Str$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Str(v)\nEnd Sub
+no  S|Sub P()\nx = Str\nEnd Sub
+no  S|Sub P()\nx = Str(v, v)\nEnd Sub
+yes S|Sub P()\nStr v\nEnd Sub
+yes S|Sub P()\nStr(v) = v\nEnd Sub
+yes S|Sub P()\nx = Str(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Str(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Val(v)\nEnd Sub
+no  S|Sub P()\nx = Val\nEnd Sub
+no  S|Sub P()\nx = Val(v, v)\nEnd Sub
+yes S|Sub P()\nVal v\nEnd Sub
+no  S|Sub P()\nVal(v) = v\nEnd Sub
+yes S|Sub P()\nx = Val(String:=v)\nEnd Sub
+no  S|Sub P()\nx = Val(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CStr(v)\nEnd Sub
+no  S|Sub P()\nx = CStr\nEnd Sub
+no  S|Sub P()\nx = CStr(v, v)\nEnd Sub
+no  S|Sub P()\nCStr v\nEnd Sub
+no  S|Sub P()\nCStr(v) = v\nEnd Sub
+no! S|Sub P()\nx = CStr(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CStr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CByte(v)\nEnd Sub
+no  S|Sub P()\nx = CByte\nEnd Sub
+no  S|Sub P()\nx = CByte(v, v)\nEnd Sub
+no  S|Sub P()\nCByte v\nEnd Sub
+no  S|Sub P()\nCByte(v) = v\nEnd Sub
+no! S|Sub P()\nx = CByte(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CByte(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CBool(v)\nEnd Sub
+no  S|Sub P()\nx = CBool\nEnd Sub
+no  S|Sub P()\nx = CBool(v, v)\nEnd Sub
+no  S|Sub P()\nCBool v\nEnd Sub
+no  S|Sub P()\nCBool(v) = v\nEnd Sub
+no! S|Sub P()\nx = CBool(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CBool(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CCur(v)\nEnd Sub
+no  S|Sub P()\nx = CCur\nEnd Sub
+no  S|Sub P()\nx = CCur(v, v)\nEnd Sub
+no  S|Sub P()\nCCur v\nEnd Sub
+no  S|Sub P()\nCCur(v) = v\nEnd Sub
+no! S|Sub P()\nx = CCur(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CCur(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CDate(v)\nEnd Sub
+no  S|Sub P()\nx = CDate\nEnd Sub
+no  S|Sub P()\nx = CDate(v, v)\nEnd Sub
+no  S|Sub P()\nCDate v\nEnd Sub
+no  S|Sub P()\nCDate(v) = v\nEnd Sub
+no! S|Sub P()\nx = CDate(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CDate(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CVDate(v)\nEnd Sub
+no  S|Sub P()\nx = CVDate\nEnd Sub
+no  S|Sub P()\nx = CVDate(v, v)\nEnd Sub
+yes S|Sub P()\nCVDate v\nEnd Sub
+yes S|Sub P()\nCVDate(v) = v\nEnd Sub
+yes S|Sub P()\nx = CVDate(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CVDate(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CInt(v)\nEnd Sub
+no  S|Sub P()\nx = CInt\nEnd Sub
+no  S|Sub P()\nx = CInt(v, v)\nEnd Sub
+no  S|Sub P()\nCInt v\nEnd Sub
+no  S|Sub P()\nCInt(v) = v\nEnd Sub
+no! S|Sub P()\nx = CInt(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CInt(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CLng(v)\nEnd Sub
+no  S|Sub P()\nx = CLng\nEnd Sub
+no  S|Sub P()\nx = CLng(v, v)\nEnd Sub
+no  S|Sub P()\nCLng v\nEnd Sub
+no  S|Sub P()\nCLng(v) = v\nEnd Sub
+no! S|Sub P()\nx = CLng(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CLng(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CLngLng(v)\nEnd Sub
+no  S|Sub P()\nx = CLngLng\nEnd Sub
+no  S|Sub P()\nx = CLngLng(v, v)\nEnd Sub
+no  S|Sub P()\nCLngLng v\nEnd Sub
+no  S|Sub P()\nCLngLng(v) = v\nEnd Sub
+no! S|Sub P()\nx = CLngLng(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CLngLng(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CLngPtr(v)\nEnd Sub
+no  S|Sub P()\nx = CLngPtr\nEnd Sub
+no  S|Sub P()\nx = CLngPtr(v, v)\nEnd Sub
+no  S|Sub P()\nCLngPtr v\nEnd Sub
+no  S|Sub P()\nCLngPtr(v) = v\nEnd Sub
+no! S|Sub P()\nx = CLngPtr(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CLngPtr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CSng(v)\nEnd Sub
+no  S|Sub P()\nx = CSng\nEnd Sub
+no  S|Sub P()\nx = CSng(v, v)\nEnd Sub
+no  S|Sub P()\nCSng v\nEnd Sub
+no  S|Sub P()\nCSng(v) = v\nEnd Sub
+no! S|Sub P()\nx = CSng(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CSng(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CDbl(v)\nEnd Sub
+no  S|Sub P()\nx = CDbl\nEnd Sub
+no  S|Sub P()\nx = CDbl(v, v)\nEnd Sub
+no  S|Sub P()\nCDbl v\nEnd Sub
+no  S|Sub P()\nCDbl(v) = v\nEnd Sub
+no! S|Sub P()\nx = CDbl(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CDbl(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CVar(v)\nEnd Sub
+no  S|Sub P()\nx = CVar\nEnd Sub
+no  S|Sub P()\nx = CVar(v, v)\nEnd Sub
+no  S|Sub P()\nCVar v\nEnd Sub
+no  S|Sub P()\nCVar(v) = v\nEnd Sub
+no! S|Sub P()\nx = CVar(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CVar(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CVErr(v)\nEnd Sub
+no  S|Sub P()\nx = CVErr\nEnd Sub
+no  S|Sub P()\nx = CVErr(v, v)\nEnd Sub
+no  S|Sub P()\nCVErr v\nEnd Sub
+no  S|Sub P()\nCVErr(v) = v\nEnd Sub
+no! S|Sub P()\nx = CVErr(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CVErr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Error$\nEnd Sub
+no  S|Sub P()\nx = Error$(v, v)\nEnd Sub
+yes S|Sub P()\nx = Error$(v)\nEnd Sub
+yes S|Sub P()\nError$\nEnd Sub
+no  S|Sub P()\nError$ = v\nEnd Sub
+yes S|Sub P()\nx = Error$(ErrorNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = Error$(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Error\nEnd Sub
+no  S|Sub P()\nx = Error(v, v)\nEnd Sub
+yes S|Sub P()\nx = Error(v)\nEnd Sub
+no! S|Sub P()\nError\nEnd Sub
+yes S|Sub P()\nError = v\nEnd Sub
+yes S|Sub P()\nx = Error(ErrorNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = Error(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Fix(v)\nEnd Sub
+no  S|Sub P()\nx = Fix\nEnd Sub
+no  S|Sub P()\nx = Fix(v, v)\nEnd Sub
+no  S|Sub P()\nFix v\nEnd Sub
+no  S|Sub P()\nFix(v) = v\nEnd Sub
+no! S|Sub P()\nx = Fix(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Fix(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Int(v)\nEnd Sub
+no  S|Sub P()\nx = Int\nEnd Sub
+no  S|Sub P()\nx = Int(v, v)\nEnd Sub
+no  S|Sub P()\nInt v\nEnd Sub
+no  S|Sub P()\nInt(v) = v\nEnd Sub
+no! S|Sub P()\nx = Int(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Int(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CDec(v)\nEnd Sub
+no  S|Sub P()\nx = CDec\nEnd Sub
+no  S|Sub P()\nx = CDec(v, v)\nEnd Sub
+yes S|Sub P()\nCDec v\nEnd Sub
+yes S|Sub P()\nCDec(v) = v\nEnd Sub
+yes S|Sub P()\nx = CDec(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = CDec(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nChDir v\nEnd Sub
+no  S|Sub P()\nChDir\nEnd Sub
+no  S|Sub P()\nChDir v, v\nEnd Sub
+no  S|Sub P()\nx = ChDir(v)\nEnd Sub
+no  S|Sub P()\nChDir(v) = v\nEnd Sub
+yes S|Sub P()\nChDir Path:=v\nEnd Sub
+no  S|Sub P()\nChDir v, zzq:=v\nEnd Sub
+yes S|Sub P()\nChDrive v\nEnd Sub
+no  S|Sub P()\nChDrive\nEnd Sub
+no  S|Sub P()\nChDrive v, v\nEnd Sub
+no  S|Sub P()\nx = ChDrive(v)\nEnd Sub
+no  S|Sub P()\nChDrive(v) = v\nEnd Sub
+yes S|Sub P()\nChDrive Drive:=v\nEnd Sub
+no  S|Sub P()\nChDrive v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = EOF(v)\nEnd Sub
+no  S|Sub P()\nx = EOF\nEnd Sub
+no  S|Sub P()\nx = EOF(v, v)\nEnd Sub
+yes S|Sub P()\nEOF v\nEnd Sub
+no  S|Sub P()\nEOF(v) = v\nEnd Sub
+yes S|Sub P()\nx = EOF(FileNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = EOF(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = FileAttr(v)\nEnd Sub
+no  S|Sub P()\nx = FileAttr\nEnd Sub
+no  S|Sub P()\nx = FileAttr(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = FileAttr(v, v)\nEnd Sub
+yes S|Sub P()\nFileAttr v\nEnd Sub
+no  S|Sub P()\nFileAttr(v) = v\nEnd Sub
+yes S|Sub P()\nx = FileAttr(FileNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = FileAttr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nFileCopy v, v\nEnd Sub
+no  S|Sub P()\nFileCopy v\nEnd Sub
+no  S|Sub P()\nFileCopy v, v, v\nEnd Sub
+no  S|Sub P()\nx = FileCopy(v, v)\nEnd Sub
+no  S|Sub P()\nFileCopy(v, v) = v\nEnd Sub
+yes S|Sub P()\nFileCopy Source:=v, Destination:=v\nEnd Sub
+no  S|Sub P()\nFileCopy v, v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = FileDateTime(v)\nEnd Sub
+no  S|Sub P()\nx = FileDateTime\nEnd Sub
+no  S|Sub P()\nx = FileDateTime(v, v)\nEnd Sub
+yes S|Sub P()\nFileDateTime v\nEnd Sub
+yes S|Sub P()\nFileDateTime(v) = v\nEnd Sub
+yes S|Sub P()\nx = FileDateTime(PathName:=v)\nEnd Sub
+no  S|Sub P()\nx = FileDateTime(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = FileLen(v)\nEnd Sub
+no  S|Sub P()\nx = FileLen\nEnd Sub
+no  S|Sub P()\nx = FileLen(v, v)\nEnd Sub
+yes S|Sub P()\nFileLen v\nEnd Sub
+no  S|Sub P()\nFileLen(v) = v\nEnd Sub
+yes S|Sub P()\nx = FileLen(PathName:=v)\nEnd Sub
+no  S|Sub P()\nx = FileLen(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = GetAttr(v)\nEnd Sub
+no  S|Sub P()\nx = GetAttr\nEnd Sub
+no  S|Sub P()\nx = GetAttr(v, v)\nEnd Sub
+yes S|Sub P()\nGetAttr v\nEnd Sub
+no  S|Sub P()\nGetAttr(v) = v\nEnd Sub
+yes S|Sub P()\nx = GetAttr(PathName:=v)\nEnd Sub
+no  S|Sub P()\nx = GetAttr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nKill v\nEnd Sub
+no  S|Sub P()\nKill\nEnd Sub
+no  S|Sub P()\nKill v, v\nEnd Sub
+no  S|Sub P()\nx = Kill(v)\nEnd Sub
+no  S|Sub P()\nKill(v) = v\nEnd Sub
+yes S|Sub P()\nKill PathName:=v\nEnd Sub
+no  S|Sub P()\nKill v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = Loc(v)\nEnd Sub
+no  S|Sub P()\nx = Loc\nEnd Sub
+no  S|Sub P()\nx = Loc(v, v)\nEnd Sub
+yes S|Sub P()\nLoc v\nEnd Sub
+no  S|Sub P()\nLoc(v) = v\nEnd Sub
+yes S|Sub P()\nx = Loc(FileNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = Loc(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = LOF(v)\nEnd Sub
+no  S|Sub P()\nx = LOF\nEnd Sub
+no  S|Sub P()\nx = LOF(v, v)\nEnd Sub
+yes S|Sub P()\nLOF v\nEnd Sub
+no  S|Sub P()\nLOF(v) = v\nEnd Sub
+yes S|Sub P()\nx = LOF(FileNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = LOF(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nMkDir v\nEnd Sub
+no  S|Sub P()\nMkDir\nEnd Sub
+no  S|Sub P()\nMkDir v, v\nEnd Sub
+no  S|Sub P()\nx = MkDir(v)\nEnd Sub
+no  S|Sub P()\nMkDir(v) = v\nEnd Sub
+yes S|Sub P()\nMkDir Path:=v\nEnd Sub
+no  S|Sub P()\nMkDir v, zzq:=v\nEnd Sub
+yes S|Sub P()\nReset\nEnd Sub
+no  S|Sub P()\nReset v\nEnd Sub
+no  S|Sub P()\nx = Reset\nEnd Sub
+no  S|Sub P()\nReset = v\nEnd Sub
+yes S|Sub P()\nRmDir v\nEnd Sub
+no  S|Sub P()\nRmDir\nEnd Sub
+no  S|Sub P()\nRmDir v, v\nEnd Sub
+no  S|Sub P()\nx = RmDir(v)\nEnd Sub
+no  S|Sub P()\nRmDir(v) = v\nEnd Sub
+yes S|Sub P()\nRmDir Path:=v\nEnd Sub
+no  S|Sub P()\nRmDir v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = Seek(v)\nEnd Sub
+no  S|Sub P()\nx = Seek\nEnd Sub
+no  S|Sub P()\nx = Seek(v, v)\nEnd Sub
+no  S|Sub P()\nSeek v\nEnd Sub
+no  S|Sub P()\nSeek(v) = v\nEnd Sub
+yes S|Sub P()\nx = Seek(FileNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = Seek(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nSetAttr v, v\nEnd Sub
+no  S|Sub P()\nSetAttr v\nEnd Sub
+no  S|Sub P()\nSetAttr v, v, v\nEnd Sub
+no  S|Sub P()\nx = SetAttr(v, v)\nEnd Sub
+no  S|Sub P()\nSetAttr(v, v) = v\nEnd Sub
+yes S|Sub P()\nSetAttr PathName:=v, Attributes:=v\nEnd Sub
+no  S|Sub P()\nSetAttr v, v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = CurDir$\nEnd Sub
+no  S|Sub P()\nx = CurDir$(v, v)\nEnd Sub
+yes S|Sub P()\nx = CurDir$(v)\nEnd Sub
+yes S|Sub P()\nCurDir$\nEnd Sub
+no  S|Sub P()\nCurDir$ = v\nEnd Sub
+yes S|Sub P()\nx = CurDir$(Drive:=v)\nEnd Sub
+no  S|Sub P()\nx = CurDir$(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CurDir\nEnd Sub
+no  S|Sub P()\nx = CurDir(v, v)\nEnd Sub
+yes S|Sub P()\nx = CurDir(v)\nEnd Sub
+yes S|Sub P()\nCurDir\nEnd Sub
+yes S|Sub P()\nCurDir = v\nEnd Sub
+yes S|Sub P()\nx = CurDir(Drive:=v)\nEnd Sub
+no  S|Sub P()\nx = CurDir(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = FreeFile\nEnd Sub
+no  S|Sub P()\nx = FreeFile(v, v)\nEnd Sub
+yes S|Sub P()\nx = FreeFile(v)\nEnd Sub
+yes S|Sub P()\nFreeFile\nEnd Sub
+no  S|Sub P()\nFreeFile = v\nEnd Sub
+yes S|Sub P()\nx = FreeFile(RangeNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = FreeFile(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Dir\nEnd Sub
+no  S|Sub P()\nx = Dir(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Dir(v, v)\nEnd Sub
+yes S|Sub P()\nDir\nEnd Sub
+no  S|Sub P()\nDir = v\nEnd Sub
+yes S|Sub P()\nx = Dir(PathName:=v)\nEnd Sub
+no  S|Sub P()\nx = Dir(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Date\nEnd Sub
+no! S|Sub P()\nx = Date(v)\nEnd Sub
+no  S|Sub P()\nDate\nEnd Sub
+yes S|Sub P()\nDate = v\nEnd Sub
+yes S|Sub P()\nx = Date$\nEnd Sub
+no  S|Sub P()\nx = Date$(v)\nEnd Sub
+no  S|Sub P()\nDate$\nEnd Sub
+yes S|Sub P()\nDate$ = v\nEnd Sub
+yes S|Sub P()\nx = DateSerial(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = DateSerial(v, v)\nEnd Sub
+no  S|Sub P()\nx = DateSerial(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDateSerial v, v, v\nEnd Sub
+yes S|Sub P()\nDateSerial(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = DateSerial(Year:=v, Month:=v, Day:=v)\nEnd Sub
+no  S|Sub P()\nx = DateSerial(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = DateValue(v)\nEnd Sub
+no  S|Sub P()\nx = DateValue\nEnd Sub
+no  S|Sub P()\nx = DateValue(v, v)\nEnd Sub
+yes S|Sub P()\nDateValue v\nEnd Sub
+yes S|Sub P()\nDateValue(v) = v\nEnd Sub
+yes S|Sub P()\nx = DateValue(Date:=v)\nEnd Sub
+no  S|Sub P()\nx = DateValue(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Day(v)\nEnd Sub
+no  S|Sub P()\nx = Day\nEnd Sub
+no  S|Sub P()\nx = Day(v, v)\nEnd Sub
+yes S|Sub P()\nDay v\nEnd Sub
+yes S|Sub P()\nDay(v) = v\nEnd Sub
+yes S|Sub P()\nx = Day(Date:=v)\nEnd Sub
+no  S|Sub P()\nx = Day(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Hour(v)\nEnd Sub
+no  S|Sub P()\nx = Hour\nEnd Sub
+no  S|Sub P()\nx = Hour(v, v)\nEnd Sub
+yes S|Sub P()\nHour v\nEnd Sub
+yes S|Sub P()\nHour(v) = v\nEnd Sub
+yes S|Sub P()\nx = Hour(Time:=v)\nEnd Sub
+no  S|Sub P()\nx = Hour(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Minute(v)\nEnd Sub
+no  S|Sub P()\nx = Minute\nEnd Sub
+no  S|Sub P()\nx = Minute(v, v)\nEnd Sub
+yes S|Sub P()\nMinute v\nEnd Sub
+yes S|Sub P()\nMinute(v) = v\nEnd Sub
+yes S|Sub P()\nx = Minute(Time:=v)\nEnd Sub
+no  S|Sub P()\nx = Minute(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Month(v)\nEnd Sub
+no  S|Sub P()\nx = Month\nEnd Sub
+no  S|Sub P()\nx = Month(v, v)\nEnd Sub
+yes S|Sub P()\nMonth v\nEnd Sub
+yes S|Sub P()\nMonth(v) = v\nEnd Sub
+yes S|Sub P()\nx = Month(Date:=v)\nEnd Sub
+no  S|Sub P()\nx = Month(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Now\nEnd Sub
+yes S|Sub P()\nx = Now(v)\nEnd Sub
+no  S|Sub P()\nNow\nEnd Sub
+yes S|Sub P()\nNow = v\nEnd Sub
+yes S|Sub P()\nx = Second(v)\nEnd Sub
+no  S|Sub P()\nx = Second\nEnd Sub
+no  S|Sub P()\nx = Second(v, v)\nEnd Sub
+yes S|Sub P()\nSecond v\nEnd Sub
+yes S|Sub P()\nSecond(v) = v\nEnd Sub
+yes S|Sub P()\nx = Second(Time:=v)\nEnd Sub
+no  S|Sub P()\nx = Second(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Time\nEnd Sub
+yes S|Sub P()\nx = Time(v)\nEnd Sub
+no  S|Sub P()\nTime\nEnd Sub
+yes S|Sub P()\nTime = v\nEnd Sub
+yes S|Sub P()\nx = Time$\nEnd Sub
+no  S|Sub P()\nx = Time$(v)\nEnd Sub
+no  S|Sub P()\nTime$\nEnd Sub
+yes S|Sub P()\nTime$ = v\nEnd Sub
+yes S|Sub P()\nx = Timer\nEnd Sub
+no  S|Sub P()\nx = Timer(v)\nEnd Sub
+no  S|Sub P()\nTimer\nEnd Sub
+no  S|Sub P()\nTimer = v\nEnd Sub
+yes S|Sub P()\nx = TimeSerial(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = TimeSerial(v, v)\nEnd Sub
+no  S|Sub P()\nx = TimeSerial(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nTimeSerial v, v, v\nEnd Sub
+yes S|Sub P()\nTimeSerial(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = TimeSerial(Hour:=v, Minute:=v, Second:=v)\nEnd Sub
+no  S|Sub P()\nx = TimeSerial(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = TimeValue(v)\nEnd Sub
+no  S|Sub P()\nx = TimeValue\nEnd Sub
+no  S|Sub P()\nx = TimeValue(v, v)\nEnd Sub
+yes S|Sub P()\nTimeValue v\nEnd Sub
+yes S|Sub P()\nTimeValue(v) = v\nEnd Sub
+yes S|Sub P()\nx = TimeValue(Time:=v)\nEnd Sub
+no  S|Sub P()\nx = TimeValue(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Weekday(v)\nEnd Sub
+no  S|Sub P()\nx = Weekday\nEnd Sub
+no  S|Sub P()\nx = Weekday(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Weekday(v, v)\nEnd Sub
+yes S|Sub P()\nWeekday v\nEnd Sub
+yes S|Sub P()\nWeekday(v) = v\nEnd Sub
+yes S|Sub P()\nx = Weekday(Date:=v)\nEnd Sub
+no  S|Sub P()\nx = Weekday(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Year(v)\nEnd Sub
+no  S|Sub P()\nx = Year\nEnd Sub
+no  S|Sub P()\nx = Year(v, v)\nEnd Sub
+yes S|Sub P()\nYear v\nEnd Sub
+yes S|Sub P()\nYear(v) = v\nEnd Sub
+yes S|Sub P()\nx = Year(Date:=v)\nEnd Sub
+no  S|Sub P()\nx = Year(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = DateAdd(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = DateAdd(v, v)\nEnd Sub
+no  S|Sub P()\nx = DateAdd(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDateAdd v, v, v\nEnd Sub
+yes S|Sub P()\nDateAdd(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = DateAdd(Interval:=v, Number:=v, Date:=v)\nEnd Sub
+no  S|Sub P()\nx = DateAdd(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = DateDiff(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = DateDiff(v, v)\nEnd Sub
+no  S|Sub P()\nx = DateDiff(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = DateDiff(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDateDiff v, v, v\nEnd Sub
+yes S|Sub P()\nDateDiff(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = DateDiff(Interval:=v, Date1:=v, Date2:=v)\nEnd Sub
+no  S|Sub P()\nx = DateDiff(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = DatePart(v, v)\nEnd Sub
+no  S|Sub P()\nx = DatePart(v)\nEnd Sub
+no  S|Sub P()\nx = DatePart(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = DatePart(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDatePart v, v\nEnd Sub
+yes S|Sub P()\nDatePart(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = DatePart(Interval:=v, Date:=v)\nEnd Sub
+no  S|Sub P()\nx = DatePart(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Calendar\nEnd Sub
+no  S|Sub P()\nx = Calendar(v)\nEnd Sub
+no  S|Sub P()\nCalendar\nEnd Sub
+yes S|Sub P()\nCalendar = v\nEnd Sub
+yes S|Sub P()\nx = Erl\nEnd Sub
+no  S|Sub P()\nx = Erl(v)\nEnd Sub
+yes S|Sub P()\nErl\nEnd Sub
+no  S|Sub P()\nErl = v\nEnd Sub
+yes S|Sub P()\nx = Err\nEnd Sub
+no  S|Sub P()\nx = Err(v)\nEnd Sub
+yes S|Sub P()\nErr\nEnd Sub
+yes S|Sub P()\nErr = v\nEnd Sub
+yes S|Sub P()\nx = IMEStatus\nEnd Sub
+no  S|Sub P()\nx = IMEStatus(v)\nEnd Sub
+yes S|Sub P()\nIMEStatus\nEnd Sub
+no  S|Sub P()\nIMEStatus = v\nEnd Sub
+yes S|Sub P()\nx = IsArray(v)\nEnd Sub
+no  S|Sub P()\nx = IsArray\nEnd Sub
+no  S|Sub P()\nx = IsArray(v, v)\nEnd Sub
+yes S|Sub P()\nIsArray v\nEnd Sub
+no  S|Sub P()\nIsArray(v) = v\nEnd Sub
+yes S|Sub P()\nx = IsArray(VarName:=v)\nEnd Sub
+no  S|Sub P()\nx = IsArray(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = IsDate(v)\nEnd Sub
+no  S|Sub P()\nx = IsDate\nEnd Sub
+no  S|Sub P()\nx = IsDate(v, v)\nEnd Sub
+yes S|Sub P()\nIsDate v\nEnd Sub
+no  S|Sub P()\nIsDate(v) = v\nEnd Sub
+yes S|Sub P()\nx = IsDate(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = IsDate(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = IsEmpty(v)\nEnd Sub
+no  S|Sub P()\nx = IsEmpty\nEnd Sub
+no  S|Sub P()\nx = IsEmpty(v, v)\nEnd Sub
+yes S|Sub P()\nIsEmpty v\nEnd Sub
+no  S|Sub P()\nIsEmpty(v) = v\nEnd Sub
+yes S|Sub P()\nx = IsEmpty(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = IsEmpty(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = IsError(v)\nEnd Sub
+no  S|Sub P()\nx = IsError\nEnd Sub
+no  S|Sub P()\nx = IsError(v, v)\nEnd Sub
+yes S|Sub P()\nIsError v\nEnd Sub
+no  S|Sub P()\nIsError(v) = v\nEnd Sub
+yes S|Sub P()\nx = IsError(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = IsError(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = IsMissing(v)\nEnd Sub
+no  S|Sub P()\nx = IsMissing\nEnd Sub
+no  S|Sub P()\nx = IsMissing(v, v)\nEnd Sub
+yes S|Sub P()\nIsMissing v\nEnd Sub
+no  S|Sub P()\nIsMissing(v) = v\nEnd Sub
+yes S|Sub P()\nx = IsMissing(ArgName:=v)\nEnd Sub
+no  S|Sub P()\nx = IsMissing(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = IsNull(v)\nEnd Sub
+no  S|Sub P()\nx = IsNull\nEnd Sub
+no  S|Sub P()\nx = IsNull(v, v)\nEnd Sub
+yes S|Sub P()\nIsNull v\nEnd Sub
+no  S|Sub P()\nIsNull(v) = v\nEnd Sub
+yes S|Sub P()\nx = IsNull(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = IsNull(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = IsNumeric(v)\nEnd Sub
+no  S|Sub P()\nx = IsNumeric\nEnd Sub
+no  S|Sub P()\nx = IsNumeric(v, v)\nEnd Sub
+yes S|Sub P()\nIsNumeric v\nEnd Sub
+no  S|Sub P()\nIsNumeric(v) = v\nEnd Sub
+yes S|Sub P()\nx = IsNumeric(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = IsNumeric(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = IsObject(v)\nEnd Sub
+no  S|Sub P()\nx = IsObject\nEnd Sub
+no  S|Sub P()\nx = IsObject(v, v)\nEnd Sub
+yes S|Sub P()\nIsObject v\nEnd Sub
+no  S|Sub P()\nIsObject(v) = v\nEnd Sub
+yes S|Sub P()\nx = IsObject(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = IsObject(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = TypeName(v)\nEnd Sub
+no  S|Sub P()\nx = TypeName\nEnd Sub
+no  S|Sub P()\nx = TypeName(v, v)\nEnd Sub
+yes S|Sub P()\nTypeName v\nEnd Sub
+no  S|Sub P()\nTypeName(v) = v\nEnd Sub
+yes S|Sub P()\nx = TypeName(VarName:=v)\nEnd Sub
+no  S|Sub P()\nx = TypeName(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = VarType(v)\nEnd Sub
+no  S|Sub P()\nx = VarType\nEnd Sub
+no  S|Sub P()\nx = VarType(v, v)\nEnd Sub
+yes S|Sub P()\nVarType v\nEnd Sub
+no  S|Sub P()\nVarType(v) = v\nEnd Sub
+yes S|Sub P()\nx = VarType(VarName:=v)\nEnd Sub
+no  S|Sub P()\nx = VarType(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = QBColor(v)\nEnd Sub
+no  S|Sub P()\nx = QBColor\nEnd Sub
+no  S|Sub P()\nx = QBColor(v, v)\nEnd Sub
+yes S|Sub P()\nQBColor v\nEnd Sub
+no  S|Sub P()\nQBColor(v) = v\nEnd Sub
+yes S|Sub P()\nx = QBColor(Color:=v)\nEnd Sub
+no  S|Sub P()\nx = QBColor(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = RGB(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = RGB(v, v)\nEnd Sub
+no  S|Sub P()\nx = RGB(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nRGB v, v, v\nEnd Sub
+no  S|Sub P()\nRGB(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = RGB(Red:=v, Green:=v, Blue:=v)\nEnd Sub
+no  S|Sub P()\nx = RGB(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nAppActivate v\nEnd Sub
+no  S|Sub P()\nAppActivate\nEnd Sub
+no  S|Sub P()\nAppActivate v, v, v\nEnd Sub
+yes S|Sub P()\nAppActivate v, v\nEnd Sub
+no  S|Sub P()\nx = AppActivate(v)\nEnd Sub
+no  S|Sub P()\nAppActivate(v) = v\nEnd Sub
+yes S|Sub P()\nAppActivate Title:=v\nEnd Sub
+no  S|Sub P()\nAppActivate v, zzq:=v\nEnd Sub
+yes S|Sub P()\nBeep\nEnd Sub
+no  S|Sub P()\nBeep v\nEnd Sub
+no  S|Sub P()\nx = Beep\nEnd Sub
+no  S|Sub P()\nBeep = v\nEnd Sub
+yes S|Sub P()\nx = CreateObject(v)\nEnd Sub
+no  S|Sub P()\nx = CreateObject\nEnd Sub
+no  S|Sub P()\nx = CreateObject(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = CreateObject(v, v)\nEnd Sub
+yes S|Sub P()\nCreateObject v\nEnd Sub
+yes S|Sub P()\nCreateObject(v) = v\nEnd Sub
+yes S|Sub P()\nx = CreateObject(Class:=v)\nEnd Sub
+no  S|Sub P()\nx = CreateObject(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = DoEvents\nEnd Sub
+no  S|Sub P()\nx = DoEvents(v)\nEnd Sub
+yes S|Sub P()\nDoEvents\nEnd Sub
+no  S|Sub P()\nDoEvents = v\nEnd Sub
+yes S|Sub P()\nx = GetObject\nEnd Sub
+no  S|Sub P()\nx = GetObject(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = GetObject(v, v)\nEnd Sub
+yes S|Sub P()\nGetObject\nEnd Sub
+yes S|Sub P()\nGetObject = v\nEnd Sub
+yes S|Sub P()\nx = GetObject(PathName:=v)\nEnd Sub
+no  S|Sub P()\nx = GetObject(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = InputBox(v)\nEnd Sub
+no  S|Sub P()\nx = InputBox\nEnd Sub
+no  S|Sub P()\nx = InputBox(v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = InputBox(v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nInputBox v\nEnd Sub
+no  S|Sub P()\nInputBox(v) = v\nEnd Sub
+yes S|Sub P()\nx = InputBox(Prompt:=v)\nEnd Sub
+no  S|Sub P()\nx = InputBox(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = MacScript(v)\nEnd Sub
+no  S|Sub P()\nx = MacScript\nEnd Sub
+no  S|Sub P()\nx = MacScript(v, v)\nEnd Sub
+yes S|Sub P()\nMacScript v\nEnd Sub
+no  S|Sub P()\nMacScript(v) = v\nEnd Sub
+yes S|Sub P()\nx = MacScript(Script:=v)\nEnd Sub
+no  S|Sub P()\nx = MacScript(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = MsgBox(v)\nEnd Sub
+no  S|Sub P()\nx = MsgBox\nEnd Sub
+no  S|Sub P()\nx = MsgBox(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = MsgBox(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nMsgBox v\nEnd Sub
+no  S|Sub P()\nMsgBox(v) = v\nEnd Sub
+yes S|Sub P()\nx = MsgBox(Prompt:=v)\nEnd Sub
+no  S|Sub P()\nx = MsgBox(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nSendKeys v\nEnd Sub
+no  S|Sub P()\nSendKeys\nEnd Sub
+no  S|Sub P()\nSendKeys v, v, v\nEnd Sub
+yes S|Sub P()\nSendKeys v, v\nEnd Sub
+no  S|Sub P()\nx = SendKeys(v)\nEnd Sub
+no  S|Sub P()\nSendKeys(v) = v\nEnd Sub
+yes S|Sub P()\nSendKeys String:=v\nEnd Sub
+no  S|Sub P()\nSendKeys v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = Shell(v)\nEnd Sub
+no  S|Sub P()\nx = Shell\nEnd Sub
+no  S|Sub P()\nx = Shell(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Shell(v, v)\nEnd Sub
+yes S|Sub P()\nShell v\nEnd Sub
+no  S|Sub P()\nShell(v) = v\nEnd Sub
+yes S|Sub P()\nx = Shell(PathName:=v)\nEnd Sub
+no  S|Sub P()\nx = Shell(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Partition(v, v, v, v)\nEnd Sub
+no  S|Sub P()\nx = Partition(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = Partition(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nPartition v, v, v, v\nEnd Sub
+yes S|Sub P()\nPartition(v, v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Partition(Number:=v, Start:=v, Stop:=v, Interval:=v)\nEnd Sub
+no  S|Sub P()\nx = Partition(v, v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Choose(v)\nEnd Sub
+no  S|Sub P()\nx = Choose\nEnd Sub
+yes S|Sub P()\nx = Choose(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Choose(v, v)\nEnd Sub
+yes S|Sub P()\nChoose v\nEnd Sub
+yes S|Sub P()\nChoose(v) = v\nEnd Sub
+no! S|Sub P()\nx = Choose(Index:=v)\nEnd Sub
+no  S|Sub P()\nx = Choose(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Environ(v)\nEnd Sub
+no  S|Sub P()\nx = Environ\nEnd Sub
+no  S|Sub P()\nx = Environ(v, v)\nEnd Sub
+yes S|Sub P()\nEnviron v\nEnd Sub
+yes S|Sub P()\nEnviron(v) = v\nEnd Sub
+yes S|Sub P()\nx = Environ(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = Environ(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Environ$(v)\nEnd Sub
+no  S|Sub P()\nx = Environ$\nEnd Sub
+no  S|Sub P()\nx = Environ$(v, v)\nEnd Sub
+yes S|Sub P()\nEnviron$ v\nEnd Sub
+no  S|Sub P()\nEnviron$(v) = v\nEnd Sub
+yes S|Sub P()\nx = Environ$(Expression:=v)\nEnd Sub
+no  S|Sub P()\nx = Environ$(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Switch\nEnd Sub
+yes S|Sub P()\nx = Switch(v, v)\nEnd Sub
+yes S|Sub P()\nx = Switch(v)\nEnd Sub
+yes S|Sub P()\nSwitch\nEnd Sub
+yes S|Sub P()\nSwitch = v\nEnd Sub
+no  S|Sub P()\nx = Switch(VarExpr:=v)\nEnd Sub
+no  S|Sub P()\nx = Switch(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Command\nEnd Sub
+yes S|Sub P()\nx = Command(v)\nEnd Sub
+yes S|Sub P()\nCommand\nEnd Sub
+yes S|Sub P()\nCommand = v\nEnd Sub
+yes S|Sub P()\nx = Command$\nEnd Sub
+no  S|Sub P()\nx = Command$(v)\nEnd Sub
+yes S|Sub P()\nCommand$\nEnd Sub
+no  S|Sub P()\nCommand$ = v\nEnd Sub
+yes S|Sub P()\nx = IIf(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = IIf(v, v)\nEnd Sub
+no  S|Sub P()\nx = IIf(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nIIf v, v, v\nEnd Sub
+yes S|Sub P()\nIIf(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = IIf(Expression:=v, TruePart:=v, FalsePart:=v)\nEnd Sub
+no  S|Sub P()\nx = IIf(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = GetSetting(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = GetSetting(v, v)\nEnd Sub
+no  S|Sub P()\nx = GetSetting(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = GetSetting(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nGetSetting v, v, v\nEnd Sub
+no  S|Sub P()\nGetSetting(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = GetSetting(AppName:=v, Section:=v, Key:=v)\nEnd Sub
+no  S|Sub P()\nx = GetSetting(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nSaveSetting v, v, v, v\nEnd Sub
+no  S|Sub P()\nSaveSetting v, v, v\nEnd Sub
+no  S|Sub P()\nSaveSetting v, v, v, v, v\nEnd Sub
+no  S|Sub P()\nx = SaveSetting(v, v, v, v)\nEnd Sub
+no  S|Sub P()\nSaveSetting(v, v, v, v) = v\nEnd Sub
+yes S|Sub P()\nSaveSetting AppName:=v, Section:=v, Key:=v, Setting:=v\nEnd Sub
+no  S|Sub P()\nSaveSetting v, v, v, v, zzq:=v\nEnd Sub
+yes S|Sub P()\nDeleteSetting v\nEnd Sub
+no  S|Sub P()\nDeleteSetting\nEnd Sub
+no  S|Sub P()\nDeleteSetting v, v, v, v\nEnd Sub
+yes S|Sub P()\nDeleteSetting v, v, v\nEnd Sub
+no  S|Sub P()\nx = DeleteSetting(v)\nEnd Sub
+no  S|Sub P()\nDeleteSetting(v) = v\nEnd Sub
+yes S|Sub P()\nDeleteSetting AppName:=v\nEnd Sub
+no  S|Sub P()\nDeleteSetting v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = GetAllSettings(v, v)\nEnd Sub
+no  S|Sub P()\nx = GetAllSettings(v)\nEnd Sub
+no  S|Sub P()\nx = GetAllSettings(v, v, v)\nEnd Sub
+yes S|Sub P()\nGetAllSettings v, v\nEnd Sub
+yes S|Sub P()\nGetAllSettings(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = GetAllSettings(AppName:=v, Section:=v)\nEnd Sub
+no  S|Sub P()\nx = GetAllSettings(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = CallByName(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = CallByName(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = CallByName(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nCallByName v, v, v, v\nEnd Sub
+yes S|Sub P()\nCallByName(v, v, v, v) = v\nEnd Sub
+no  S|Sub P()\nx = CallByName(Object:=v, ProcName:=v, CallType:=v, Args:=v)\nEnd Sub
+no  S|Sub P()\nx = CallByName(v, v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Abs(v)\nEnd Sub
+no  S|Sub P()\nx = Abs\nEnd Sub
+no  S|Sub P()\nx = Abs(v, v)\nEnd Sub
+no  S|Sub P()\nAbs v\nEnd Sub
+no  S|Sub P()\nAbs(v) = v\nEnd Sub
+no! S|Sub P()\nx = Abs(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Abs(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Atn(v)\nEnd Sub
+no  S|Sub P()\nx = Atn\nEnd Sub
+no  S|Sub P()\nx = Atn(v, v)\nEnd Sub
+yes S|Sub P()\nAtn v\nEnd Sub
+no  S|Sub P()\nAtn(v) = v\nEnd Sub
+yes S|Sub P()\nx = Atn(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Atn(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Cos(v)\nEnd Sub
+no  S|Sub P()\nx = Cos\nEnd Sub
+no  S|Sub P()\nx = Cos(v, v)\nEnd Sub
+yes S|Sub P()\nCos v\nEnd Sub
+no  S|Sub P()\nCos(v) = v\nEnd Sub
+yes S|Sub P()\nx = Cos(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Cos(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Exp(v)\nEnd Sub
+no  S|Sub P()\nx = Exp\nEnd Sub
+no  S|Sub P()\nx = Exp(v, v)\nEnd Sub
+yes S|Sub P()\nExp v\nEnd Sub
+no  S|Sub P()\nExp(v) = v\nEnd Sub
+yes S|Sub P()\nx = Exp(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Exp(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Log(v)\nEnd Sub
+no  S|Sub P()\nx = Log\nEnd Sub
+no  S|Sub P()\nx = Log(v, v)\nEnd Sub
+yes S|Sub P()\nLog v\nEnd Sub
+no  S|Sub P()\nLog(v) = v\nEnd Sub
+yes S|Sub P()\nx = Log(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Log(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nRandomize\nEnd Sub
+no  S|Sub P()\nRandomize v, v\nEnd Sub
+yes S|Sub P()\nRandomize v\nEnd Sub
+no  S|Sub P()\nx = Randomize\nEnd Sub
+no  S|Sub P()\nRandomize = v\nEnd Sub
+yes S|Sub P()\nRandomize Number:=v\nEnd Sub
+no  S|Sub P()\nRandomize zzq:=v\nEnd Sub
+yes S|Sub P()\nx = Rnd\nEnd Sub
+no  S|Sub P()\nx = Rnd(v, v)\nEnd Sub
+yes S|Sub P()\nx = Rnd(v)\nEnd Sub
+yes S|Sub P()\nRnd\nEnd Sub
+no  S|Sub P()\nRnd = v\nEnd Sub
+yes S|Sub P()\nx = Rnd(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Rnd(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Sin(v)\nEnd Sub
+no  S|Sub P()\nx = Sin\nEnd Sub
+no  S|Sub P()\nx = Sin(v, v)\nEnd Sub
+yes S|Sub P()\nSin v\nEnd Sub
+no  S|Sub P()\nSin(v) = v\nEnd Sub
+yes S|Sub P()\nx = Sin(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Sin(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Sqr(v)\nEnd Sub
+no  S|Sub P()\nx = Sqr\nEnd Sub
+no  S|Sub P()\nx = Sqr(v, v)\nEnd Sub
+yes S|Sub P()\nSqr v\nEnd Sub
+no  S|Sub P()\nSqr(v) = v\nEnd Sub
+yes S|Sub P()\nx = Sqr(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Sqr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Tan(v)\nEnd Sub
+no  S|Sub P()\nx = Tan\nEnd Sub
+no  S|Sub P()\nx = Tan(v, v)\nEnd Sub
+yes S|Sub P()\nTan v\nEnd Sub
+no  S|Sub P()\nTan(v) = v\nEnd Sub
+yes S|Sub P()\nx = Tan(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Tan(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Sgn(v)\nEnd Sub
+no  S|Sub P()\nx = Sgn\nEnd Sub
+no  S|Sub P()\nx = Sgn(v, v)\nEnd Sub
+no  S|Sub P()\nSgn v\nEnd Sub
+no  S|Sub P()\nSgn(v) = v\nEnd Sub
+no! S|Sub P()\nx = Sgn(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Sgn(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Round(v)\nEnd Sub
+no  S|Sub P()\nx = Round\nEnd Sub
+no  S|Sub P()\nx = Round(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Round(v, v)\nEnd Sub
+yes S|Sub P()\nRound v\nEnd Sub
+yes S|Sub P()\nRound(v) = v\nEnd Sub
+yes S|Sub P()\nx = Round(Number:=v)\nEnd Sub
+no  S|Sub P()\nx = Round(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = SLN(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = SLN(v, v)\nEnd Sub
+no  S|Sub P()\nx = SLN(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nSLN v, v, v\nEnd Sub
+no  S|Sub P()\nSLN(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = SLN(Cost:=v, Salvage:=v, Life:=v)\nEnd Sub
+no  S|Sub P()\nx = SLN(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = SYD(v, v, v, v)\nEnd Sub
+no  S|Sub P()\nx = SYD(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = SYD(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nSYD v, v, v, v\nEnd Sub
+no  S|Sub P()\nSYD(v, v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = SYD(Cost:=v, Salvage:=v, Life:=v, Period:=v)\nEnd Sub
+no  S|Sub P()\nx = SYD(v, v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = DDB(v, v, v, v)\nEnd Sub
+no  S|Sub P()\nx = DDB(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = DDB(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = DDB(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDDB v, v, v, v\nEnd Sub
+no  S|Sub P()\nDDB(v, v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = DDB(Cost:=v, Salvage:=v, Life:=v, Period:=v)\nEnd Sub
+no  S|Sub P()\nx = DDB(v, v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = IPmt(v, v, v, v)\nEnd Sub
+no  S|Sub P()\nx = IPmt(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = IPmt(v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = IPmt(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nIPmt v, v, v, v\nEnd Sub
+no  S|Sub P()\nIPmt(v, v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = IPmt(Rate:=v, Per:=v, NPer:=v, PV:=v)\nEnd Sub
+no  S|Sub P()\nx = IPmt(v, v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = PPmt(v, v, v, v)\nEnd Sub
+no  S|Sub P()\nx = PPmt(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = PPmt(v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = PPmt(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nPPmt v, v, v, v\nEnd Sub
+no  S|Sub P()\nPPmt(v, v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = PPmt(Rate:=v, Per:=v, NPer:=v, PV:=v)\nEnd Sub
+no  S|Sub P()\nx = PPmt(v, v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Pmt(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = Pmt(v, v)\nEnd Sub
+no  S|Sub P()\nx = Pmt(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Pmt(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nPmt v, v, v\nEnd Sub
+no  S|Sub P()\nPmt(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Pmt(Rate:=v, NPer:=v, PV:=v)\nEnd Sub
+no  S|Sub P()\nx = Pmt(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = PV(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = PV(v, v)\nEnd Sub
+no  S|Sub P()\nx = PV(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = PV(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nPV v, v, v\nEnd Sub
+no  S|Sub P()\nPV(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = PV(Rate:=v, NPer:=v, Pmt:=v)\nEnd Sub
+no  S|Sub P()\nx = PV(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = FV(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = FV(v, v)\nEnd Sub
+no  S|Sub P()\nx = FV(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = FV(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nFV v, v, v\nEnd Sub
+no  S|Sub P()\nFV(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = FV(Rate:=v, NPer:=v, Pmt:=v)\nEnd Sub
+no  S|Sub P()\nx = FV(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = NPer(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = NPer(v, v)\nEnd Sub
+no  S|Sub P()\nx = NPer(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = NPer(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nNPer v, v, v\nEnd Sub
+no  S|Sub P()\nNPer(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = NPer(Rate:=v, Pmt:=v, PV:=v)\nEnd Sub
+no  S|Sub P()\nx = NPer(v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Rate(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = Rate(v, v)\nEnd Sub
+no  S|Sub P()\nx = Rate(v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Rate(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nRate v, v, v\nEnd Sub
+no  S|Sub P()\nRate(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Rate(NPer:=v, Pmt:=v, PV:=v)\nEnd Sub
+no  S|Sub P()\nx = Rate(v, v, v, zzq:=v)\nEnd Sub
+no! S|Sub P()\nx = IRR(v)\nEnd Sub
+no  S|Sub P()\nx = IRR\nEnd Sub
+no  S|Sub P()\nx = IRR(v, v, v)\nEnd Sub
+no! S|Sub P()\nx = IRR(v, v)\nEnd Sub
+no! S|Sub P()\nIRR v\nEnd Sub
+no  S|Sub P()\nIRR(v) = v\nEnd Sub
+no! S|Sub P()\nx = IRR(ValueArray:=v)\nEnd Sub
+no  S|Sub P()\nx = IRR(v, zzq:=v)\nEnd Sub
+no! S|Sub P()\nx = MIRR(v, v, v)\nEnd Sub
+no  S|Sub P()\nx = MIRR(v, v)\nEnd Sub
+no  S|Sub P()\nx = MIRR(v, v, v, v)\nEnd Sub
+no! S|Sub P()\nMIRR v, v, v\nEnd Sub
+no  S|Sub P()\nMIRR(v, v, v) = v\nEnd Sub
+no! S|Sub P()\nx = MIRR(ValueArray:=v, FinanceRate:=v, ReinvestRate:=v)\nEnd Sub
+no  S|Sub P()\nx = MIRR(v, v, v, zzq:=v)\nEnd Sub
+no! S|Sub P()\nx = NPV(v, v)\nEnd Sub
+no  S|Sub P()\nx = NPV(v)\nEnd Sub
+no  S|Sub P()\nx = NPV(v, v, v)\nEnd Sub
+no! S|Sub P()\nNPV v, v\nEnd Sub
+no  S|Sub P()\nNPV(v, v) = v\nEnd Sub
+no! S|Sub P()\nx = NPV(Rate:=v, ValueArray:=v)\nEnd Sub
+no  S|Sub P()\nx = NPV(v, v, zzq:=v)\nEnd Sub
+no  S|Sub P()\nx = Array\nEnd Sub
+yes S|Sub P()\nx = Array(v, v)\nEnd Sub
+yes S|Sub P()\nx = Array(v)\nEnd Sub
+no  S|Sub P()\nArray\nEnd Sub
+no  S|Sub P()\nArray = v\nEnd Sub
+no  S|Sub P()\nx = Array(ArgList:=v)\nEnd Sub
+no  S|Sub P()\nx = Array(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = InputB$(v, v)\nEnd Sub
+no  S|Sub P()\nx = InputB$(v)\nEnd Sub
+no  S|Sub P()\nx = InputB$(v, v, v)\nEnd Sub
+no  S|Sub P()\nInputB$ v, v\nEnd Sub
+no  S|Sub P()\nInputB$(v, v) = v\nEnd Sub
+no  S|Sub P()\nx = InputB$(Number:=v, FileNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = InputB$(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = InputB(v, v)\nEnd Sub
+no  S|Sub P()\nx = InputB(v)\nEnd Sub
+no  S|Sub P()\nx = InputB(v, v, v)\nEnd Sub
+no  S|Sub P()\nInputB v, v\nEnd Sub
+no  S|Sub P()\nInputB(v, v) = v\nEnd Sub
+no  S|Sub P()\nx = InputB(Number:=v, FileNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = InputB(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Input$(v, v)\nEnd Sub
+no  S|Sub P()\nx = Input$(v)\nEnd Sub
+no  S|Sub P()\nx = Input$(v, v, v)\nEnd Sub
+no  S|Sub P()\nInput$ v, v\nEnd Sub
+no  S|Sub P()\nInput$(v, v) = v\nEnd Sub
+no  S|Sub P()\nx = Input$(Number:=v, FileNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = Input$(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Input(v, v)\nEnd Sub
+no  S|Sub P()\nx = Input(v)\nEnd Sub
+no  S|Sub P()\nx = Input(v, v, v)\nEnd Sub
+no  S|Sub P()\nInput v, v\nEnd Sub
+no  S|Sub P()\nInput(v, v) = v\nEnd Sub
+no  S|Sub P()\nx = Input(Number:=v, FileNumber:=v)\nEnd Sub
+no  S|Sub P()\nx = Input(v, v, zzq:=v)\nEnd Sub
+no  S|Sub P()\nWidth v, v\nEnd Sub
+no  S|Sub P()\nWidth v\nEnd Sub
+no  S|Sub P()\nWidth v, v, v\nEnd Sub
+no  S|Sub P()\nx = Width(v, v)\nEnd Sub
+no  S|Sub P()\nWidth(v, v) = v\nEnd Sub
+no  S|Sub P()\nWidth FileNumber:=v, Width:=v\nEnd Sub
+no  S|Sub P()\nWidth v, v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = VarPtr(v)\nEnd Sub
+no  S|Sub P()\nx = VarPtr\nEnd Sub
+no  S|Sub P()\nx = VarPtr(v, v)\nEnd Sub
+yes S|Sub P()\nVarPtr v\nEnd Sub
+no! S|Sub P()\nVarPtr(v) = v\nEnd Sub
+yes S|Sub P()\nx = VarPtr(Ptr:=v)\nEnd Sub
+no  S|Sub P()\nx = VarPtr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = StrPtr(v)\nEnd Sub
+no  S|Sub P()\nx = StrPtr\nEnd Sub
+no  S|Sub P()\nx = StrPtr(v, v)\nEnd Sub
+yes S|Sub P()\nStrPtr v\nEnd Sub
+no! S|Sub P()\nStrPtr(v) = v\nEnd Sub
+yes S|Sub P()\nx = StrPtr(Ptr:=v)\nEnd Sub
+no  S|Sub P()\nx = StrPtr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = ObjPtr(v)\nEnd Sub
+no  S|Sub P()\nx = ObjPtr\nEnd Sub
+no  S|Sub P()\nx = ObjPtr(v, v)\nEnd Sub
+yes S|Sub P()\nObjPtr v\nEnd Sub
+no! S|Sub P()\nObjPtr(v) = v\nEnd Sub
+yes S|Sub P()\nx = ObjPtr(Ptr:=v)\nEnd Sub
+no  S|Sub P()\nx = ObjPtr(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PivotFields\nx = o.Item(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PivotFields\nx = o.Item\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PivotFields\nx = o.Item(v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PivotFields\no.Item v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PivotFields\no.Item(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PivotFields\nx = o.Item(Index:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PivotFields\nx = o.Item(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.CumIPmt(v, v, v, v, v, v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.CumIPmt(v, v, v, v, v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.CumIPmt(v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\no.CumIPmt v, v, v, v, v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\no.CumIPmt(v, v, v, v, v, v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.CumIPmt(Arg1:=v, Arg2:=v, Arg3:=v, Arg4:=v, Arg5:=v, Arg6:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.CumIPmt(v, v, v, v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListBox\nx = o.Select\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ListBox\nx = o.Select(v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListBox\nx = o.Select(v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListBox\no.Select\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListBox\no.Select = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListBox\nx = o.Select(Replace:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ListBox\nx = o.Select(zzq:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ChartTitle\no.Formula\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ChartTitle\no.Formula v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ChartTitle\nx = o.Formula\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ChartTitle\no.Formula = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DefaultWebOptions\no.CheckIfOfficeIsHTMLEditor\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DefaultWebOptions\no.CheckIfOfficeIsHTMLEditor v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DefaultWebOptions\nx = o.CheckIfOfficeIsHTMLEditor\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DefaultWebOptions\no.CheckIfOfficeIsHTMLEditor = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Window\no.WindowState\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Window\no.WindowState v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Window\nx = o.WindowState\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Window\no.WindowState = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ODBCConnection\no.SourceConnectionFile\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ODBCConnection\no.SourceConnectionFile v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ODBCConnection\nx = o.SourceConnectionFile\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ODBCConnection\no.SourceConnectionFile = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.TextBoxes\no.Orientation\nEnd Sub
+no  S|Sub P()\nDim o As Excel.TextBoxes\no.Orientation v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TextBoxes\nx = o.Orientation\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TextBoxes\no.Orientation = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.And(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.And\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.And(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.And(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\no.And v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\no.And(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.And(Arg1:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.And(v, zzq:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.OptionButtons\no.Height\nEnd Sub
+no  S|Sub P()\nDim o As Excel.OptionButtons\no.Height v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.OptionButtons\nx = o.Height\nEnd Sub
+yes S|Sub P()\nDim o As Excel.OptionButtons\no.Height = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\no.PasteSpecial\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheet\no.PasteSpecial v, v, v, v, v, v, v, v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\no.PasteSpecial v, v, v, v, v, v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheet\nx = o.PasteSpecial\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheet\no.PasteSpecial = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\no.PasteSpecial Format:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheet\no.PasteSpecial zzq:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.CubeField\no.Caption\nEnd Sub
+no  S|Sub P()\nDim o As Excel.CubeField\no.Caption v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.CubeField\nx = o.Caption\nEnd Sub
+yes S|Sub P()\nDim o As Excel.CubeField\no.Caption = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DefaultPivotTableLayoutOptions\no.RowGrand\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DefaultPivotTableLayoutOptions\no.RowGrand v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DefaultPivotTableLayoutOptions\nx = o.RowGrand\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DefaultPivotTableLayoutOptions\no.RowGrand = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Arc\no.Left\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Arc\no.Left v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Arc\nx = o.Left\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Arc\no.Left = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.BorderAround\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.BorderAround(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.BorderAround(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.BorderAround\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.BorderAround = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.BorderAround(LineStyle:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.BorderAround(zzq:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Model3DFormat\no.LookAtPointX\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Model3DFormat\no.LookAtPointX v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Model3DFormat\nx = o.LookAtPointX\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Model3DFormat\no.LookAtPointX = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.AppEvents\no.ProtectedViewWindowActivate v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.AppEvents\no.ProtectedViewWindowActivate\nEnd Sub
+no  S|Sub P()\nDim o As Excel.AppEvents\no.ProtectedViewWindowActivate v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.AppEvents\nx = o.ProtectedViewWindowActivate(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.AppEvents\no.ProtectedViewWindowActivate(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.AppEvents\no.ProtectedViewWindowActivate Pvw:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.AppEvents\no.ProtectedViewWindowActivate v, zzq:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DropDown\no.PrintObject\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DropDown\no.PrintObject v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDown\nx = o.PrintObject\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDown\no.PrintObject = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Window\nx = o.SmallScroll\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Window\nx = o.SmallScroll(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Window\nx = o.SmallScroll(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Window\no.SmallScroll\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Window\no.SmallScroll = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Window\nx = o.SmallScroll(Down:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Window\nx = o.SmallScroll(zzq:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ToolbarButton\no.HelpContextID\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ToolbarButton\no.HelpContextID v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ToolbarButton\nx = o.HelpContextID\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ToolbarButton\no.HelpContextID = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Sum(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Sum\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Sum(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Sum(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\no.Sum v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\no.Sum(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Sum(Arg1:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Sum(v, zzq:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Drawing\no.Orientation\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Drawing\no.Orientation v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Drawing\nx = o.Orientation\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Drawing\no.Orientation = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DropDowns\no.OnAction\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DropDowns\no.OnAction v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDowns\nx = o.OnAction\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDowns\no.OnAction = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Databar\no.PercentMax\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Databar\no.PercentMax v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Databar\nx = o.PercentMax\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Databar\no.PercentMax = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Module\no.Unprotect\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Module\no.Unprotect v, v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Module\no.Unprotect v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Module\nx = o.Unprotect\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Module\no.Unprotect = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Module\no.Unprotect Password:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Module\no.Unprotect zzq:=v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.FTest(v, v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.FTest(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.FTest(v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\no.FTest v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\no.FTest(v, v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.FTest(Arg1:=v, Arg2:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.FTest(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.VPageBreaks\nx = o.Item(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.VPageBreaks\nx = o.Item\nEnd Sub
+no  S|Sub P()\nDim o As Excel.VPageBreaks\nx = o.Item(v, v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.VPageBreaks\no.Item v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.VPageBreaks\no.Item(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.VPageBreaks\nx = o.Item(Index:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.VPageBreaks\nx = o.Item(v, zzq:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.AutoCorrect\no.TwoInitialCapitals\nEnd Sub
+no  S|Sub P()\nDim o As Excel.AutoCorrect\no.TwoInitialCapitals v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.AutoCorrect\nx = o.TwoInitialCapitals\nEnd Sub
+yes S|Sub P()\nDim o As Excel.AutoCorrect\no.TwoInitialCapitals = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Hyperlink\no.Follow\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Hyperlink\no.Follow v, v, v, v, v, v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Hyperlink\no.Follow v, v, v, v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Hyperlink\nx = o.Follow\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Hyperlink\no.Follow = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Hyperlink\no.Follow NewWindow:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Hyperlink\no.Follow zzq:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Font\no.Shadow\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Font\no.Shadow v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Font\nx = o.Shadow\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Font\no.Shadow = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\nx = o.Evaluate(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheet\nx = o.Evaluate\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheet\nx = o.Evaluate(v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\no.Evaluate v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\no.Evaluate(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\nx = o.Evaluate(Name:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheet\nx = o.Evaluate(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheets\nx = o.Add\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheets\nx = o.Add(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheets\nx = o.Add(v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheets\no.Add\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheets\no.Add = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheets\nx = o.Add(Before:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheets\nx = o.Add(zzq:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ListBox\no.LinkedCell\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ListBox\no.LinkedCell v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListBox\nx = o.LinkedCell\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListBox\no.LinkedCell = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DefaultWebOptions\no.LocationOfComponents\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DefaultWebOptions\no.LocationOfComponents v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DefaultWebOptions\nx = o.LocationOfComponents\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DefaultWebOptions\no.LocationOfComponents = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.VPageBreak\no.DragOff v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.VPageBreak\no.DragOff v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.VPageBreak\no.DragOff v, v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.VPageBreak\nx = o.DragOff(v, v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.VPageBreak\no.DragOff(v, v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.VPageBreak\no.DragOff Direction:=v, RegionIndex:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.VPageBreak\no.DragOff v, v, zzq:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PublishObject\no.AutoRepublish\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PublishObject\no.AutoRepublish v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PublishObject\nx = o.AutoRepublish\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PublishObject\no.AutoRepublish = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Drawings\no.Caption\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Drawings\no.Caption v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Drawings\nx = o.Caption\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Drawings\no.Caption = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Sparkline\no.ModifySourceData v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Sparkline\no.ModifySourceData\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Sparkline\no.ModifySourceData v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Sparkline\nx = o.ModifySourceData(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Sparkline\no.ModifySourceData(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Sparkline\no.ModifySourceData Formula:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Sparkline\no.ModifySourceData v, zzq:=v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.ThaiMonthOfYear(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.ThaiMonthOfYear\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.ThaiMonthOfYear(v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\no.ThaiMonthOfYear v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\no.ThaiMonthOfYear(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.ThaiMonthOfYear(Arg1:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.ThaiMonthOfYear(v, zzq:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PivotTable\no.EnableWizard\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PivotTable\no.EnableWizard v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PivotTable\nx = o.EnableWizard\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PivotTable\no.EnableWizard = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DropDown\no.Width\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DropDown\no.Width v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDown\nx = o.Width\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDown\no.Width = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.IsEven(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.IsEven\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.IsEven(v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\no.IsEven v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\no.IsEven(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.IsEven(Arg1:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.IsEven(v, zzq:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Picture\no.Width\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Picture\no.Width v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Picture\nx = o.Width\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Picture\no.Width = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DrawingObjects\no.HelpButton\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DrawingObjects\no.HelpButton v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DrawingObjects\nx = o.HelpButton\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DrawingObjects\no.HelpButton = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheets\no.Select\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheets\no.Select v, v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheets\no.Select v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheets\nx = o.Select\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheets\no.Select = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheets\no.Select Replace:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheets\no.Select zzq:=v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.EditBox\nx = o.ZOrder\nEnd Sub
+no  S|Sub P()\nDim o As Excel.EditBox\nx = o.ZOrder(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.EditBox\no.ZOrder\nEnd Sub
+no  S|Sub P()\nDim o As Excel.EditBox\no.ZOrder = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ToolbarButton\no.Copy v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ToolbarButton\no.Copy v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ToolbarButton\no.Copy v, v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ToolbarButton\nx = o.Copy(v, v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ToolbarButton\no.Copy(v, v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ToolbarButton\no.Copy Toolbar:=v, Before:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ToolbarButton\no.Copy v, v, zzq:=v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ScrollBar\nx = o.Max\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ScrollBar\nx = o.Max(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ScrollBar\no.Max\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ScrollBar\no.Max = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DataLabel\nx = o.VerticalAlignment\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DataLabel\nx = o.VerticalAlignment(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DataLabel\no.VerticalAlignment\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DataLabel\no.VerticalAlignment = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Style\nx = o.ReadingOrder\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Style\nx = o.ReadingOrder(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Style\no.ReadingOrder\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Style\no.ReadingOrder = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ModelFormatCurrency\nx = o.Application\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ModelFormatCurrency\nx = o.Application(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ModelFormatCurrency\no.Application\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ModelFormatCurrency\no.Application = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.PriceDisc(v, v, v, v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.PriceDisc(v, v, v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.PriceDisc(v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.PriceDisc(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\no.PriceDisc v, v, v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\no.PriceDisc(v, v, v, v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.PriceDisc(Arg1:=v, Arg2:=v, Arg3:=v, Arg4:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.PriceDisc(v, v, v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Hex2Bin(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Hex2Bin\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Hex2Bin(v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Hex2Bin(v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\no.Hex2Bin v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\no.Hex2Bin(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Hex2Bin(Arg1:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.WorksheetFunction\nx = o.Hex2Bin(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDown\nx = o.Delete\nEnd Sub
+no! S|Sub P()\nDim o As Excel.DropDown\nx = o.Delete(v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDown\no.Delete\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DropDown\no.Delete = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.TableStyle\no.Delete\nEnd Sub
+no  S|Sub P()\nDim o As Excel.TableStyle\no.Delete v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.TableStyle\nx = o.Delete\nEnd Sub
+no  S|Sub P()\nDim o As Excel.TableStyle\no.Delete = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DataFeedConnection\nx = o.SourceConnectionFile\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DataFeedConnection\nx = o.SourceConnectionFile(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DataFeedConnection\no.SourceConnectionFile\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DataFeedConnection\no.SourceConnectionFile = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DisplayUnitLabel\no.Orientation\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DisplayUnitLabel\no.Orientation v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DisplayUnitLabel\nx = o.Orientation\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DisplayUnitLabel\no.Orientation = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PageSetup\nx = o.Pages\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PageSetup\nx = o.Pages(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PageSetup\no.Pages\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PageSetup\no.Pages = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PivotLine\nx = o.Parent\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PivotLine\nx = o.Parent(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.PivotLine\no.Parent\nEnd Sub
+yes S|Sub P()\nDim o As Excel.PivotLine\no.Parent = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.ListObject\no.Delete\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ListObject\no.Delete v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ListObject\nx = o.Delete\nEnd Sub
+no  S|Sub P()\nDim o As Excel.ListObject\no.Delete = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Point\nx = o.Select\nEnd Sub
+no! S|Sub P()\nDim o As Excel.Point\nx = o.Select(v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Point\no.Select\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Point\no.Select = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheet\no.Name\nEnd Sub
+no  S|Sub P()\nDim o As Excel.DialogSheet\no.Name v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\nx = o.Name\nEnd Sub
+yes S|Sub P()\nDim o As Excel.DialogSheet\no.Name = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Rectangles\nx = o.BringToFront\nEnd Sub
+no! S|Sub P()\nDim o As Excel.Rectangles\nx = o.BringToFront(v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Rectangles\no.BringToFront\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Rectangles\no.BringToFront = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.DisplayXMLSourcePane\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.DisplayXMLSourcePane v, v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.DisplayXMLSourcePane v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.DisplayXMLSourcePane\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.DisplayXMLSourcePane = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.DisplayXMLSourcePane XmlMap:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.DisplayXMLSourcePane zzq:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.Visible\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.Visible v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\nx = o.Visible\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.Visible = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.LargeButtons\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.LargeButtons v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.LargeButtons\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.LargeButtons = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.ClearOutline\nEnd Sub
+no! S|Sub P()\nDim o As Excel.Range\nx = o.ClearOutline(v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.ClearOutline\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.ClearOutline = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.SetSourceData v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.SetSourceData\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.SetSourceData v, v, v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.SetSourceData v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\nx = o.SetSourceData(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.SetSourceData(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.SetSourceData Source:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.SetSourceData v, zzq:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Final\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Final v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.Final\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.Final = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.EnableAutoRecover\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\nx = o.EnableAutoRecover(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.EnableAutoRecover\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.EnableAutoRecover = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.PersonalViewPrintSettings\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\nx = o.PersonalViewPrintSettings(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.PersonalViewPrintSettings\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.PersonalViewPrintSettings = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\nx = o.SurfaceGroup\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\nx = o.SurfaceGroup(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.SurfaceGroup\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.SurfaceGroup = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.LocationInTable\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.LocationInTable(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.LocationInTable\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.LocationInTable = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.GetCustomListContents(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.GetCustomListContents\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.GetCustomListContents(v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.GetCustomListContents v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.GetCustomListContents(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.GetCustomListContents(ListNum:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.GetCustomListContents(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.ShowChartTipNames\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.ShowChartTipNames(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.ShowChartTipNames\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.ShowChartTipNames = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.DisplayInkComments\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\nx = o.DisplayInkComments(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.DisplayInkComments\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.DisplayInkComments = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Author\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Author v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.Author\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.Author = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.DisplayPasteOptions\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.DisplayPasteOptions(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.DisplayPasteOptions\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.DisplayPasteOptions = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.Copy\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.Copy v, v, v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.Copy v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\nx = o.Copy\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.Copy = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.Copy Before:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.Copy zzq:=v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.AnswerWizard\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.AnswerWizard(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.AnswerWizard\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.AnswerWizard = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.EnvelopeVisible\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.EnvelopeVisible v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.EnvelopeVisible\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.EnvelopeVisible = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.BuiltinDocumentProperties\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.BuiltinDocumentProperties(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.BuiltinDocumentProperties\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.BuiltinDocumentProperties = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.ColorButtons\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.ColorButtons v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.ColorButtons\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.ColorButtons = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.HasRichDataType\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.HasRichDataType(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.HasRichDataType\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.HasRichDataType = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.IgnoreRemoteRequests\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.IgnoreRemoteRequests v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.IgnoreRemoteRequests\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.IgnoreRemoteRequests = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbooks\no.OpenText v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbooks\no.OpenText\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbooks\no.OpenText v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbooks\no.OpenText v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbooks\nx = o.OpenText(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbooks\no.OpenText(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbooks\no.OpenText Filename:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbooks\no.OpenText v, zzq:=v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\nx = o.Dummy24\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\nx = o.Dummy24(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.Dummy24\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.Dummy24 = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\nx = o.Application\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\nx = o.Application(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.Application\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.Application = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\nx = o.Previous\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\nx = o.Previous(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.Previous\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.Previous = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.FormulaLabel\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.FormulaLabel v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.FormulaLabel\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.FormulaLabel = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.FullNameURLEncoded\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\nx = o.FullNameURLEncoded(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.FullNameURLEncoded\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.FullNameURLEncoded = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.CreateNames\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.CreateNames(v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.CreateNames(v, v, v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.CreateNames\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.CreateNames = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.CreateNames(Top:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.CreateNames(zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.Reply\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Reply v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\nx = o.Reply\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Reply = v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.EnableTipWizard\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.EnableTipWizard v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.EnableTipWizard\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.EnableTipWizard = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.NextLetter\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.NextLetter(v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.NextLetter\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.NextLetter = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\nx = o.HeightPercent\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\nx = o.HeightPercent(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.HeightPercent\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.HeightPercent = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.Windows\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.Windows(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Windows\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Windows = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.SparklineGroups\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.SparklineGroups(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.SparklineGroups\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.SparklineGroups = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.EnableAutoComplete\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.EnableAutoComplete(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.EnableAutoComplete\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.EnableAutoComplete = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.DisplayRecentFiles\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.DisplayRecentFiles(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.DisplayRecentFiles\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.DisplayRecentFiles = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.ApplyChartTemplate v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.ApplyChartTemplate\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.ApplyChartTemplate v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\nx = o.ApplyChartTemplate(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.ApplyChartTemplate(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.ApplyChartTemplate Filename:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.ApplyChartTemplate v, zzq:=v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.VerticalAlignment\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.VerticalAlignment(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.VerticalAlignment\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.VerticalAlignment = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.Copy\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.Copy(v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.Copy(v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.Copy\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.Copy = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\nx = o.Copy(Destination:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.Copy(zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.UpdatePictureInCellAlternativeText v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.UpdatePictureInCellAlternativeText\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.UpdatePictureInCellAlternativeText v, v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.UpdatePictureInCellAlternativeText(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.UpdatePictureInCellAlternativeText(v) = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.UpdatePictureInCellAlternativeText AlternativeText:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.UpdatePictureInCellAlternativeText v, zzq:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.OnSheetActivate\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.OnSheetActivate v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.OnSheetActivate\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.OnSheetActivate = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\nx = o.SizeWithWindow\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\nx = o.SizeWithWindow(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Chart\no.SizeWithWindow\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Chart\no.SizeWithWindow = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\nx = o.Rectangles\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\nx = o.Rectangles(v, v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\nx = o.Rectangles(v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.Rectangles\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.Rectangles = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\nx = o.Rectangles(Index:=v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\nx = o.Rectangles(zzq:=v)\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.ShowCard\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.ShowCard v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.ShowCard\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.ShowCard = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\nx = o.OnDoubleClick\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\nx = o.OnDoubleClick(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.OnDoubleClick\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.OnDoubleClick = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.WorksheetFunction\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.WorksheetFunction(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.WorksheetFunction\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.WorksheetFunction = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\nx = o.Saved\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\nx = o.Saved(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Saved\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.Saved = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.Unprotect\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.Unprotect v, v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.Unprotect v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\nx = o.Unprotect\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.Unprotect = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Worksheet\no.Unprotect Password:=v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Worksheet\no.Unprotect zzq:=v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.Hwnd\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.Hwnd(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.Hwnd\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.Hwnd = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Range\no.UnMerge\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.UnMerge v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\nx = o.UnMerge\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Range\no.UnMerge = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\nx = o.SheetsInNewWorkbook\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\nx = o.SheetsInNewWorkbook(v)\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Application\no.SheetsInNewWorkbook\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Application\no.SheetsInNewWorkbook = v\nEnd Sub
+yes S|Sub P()\nDim o As Excel.Workbook\no.Dummy16\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Dummy16 v\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\nx = o.Dummy16\nEnd Sub
+no  S|Sub P()\nDim o As Excel.Workbook\no.Dummy16 = v\nEnd Sub
+yes S|Sub P()\nx = Application\nEnd Sub
+no  S|Sub P()\nx = Application(v)\nEnd Sub
+no  S|Sub P()\nApplication\nEnd Sub
+no  S|Sub P()\nApplication = v\nEnd Sub
+yes S|Sub P()\nx = Creator\nEnd Sub
+no  S|Sub P()\nx = Creator(v)\nEnd Sub
+no  S|Sub P()\nCreator\nEnd Sub
+no  S|Sub P()\nCreator = v\nEnd Sub
+yes S|Sub P()\nx = Parent\nEnd Sub
+no  S|Sub P()\nx = Parent(v)\nEnd Sub
+no  S|Sub P()\nParent\nEnd Sub
+no  S|Sub P()\nParent = v\nEnd Sub
+yes S|Sub P()\nx = ActiveCell\nEnd Sub
+yes S|Sub P()\nx = ActiveCell(v)\nEnd Sub
+no  S|Sub P()\nActiveCell\nEnd Sub
+yes S|Sub P()\nActiveCell = v\nEnd Sub
+yes S|Sub P()\nx = ActiveChart\nEnd Sub
+yes S|Sub P()\nx = ActiveChart(v)\nEnd Sub
+no  S|Sub P()\nActiveChart\nEnd Sub
+yes S|Sub P()\nActiveChart = v\nEnd Sub
+yes S|Sub P()\nx = ActiveDialog\nEnd Sub
+yes S|Sub P()\nx = ActiveDialog(v)\nEnd Sub
+no  S|Sub P()\nActiveDialog\nEnd Sub
+yes S|Sub P()\nActiveDialog = v\nEnd Sub
+yes S|Sub P()\nx = ActiveMenuBar\nEnd Sub
+yes S|Sub P()\nx = ActiveMenuBar(v)\nEnd Sub
+no  S|Sub P()\nActiveMenuBar\nEnd Sub
+yes S|Sub P()\nActiveMenuBar = v\nEnd Sub
+yes S|Sub P()\nx = ActivePrinter\nEnd Sub
+no  S|Sub P()\nx = ActivePrinter(v)\nEnd Sub
+no  S|Sub P()\nActivePrinter\nEnd Sub
+yes S|Sub P()\nActivePrinter = v\nEnd Sub
+yes S|Sub P()\nx = ActiveSheet\nEnd Sub
+yes S|Sub P()\nx = ActiveSheet(v)\nEnd Sub
+no  S|Sub P()\nActiveSheet\nEnd Sub
+yes S|Sub P()\nActiveSheet = v\nEnd Sub
+yes S|Sub P()\nx = ActiveWindow\nEnd Sub
+yes S|Sub P()\nx = ActiveWindow(v)\nEnd Sub
+no  S|Sub P()\nActiveWindow\nEnd Sub
+yes S|Sub P()\nActiveWindow = v\nEnd Sub
+yes S|Sub P()\nx = ActiveWorkbook\nEnd Sub
+yes S|Sub P()\nx = ActiveWorkbook(v)\nEnd Sub
+no  S|Sub P()\nActiveWorkbook\nEnd Sub
+yes S|Sub P()\nActiveWorkbook = v\nEnd Sub
+yes S|Sub P()\nx = AddIns\nEnd Sub
+yes S|Sub P()\nx = AddIns(v)\nEnd Sub
+no  S|Sub P()\nAddIns\nEnd Sub
+no  S|Sub P()\nAddIns = v\nEnd Sub
+yes S|Sub P()\nx = Assistant\nEnd Sub
+no  S|Sub P()\nx = Assistant(v)\nEnd Sub
+no  S|Sub P()\nAssistant\nEnd Sub
+no  S|Sub P()\nAssistant = v\nEnd Sub
+yes S|Sub P()\nCalculate\nEnd Sub
+no  S|Sub P()\nCalculate v\nEnd Sub
+no  S|Sub P()\nx = Calculate\nEnd Sub
+no  S|Sub P()\nCalculate = v\nEnd Sub
+yes S|Sub P()\nx = Cells\nEnd Sub
+yes S|Sub P()\nx = Cells(v)\nEnd Sub
+no  S|Sub P()\nCells\nEnd Sub
+yes S|Sub P()\nCells = v\nEnd Sub
+yes S|Sub P()\nx = Charts\nEnd Sub
+yes S|Sub P()\nx = Charts(v)\nEnd Sub
+no  S|Sub P()\nCharts\nEnd Sub
+no  S|Sub P()\nCharts = v\nEnd Sub
+yes S|Sub P()\nx = Columns\nEnd Sub
+yes S|Sub P()\nx = Columns(v)\nEnd Sub
+no  S|Sub P()\nColumns\nEnd Sub
+yes S|Sub P()\nColumns = v\nEnd Sub
+yes S|Sub P()\nx = CommandBars\nEnd Sub
+yes S|Sub P()\nx = CommandBars(v)\nEnd Sub
+no  S|Sub P()\nCommandBars\nEnd Sub
+no  S|Sub P()\nCommandBars = v\nEnd Sub
+yes S|Sub P()\nx = DDEAppReturnCode\nEnd Sub
+no  S|Sub P()\nx = DDEAppReturnCode(v)\nEnd Sub
+no  S|Sub P()\nDDEAppReturnCode\nEnd Sub
+no  S|Sub P()\nDDEAppReturnCode = v\nEnd Sub
+yes S|Sub P()\nDDEExecute v, v\nEnd Sub
+no  S|Sub P()\nDDEExecute v\nEnd Sub
+no  S|Sub P()\nDDEExecute v, v, v\nEnd Sub
+no  S|Sub P()\nx = DDEExecute(v, v)\nEnd Sub
+no  S|Sub P()\nDDEExecute(v, v) = v\nEnd Sub
+yes S|Sub P()\nDDEExecute Channel:=v, String:=v\nEnd Sub
+no  S|Sub P()\nDDEExecute v, v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = DDEInitiate(v, v)\nEnd Sub
+no  S|Sub P()\nx = DDEInitiate(v)\nEnd Sub
+no  S|Sub P()\nx = DDEInitiate(v, v, v)\nEnd Sub
+yes S|Sub P()\nDDEInitiate v, v\nEnd Sub
+no  S|Sub P()\nDDEInitiate(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = DDEInitiate(App:=v, Topic:=v)\nEnd Sub
+no  S|Sub P()\nx = DDEInitiate(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDDEPoke v, v, v\nEnd Sub
+no  S|Sub P()\nDDEPoke v, v\nEnd Sub
+no  S|Sub P()\nDDEPoke v, v, v, v\nEnd Sub
+no  S|Sub P()\nx = DDEPoke(v, v, v)\nEnd Sub
+no  S|Sub P()\nDDEPoke(v, v, v) = v\nEnd Sub
+yes S|Sub P()\nDDEPoke Channel:=v, Item:=v, Data:=v\nEnd Sub
+no  S|Sub P()\nDDEPoke v, v, v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = DDERequest(v, v)\nEnd Sub
+no  S|Sub P()\nx = DDERequest(v)\nEnd Sub
+no  S|Sub P()\nx = DDERequest(v, v, v)\nEnd Sub
+yes S|Sub P()\nDDERequest v, v\nEnd Sub
+yes S|Sub P()\nDDERequest(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = DDERequest(Channel:=v, Item:=v)\nEnd Sub
+no  S|Sub P()\nx = DDERequest(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nDDETerminate v\nEnd Sub
+no  S|Sub P()\nDDETerminate\nEnd Sub
+no  S|Sub P()\nDDETerminate v, v\nEnd Sub
+no  S|Sub P()\nx = DDETerminate(v)\nEnd Sub
+no  S|Sub P()\nDDETerminate(v) = v\nEnd Sub
+yes S|Sub P()\nDDETerminate Channel:=v\nEnd Sub
+no  S|Sub P()\nDDETerminate v, zzq:=v\nEnd Sub
+yes S|Sub P()\nx = DialogSheets\nEnd Sub
+yes S|Sub P()\nx = DialogSheets(v)\nEnd Sub
+no  S|Sub P()\nDialogSheets\nEnd Sub
+no  S|Sub P()\nDialogSheets = v\nEnd Sub
+yes S|Sub P()\nx = Evaluate(v)\nEnd Sub
+no  S|Sub P()\nx = Evaluate\nEnd Sub
+no  S|Sub P()\nx = Evaluate(v, v)\nEnd Sub
+yes S|Sub P()\nEvaluate v\nEnd Sub
+yes S|Sub P()\nEvaluate(v) = v\nEnd Sub
+yes S|Sub P()\nx = Evaluate(Name:=v)\nEnd Sub
+no  S|Sub P()\nx = Evaluate(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = ExecuteExcel4Macro(v)\nEnd Sub
+no  S|Sub P()\nx = ExecuteExcel4Macro\nEnd Sub
+no  S|Sub P()\nx = ExecuteExcel4Macro(v, v)\nEnd Sub
+yes S|Sub P()\nExecuteExcel4Macro v\nEnd Sub
+yes S|Sub P()\nExecuteExcel4Macro(v) = v\nEnd Sub
+yes S|Sub P()\nx = ExecuteExcel4Macro(String:=v)\nEnd Sub
+no  S|Sub P()\nx = ExecuteExcel4Macro(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Intersect(v, v)\nEnd Sub
+no  S|Sub P()\nx = Intersect(v)\nEnd Sub
+no  S|Sub P()\nx = Intersect(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Intersect(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nIntersect v, v\nEnd Sub
+yes S|Sub P()\nIntersect(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Intersect(Arg1:=v, Arg2:=v)\nEnd Sub
+no  S|Sub P()\nx = Intersect(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = MenuBars\nEnd Sub
+yes S|Sub P()\nx = MenuBars(v)\nEnd Sub
+no  S|Sub P()\nMenuBars\nEnd Sub
+no  S|Sub P()\nMenuBars = v\nEnd Sub
+yes S|Sub P()\nx = Modules\nEnd Sub
+yes S|Sub P()\nx = Modules(v)\nEnd Sub
+no  S|Sub P()\nModules\nEnd Sub
+no  S|Sub P()\nModules = v\nEnd Sub
+yes S|Sub P()\nx = Names\nEnd Sub
+yes S|Sub P()\nx = Names(v)\nEnd Sub
+no  S|Sub P()\nNames\nEnd Sub
+no! S|Sub P()\nNames = v\nEnd Sub
+yes S|Sub P()\nx = Range(v)\nEnd Sub
+no  S|Sub P()\nx = Range\nEnd Sub
+no  S|Sub P()\nx = Range(v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Range(v, v)\nEnd Sub
+no  S|Sub P()\nRange v\nEnd Sub
+yes S|Sub P()\nRange(v) = v\nEnd Sub
+yes S|Sub P()\nx = Range(Cell1:=v)\nEnd Sub
+no  S|Sub P()\nx = Range(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Rows\nEnd Sub
+yes S|Sub P()\nx = Rows(v)\nEnd Sub
+no  S|Sub P()\nRows\nEnd Sub
+yes S|Sub P()\nRows = v\nEnd Sub
+yes S|Sub P()\nx = Run\nEnd Sub
+no  S|Sub P()\nx = Run(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Run(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nRun\nEnd Sub
+yes S|Sub P()\nRun = v\nEnd Sub
+yes S|Sub P()\nx = Run(Macro:=v)\nEnd Sub
+no  S|Sub P()\nx = Run(zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Selection\nEnd Sub
+yes S|Sub P()\nx = Selection(v)\nEnd Sub
+no  S|Sub P()\nSelection\nEnd Sub
+yes S|Sub P()\nSelection = v\nEnd Sub
+no  S|Sub P()\nSendKeys Keys:=v\nEnd Sub
+yes S|Sub P()\nx = Sheets\nEnd Sub
+yes S|Sub P()\nx = Sheets(v)\nEnd Sub
+no  S|Sub P()\nSheets\nEnd Sub
+no  S|Sub P()\nSheets = v\nEnd Sub
+yes S|Sub P()\nx = ShortcutMenus(v)\nEnd Sub
+no  S|Sub P()\nx = ShortcutMenus\nEnd Sub
+no  S|Sub P()\nx = ShortcutMenus(v, v)\nEnd Sub
+no  S|Sub P()\nShortcutMenus v\nEnd Sub
+yes S|Sub P()\nShortcutMenus(v) = v\nEnd Sub
+yes S|Sub P()\nx = ShortcutMenus(Index:=v)\nEnd Sub
+no  S|Sub P()\nx = ShortcutMenus(v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = ThisWorkbook\nEnd Sub
+yes S|Sub P()\nx = ThisWorkbook(v)\nEnd Sub
+no! S|Sub P()\nThisWorkbook\nEnd Sub
+yes S|Sub P()\nThisWorkbook = v\nEnd Sub
+yes S|Sub P()\nx = Toolbars\nEnd Sub
+yes S|Sub P()\nx = Toolbars(v)\nEnd Sub
+no  S|Sub P()\nToolbars\nEnd Sub
+no  S|Sub P()\nToolbars = v\nEnd Sub
+yes S|Sub P()\nx = Union(v, v)\nEnd Sub
+no  S|Sub P()\nx = Union(v)\nEnd Sub
+no  S|Sub P()\nx = Union(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nx = Union(v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v)\nEnd Sub
+yes S|Sub P()\nUnion v, v\nEnd Sub
+yes S|Sub P()\nUnion(v, v) = v\nEnd Sub
+yes S|Sub P()\nx = Union(Arg1:=v, Arg2:=v)\nEnd Sub
+no  S|Sub P()\nx = Union(v, v, zzq:=v)\nEnd Sub
+yes S|Sub P()\nx = Windows\nEnd Sub
+yes S|Sub P()\nx = Windows(v)\nEnd Sub
+no  S|Sub P()\nWindows\nEnd Sub
+no  S|Sub P()\nWindows = v\nEnd Sub
+yes S|Sub P()\nx = Workbooks\nEnd Sub
+yes S|Sub P()\nx = Workbooks(v)\nEnd Sub
+no  S|Sub P()\nWorkbooks\nEnd Sub
+no  S|Sub P()\nWorkbooks = v\nEnd Sub
+yes S|Sub P()\nx = WorksheetFunction\nEnd Sub
+yes S|Sub P()\nx = WorksheetFunction(v)\nEnd Sub
+no  S|Sub P()\nWorksheetFunction\nEnd Sub
+yes S|Sub P()\nWorksheetFunction = v\nEnd Sub
+yes S|Sub P()\nx = Worksheets\nEnd Sub
+yes S|Sub P()\nx = Worksheets(v)\nEnd Sub
+no  S|Sub P()\nWorksheets\nEnd Sub
+no  S|Sub P()\nWorksheets = v\nEnd Sub
+yes S|Sub P()\nx = Excel4IntlMacroSheets\nEnd Sub
+yes S|Sub P()\nx = Excel4IntlMacroSheets(v)\nEnd Sub
+no  S|Sub P()\nExcel4IntlMacroSheets\nEnd Sub
+no  S|Sub P()\nExcel4IntlMacroSheets = v\nEnd Sub
+yes S|Sub P()\nx = Excel4MacroSheets\nEnd Sub
+yes S|Sub P()\nx = Excel4MacroSheets(v)\nEnd Sub
+no  S|Sub P()\nExcel4MacroSheets\nEnd Sub
+no  S|Sub P()\nExcel4MacroSheets = v\nEnd Sub
