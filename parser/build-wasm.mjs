@@ -28,17 +28,24 @@ if (content.includes(homedir()) || content.includes(folder)) {
 	throw new Error("The module contains a path of this computer");
 }
 
-// The caller has to do the same as this
+// The same as src/vba/check-project.ts, for a module named M
 const { exports } = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(built)));
-const code = new TextEncoder().encode("Sub A()\n  x = (1\nEnd Sub");
+const number = value => [value, 0, 0, 0];
+const text = value => [...number(value.length), ...new TextEncoder().encode(value)];
+const project = new Uint8Array(
+	[
+		...[number(0), number(0), text(""), number(0), number(1)],
+		...[number(0), text("M"), text("Sub A()\n  x = (1\nEnd Sub")]
+	].flat()
+);
 // Before reading `buffer`, which is replaced when the memory grows
-const input = exports.input(code.length);
-new Uint8Array(exports.memory.buffer, input, code.length).set(code);
+const input = exports.input(project.length);
+new Uint8Array(exports.memory.buffer, input, project.length).set(project);
 const length = exports.check();
 const result = new TextDecoder().decode(
 	new Uint8Array(exports.memory.buffer, exports.output(), length)
 );
-const [mistake, ...others] = JSON.parse(result);
+const [mistake, ...others] = JSON.parse(result).files[0];
 if (mistake?.line !== 2 || mistake.column !== 9 || others.length > 0) {
 	throw new Error(`Unexpected result: ${result}`);
 }

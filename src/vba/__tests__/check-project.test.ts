@@ -21,6 +21,24 @@ test("finds nothing in valid code", () => {
 	expect(check("", { files: [], libraries: [] })).toEqual({ files: [], libraries: [] });
 });
 
+test("checks code that is larger than the initial memory", () => {
+	const code = procedure('Debug.Print "text"\r\n'.repeat(200_000) + "x =");
+	expect(check(code).files).toMatchObject([[{ line: 200_002 }]]);
+	expect(check(procedure()).files).toEqual([[]]);
+});
+
+test("follows the branches of the system", () => {
+	const code = procedure("#If Mac Then", "x = (", "#Else", "", "x = (", "#End If");
+	expect(check(code).files).toMatchObject([[{ line: 6 }]]);
+	expect(check(code, { isMac: true }).files).toMatchObject([[{ line: 3 }]]);
+});
+
+test("continues after a failure", () => {
+	const files = [{ name: "Module1", kind: 9 as ModuleKind, code: "" }];
+	expect(() => check("", { files })).toThrow(WebAssembly.RuntimeError);
+	expect(check(procedure("x = (")).files).toMatchObject([[{ line: 2 }]]);
+});
+
 test("finds syntax errors and other compile errors in their order", () => {
 	const { files } = check(
 		[procedure('s = "é 😊": Nothere 1'), "Sub B()", "x = (1", "End Sub"].join("\r\n")

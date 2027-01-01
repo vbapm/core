@@ -256,6 +256,7 @@ fn random_projects_are_accepted() {
 			libraries: [&[][..], &all][random.below(2)],
 			project_name: [None, Some("P"), Some("K")][random.below(3)],
 			has_all_modules: random.below(2) == 0,
+			..Surroundings::default()
 		};
 		let problems = check_threads(&files, &surroundings);
 		found.extend(problems.iter().map(|problem| problem.kind));

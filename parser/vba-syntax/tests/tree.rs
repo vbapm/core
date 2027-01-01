@@ -286,6 +286,11 @@ fn constants_can_be_given() {
 	assert_eq!(parse(code).unwrap().errors().len(), 0);
 	constants.set("mac", 1.0);
 	assert_eq!(parse_with(code, &constants).unwrap().errors().len(), 1);
+	let code = "Sub A()\n#If Mac And MAC_OFFICE_VERSION >= 15 And Win64 Then\nx = (\n#Else\n\
+		x = (\nx = (\n#End If\nEnd Sub";
+	assert_eq!(parse(code).unwrap().errors().len(), 2);
+	let on_mac = parse_with(code, &Constants::mac()).unwrap();
+	assert_eq!(on_mac.errors().len(), 1);
 }
 
 /// A name has its value after its line, even if that line is in a branch that is not active.

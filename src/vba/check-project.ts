@@ -1,5 +1,14 @@
 import { runChecker } from "./checker";
-import { CodeProblem } from "./syntax";
+
+export interface CodeProblem {
+	/** Stable name of the kind of problem. */
+	kind: string;
+	message: string;
+	/** Line in the code, starting at 1. */
+	line: number;
+	/** Column in UTF-16 units, starting at 1. */
+	column: number;
+}
 
 /** The numbers are the ones of the checker. */
 export enum ModuleKind {
@@ -27,6 +36,8 @@ export interface ProjectToCheck {
 	projectName?: string;
 	/** Whether the files have all the modules of the project, also the documents and the forms. */
 	hasAllModules: boolean;
+	/** Whether the code runs on a Mac, which decides the active branches of `#If`. */
+	isMac?: boolean;
 }
 
 export interface ProjectProblems {
@@ -55,6 +66,7 @@ export function checkProject(project: ProjectToCheck): ProjectProblems {
 		input.push(bytes);
 	};
 
+	number(project.isMac ? 1 : 0);
 	number(project.hasAllModules ? 1 : 0);
 	text(project.projectName ?? "");
 	number(project.libraries.length);
@@ -65,5 +77,5 @@ export function checkProject(project: ProjectToCheck): ProjectProblems {
 		text(file.name);
 		text(file.code);
 	}
-	return runChecker("check_project", Buffer.concat(input)) as ProjectProblems;
+	return runChecker(Buffer.concat(input)) as ProjectProblems;
 }

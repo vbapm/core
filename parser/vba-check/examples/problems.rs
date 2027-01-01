@@ -29,6 +29,7 @@ fn main() -> io::Result<()> {
 		libraries: &libraries,
 		project_name: Some("VBAProject"),
 		has_all_modules: !libraries.is_empty(),
+		..Surroundings::default()
 	};
 	let mut paths = Vec::new();
 	find_files(Path::new(&folder), &mut paths)?;

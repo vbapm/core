@@ -19,7 +19,7 @@ mod usage;
 use std::cmp::Reverse;
 use std::num::NonZeroUsize;
 
-use vba_syntax::{NodeId, NodeKind, SyntaxTree, TooLong};
+use vba_syntax::{Constants, NodeId, NodeKind, SyntaxTree, TooLong};
 
 pub use library::Library;
 pub use problem::{Problem, ProblemKind};
@@ -70,6 +70,8 @@ pub struct Surroundings<'a> {
 	pub project_name: Option<&'a str>,
 	/// Whether the files have all the modules of the project, also the documents and the forms.
 	pub has_all_modules: bool,
+	/// What `#If` can use, or the default of [`Constants`].
+	pub constants: Option<&'a Constants>,
 }
 
 /// What was found in a file.
@@ -91,7 +93,11 @@ pub fn check_project(
 	// The largest ones first, so that no thread ends long after the others
 	let mut order: Vec<_> = (0..files.len()).collect();
 	order.sort_by_key(|&id| Reverse(files[id].code.len()));
-	let trees = threads::map(&order, threads, |id| vba_syntax::parse(files[id].code));
+	let default = Constants::default();
+	let constants = surroundings.constants.unwrap_or(&default);
+	let trees = threads::map(&order, threads, |id| {
+		vba_syntax::parse_with(files[id].code, constants)
+	});
 	// A file that is too large still has a name
 	let empty = vba_syntax::parse("").expect("no code is never too large");
 	let sources: Vec<_> = files

@@ -1,5 +1,7 @@
 use std::num::NonZeroUsize;
 
+use vba_syntax::Constants;
+
 use vba_check::{File, Library, ModuleKind, Report, Surroundings, check_project};
 
 use crate::mistakes::Mistakes;
@@ -10,6 +12,7 @@ use crate::mistakes::Mistakes;
 /// The input is a list of numbers, of 4 bytes and in little endian, and of texts in UTF-8, which start
 /// with their length in bytes:
 ///
+/// - 1 if the code is for a Mac, or 0
 /// - 1 if the files have all the modules of the project, also the documents and the forms, or 0
 /// - the name of the project, or nothing if it is not known
 /// - the number of libraries, and the declaration file of each one, or nothing if it has none
@@ -23,6 +26,10 @@ use crate::mistakes::Mistakes;
 /// If the input has another form.
 pub fn project_mistakes(input: &[u8]) -> String {
 	let mut input = Input(input);
+	let constants = match input.number() {
+		0 => Constants::default(),
+		_ => Constants::mac(),
+	};
 	let has_all_modules = input.number() != 0;
 	let project_name = input.text();
 	let library_codes = input.list(Input::text);
@@ -63,6 +70,7 @@ pub fn project_mistakes(input: &[u8]) -> String {
 		libraries: &libraries,
 		project_name: Some(project_name).filter(|name| !name.is_empty()),
 		has_all_modules,
+		constants: Some(&constants),
 	};
 	// WebAssembly has a single thread
 	let reports = check_project(&files, &surroundings, NonZeroUsize::MIN);
@@ -126,7 +134,7 @@ mod tests {
 	}
 
 	fn project(libraries: &[&str], files: &[(u32, &str, &str)]) -> Vec<u8> {
-		let mut input = 1_u32.to_le_bytes().to_vec();
+		let mut input = [0_u32, 1].map(u32::to_le_bytes).concat();
 		text(&mut input, "VBAProject");
 		input.extend((libraries.len() as u32).to_le_bytes());
 		for code in libraries {
@@ -169,6 +177,39 @@ mod tests {
 			json.ends_with("\"line\":2,\"column\":6}]],\"files\":[[]]}"),
 			"{json}"
 		);
+	}
+
+	#[test]
+	fn code_for_a_mac() {
+		let code = "#If Mac Then\nx\n#Else\n\ny\n#End If";
+		let mut input = project(&[], &[(0, "M1", code)]);
+		assert!(project_mistakes(&input).contains("\"line\":5,"));
+		input[0] = 1;
+		assert!(project_mistakes(&input).contains("\"line\":2,"));
+	}
+
+	#[test]
+	fn all_line_endings() {
+		for end in ["\n", "\r\n", "\r"] {
+			let code = ["Sub A()", "", "x = ", "y = (1", "End Sub"].join(end);
+			assert_eq!(
+				project_mistakes(&project(&[], &[(0, "M1", &code)])),
+				"{\"libraries\":[],\"files\":[[\
+				 {\"kind\":\"expected\",\"message\":\"Expected an expression\",\"line\":3,\"column\":4},\
+				 {\"kind\":\"expected\",\"message\":\"Expected `)`\",\"line\":4,\"column\":7}]]}",
+				"{end:?}"
+			);
+		}
+	}
+
+	/// One mistake on each line, or all of them on the same line.
+	#[test]
+	fn many_mistakes_take_linear_time() {
+		for (part, count) in [("x = \n", 100_000), ("x = :", 100_000)] {
+			let code = format!("Sub A()\n{}End Sub", part.repeat(count));
+			let json = project_mistakes(&project(&[], &[(0, "M1", &code)]));
+			assert_eq!(json.matches("kind").count(), count);
+		}
 	}
 
 	#[test]

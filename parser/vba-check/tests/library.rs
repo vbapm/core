@@ -57,6 +57,7 @@ fn compare(lines: &str, names: &[&str]) {
 		libraries: &libraries(names),
 		project_name: Some("VBAProject"),
 		has_all_modules: true,
+		..Surroundings::default()
 	};
 	let mut wrong = Vec::new();
 	for line in lines.lines().filter(|line| !line.starts_with('#')) {
@@ -113,6 +114,7 @@ fn hidden_names() {
 			libraries: &libraries(names),
 			project_name: Some("VBAProject"),
 			has_all_modules,
+			..Surroundings::default()
 		};
 		let reports = check_project(&[file], &surroundings, NonZeroUsize::MIN);
 		reports[0].problems.len()

@@ -146,7 +146,7 @@ Including the file in vbapm does not mean that it is always used. There are two 
 | Use it in all Excel projects | Simpler | Accepts `Dim x As MSForms.TextBox` in a project without the reference, which Excel refuses |
 | Use it only if the project has a form or the reference | The same as in Excel | Has to look for a form |
 
-Suggestion: the second one. The form can be listed in `[source.files]`, found with a wildcard or come from a
+The second one was chosen. The form can be listed in `[source.files]`, found with a wildcard or come from a
 dependency, so look at the files that the build loaded and not only at the manifest.
 
 ### Libraries of the references
@@ -251,7 +251,11 @@ All the steps are in the pull request of the syntax warnings,
 3. **Loading.** Give the libraries to the checker as text, and add the checks to the WebAssembly module.
    Done: the files of vbapm are in `src/vba/libraries`, and the one of `Scripting` is with the tests.
 4. **Use in `vba build`.** Choose the libraries from the target and the references, and show the compile
-   errors as warnings.
+   errors as warnings. Done, with these limits:
+   - Undeclared names are only reported if all the modules of the workbook are known. The names of the
+     sheets come from the files of the target, and a new workbook (`--target` without a target in the
+     manifest) has none.
+   - On a Mac, the libraries are not used, since the files come from Excel for Windows.
 5. **Manifest.** Add `[declarations]`, in projects and packages.
 6. **Generator.** A command such as `vba declare ADODB` writes the file of a referenced library that is
    installed on the computer. The file can then be committed for the CI or for a Mac.

@@ -33,6 +33,7 @@ fn check_with(declarations: &[Option<&str>], lines: &str) -> Vec<String> {
 		libraries: &libraries,
 		project_name: Some("VBAProject"),
 		has_all_modules: true,
+		..Surroundings::default()
 	};
 	let reports = check_project(&[file], &surroundings, NonZeroUsize::MIN);
 	assert_eq!(reports[0].tree.as_ref().unwrap().errors(), &[], "{code}");

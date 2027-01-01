@@ -6,7 +6,7 @@ use crate::tree::{NodeId, NodeKind, SyntaxTree, plain_name};
 
 /// The names that `#If` can use without a `#Const` in the module. Names ignore case.
 ///
-/// The default is Excel for Windows, 64 bits. As in Excel, the value of these constants is 1 and
+/// The default is Excel for Windows, 64 bits, and [`Constants::mac`] is the other system. As in Excel, the value of these constants is 1 and
 /// not `True`, so `#If Not VBA7 Then` is active. A name without a value is 0.
 #[derive(Clone, Debug)]
 pub struct Constants {
@@ -26,6 +26,18 @@ impl Default for Constants {
 }
 
 impl Constants {
+	/// Excel for Mac, 2016 and later. What `Win32` is there is not certain, so it has no value.
+	pub fn mac() -> Self {
+		let mut constants = Constants {
+			values: HashMap::new(),
+		};
+		for name in ["VBA6", "VBA7", "Win64", "Mac"] {
+			constants.set(name, 1.0);
+		}
+		constants.set("MAC_OFFICE_VERSION", 16.0);
+		constants
+	}
+
 	/// Gives a value to a name, such as one from the properties of the project.
 	pub fn set(&mut self, name: &str, value: f64) -> &mut Self {
 		self.values.insert(key(name), Value::Number(value));
