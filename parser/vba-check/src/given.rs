@@ -45,7 +45,7 @@ impl<'a> Wanted<'a> {
 		(!matches!(shape.ty, Type::Any | Type::Unknown)).then_some(Wanted {
 			name: parameter.name,
 			shape,
-			can_change: !parameter.by_value && !is_library,
+			can_change: parameter.by_value == Some(false) && !is_library,
 			is_declare,
 			in_parentheses: false,
 		})

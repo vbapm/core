@@ -7,37 +7,51 @@ use vba_check::{File, ModuleKind, Surroundings, check_project};
 
 #[test]
 fn names() {
-	compare(include_str!("library/names.txt"));
+	compare(include_str!("library/names.txt"), LIBRARIES);
 }
 
 #[test]
 fn arguments() {
-	compare(include_str!("library/arguments.txt"));
+	compare(include_str!("library/arguments.txt"), LIBRARIES);
 }
 
 #[test]
 fn types() {
-	compare(include_str!("library/types.txt"));
+	compare(include_str!("library/types.txt"), LIBRARIES);
 }
 
 #[test]
 fn values() {
-	compare(include_str!("library/values.txt"));
+	compare(include_str!("library/values.txt"), LIBRARIES);
 }
 
 #[test]
 fn classes() {
-	compare(include_str!("library/classes.txt"));
+	compare(include_str!("library/classes.txt"), LIBRARIES);
 }
 
 #[test]
 fn events() {
-	compare(include_str!("library/events.txt"));
+	compare(include_str!("library/events.txt"), LIBRARIES);
 }
 
-fn compare(lines: &str) {
+#[test]
+fn aliases() {
+	compare(include_str!("library/aliases.txt"), LIBRARIES);
+}
+
+#[test]
+fn scripting() {
+	let libraries = [LIBRARIES, &["Scripting"]].concat();
+	compare(include_str!("library/scripting.txt"), &libraries);
+}
+
+/// The ones of a new workbook with a form.
+const LIBRARIES: &[&str] = &["VBA", "Excel", "stdole", "Office", "MSForms"];
+
+fn compare(lines: &str, libraries: &[&str]) {
 	let surroundings = Surroundings {
-		libraries: &["VBA", "Excel", "stdole", "Office", "MSForms"],
+		libraries,
 		project_name: Some("VBAProject"),
 		has_all_modules: true,
 	};
@@ -80,4 +94,39 @@ fn compare(lines: &str) {
 		}
 	}
 	assert!(wrong.is_empty(), "\n{}", wrong.join("\n"));
+}
+
+/// What is missing can have the same name as something in a library, and comes before it.
+#[test]
+fn hidden_names() {
+	let check = |libraries, has_all_modules, line: &str| {
+		let code = format!("Sub P()\n{line}\nEnd Sub");
+		let file = File {
+			name: "T",
+			code: &code,
+			kind: ModuleKind::Standard,
+		};
+		let surroundings = Surroundings {
+			libraries,
+			project_name: Some("VBAProject"),
+			has_all_modules,
+		};
+		let reports = check_project(&[file], &surroundings, NonZeroUsize::MIN);
+		reports[0].problems.len()
+	};
+	for line in [
+		"Dim a As Workbook\na.Activate 1",
+		"Dim a As New Range",
+		"b = Left(1, 2, 3, 4)",
+		"b = Strings.Zzq",
+	] {
+		assert_eq!(check(&["VBA", "Excel"], true, line), 1, "{line}");
+		assert_eq!(check(&["VBA", "Excel"], false, line), 0, "{line}");
+		assert_eq!(check(&["Other", "VBA", "Excel"], true, line), 0, "{line}");
+		// One that is after the others does not hide them
+		assert_eq!(check(&["VBA", "Excel", "Other"], true, line), 1, "{line}");
+	}
+	// With the name of the library, it is certain
+	let line = "Dim a As Excel.Workbook\na.Activate 1";
+	assert_eq!(check(&["Other", "Excel"], false, line), 1);
 }

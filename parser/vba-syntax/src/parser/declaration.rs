@@ -104,7 +104,9 @@ impl Parser<'_> {
 		}
 		let returns = matches!(kind, BlockKind::Function | BlockKind::PropertyGet);
 		let has_suffix = self.name()?;
-		if has_suffix && !returns {
+		// A library can have `Property Let Date$`
+		let can_have_suffix = returns || (self.is_library && kind == BlockKind::PropertyLet);
+		if has_suffix && !can_have_suffix {
 			self.fail_here(ErrorKind::Unexpected);
 			return Err(super::Failed);
 		}

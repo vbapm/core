@@ -34,6 +34,16 @@ pub(crate) enum Type<'a> {
 	Module(ModuleId),
 }
 
+impl<'a> Type<'a> {
+	/// The name in the code, without the one of its library.
+	pub(crate) fn last_name(self) -> Option<Name<'a>> {
+		match self {
+			Type::Named(name) | Type::Qualified { last: name, .. } => Some(name),
+			_ => None,
+		}
+	}
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Array {
 	/// Not an array.
@@ -64,7 +74,8 @@ pub(crate) struct Parameter<'a> {
 	pub(crate) is_optional: bool,
 	/// `ParamArray`
 	pub(crate) is_list: bool,
-	pub(crate) by_value: bool,
+	/// `ByVal`. Only a library can leave it out without meaning `ByRef`: then it is not known.
+	pub(crate) by_value: Option<bool>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -225,6 +236,8 @@ pub(crate) struct Reader<'a> {
 	pub(crate) lowest_index: i64,
 	/// The module that it reads.
 	pub(crate) home: ModuleId,
+	/// Whether the code is a declaration file.
+	pub(crate) is_library: bool,
 }
 
 impl<'a> Reader<'a> {
@@ -358,7 +371,10 @@ impl<'a> Reader<'a> {
 			shape,
 			is_optional: has("Optional"),
 			is_list: has("ParamArray"),
-			by_value: has("ByVal"),
+			by_value: match has("ByVal") {
+				false if self.is_library && !has("ByRef") => None,
+				by_value => Some(by_value),
+			},
 		})
 	}
 }

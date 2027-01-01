@@ -1,0 +1,68 @@
+# The same for Microsoft Scripting Runtime, which needs a reference
+yes S|Sub P()\nDim o As Scripting.Dictionary\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.Dictionary\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.Dictionary\nDim x\nx = o.Count\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.Dictionary\nDim x\nx = o.CompareMode\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Dictionary\nDim x\nx = o.Count(1, 2, 3)\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Dictionary\no.Count = 1\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Dictionary\no.Add x1, x1, x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Dictionary\nDim x\nx = o.Exists(x1, x1, x1, x1, x1, x1, x1, x1, x1, x1)\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Drive\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Drive\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.Drive\nDim x\nx = o.Path\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.Drive\nDim x\nx = o.DriveLetter\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.Drive\nDim x\nx = o.ShareName\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Drive\nDim x\nx = o.Path(1, 2, 3)\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Drive\no.Path = 1\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.File\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.File\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.File\nDim x\nx = o.Path\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.File\nDim x\nx = o.Name\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.File\nDim x\nx = o.ShortPath\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.File\nDim x\nx = o.Path(1, 2, 3)\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.File\no.Path = 1\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.File\no.Delete x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.File\no.Copy x1, x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Folder\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Folder\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.Folder\nDim x\nx = o.Path\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.Folder\nDim x\nx = o.Name\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.Folder\nDim x\nx = o.ShortPath\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Folder\nDim x\nx = o.Path(1, 2, 3)\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Folder\no.Path = 1\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Folder\no.Delete x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.Folder\no.Copy x1, x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IDictionary\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.IDrive\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.IFile\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.IFolder\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.ITextStream\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.TextStream\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.TextStream\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.TextStream\nDim x\nx = o.Line\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.TextStream\nDim x\nx = o.Column\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.TextStream\nDim x\nx = o.AtEndOfStream\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.TextStream\nDim x\nx = o.Line(1, 2, 3)\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.TextStream\no.Line = 1\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.TextStream\nDim x\nx = o.Read(x1, x1, x1, x1, x1, x1, x1, x1, x1, x1)\nEnd Sub
+no  S|Sub P()\nDim o As Scripting.TextStream\nDim x\nx = o.ReadLine(x1, x1, x1, x1, x1, x1, x1, x1, x1)\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.IDictionary\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IDictionary\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.IDriveCollection\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IDriveCollection\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.IDrive\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IDrive\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.IFolder\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IFolder\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.IFolderCollection\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IFolderCollection\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.IFileCollection\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IFileCollection\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.IFile\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IFile\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.ITextStream\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.ITextStream\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.IFileSystem3\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IFileSystem3\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Scripting.IScriptEncoder\nEnd Sub
+yes S|Sub P()\nDim o As Scripting.IScriptEncoder\nEnd Sub

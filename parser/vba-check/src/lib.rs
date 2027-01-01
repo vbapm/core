@@ -188,6 +188,7 @@ impl<'a> Part<'a> {
 				false => Type::Variant,
 			},
 			lowest_index: lines.iter().any(is_base).into(),
+			is_library: false,
 			home,
 		};
 		let mut problems = Vec::new();

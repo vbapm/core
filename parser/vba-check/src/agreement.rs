@@ -220,7 +220,8 @@ impl<'a> Checker<'a, '_> {
 
 	fn has_same_parameters(&self, left: &Callable<'a>, right: &Callable<'a>) -> bool {
 		let is_same = |(left, right): (&Parameter<'a>, &Parameter<'a>)| {
-			left.by_value == right.by_value
+			let is_known = left.by_value.is_some() && right.by_value.is_some();
+			(!is_known || left.by_value == right.by_value)
 				&& left.is_optional == right.is_optional
 				&& self.project.is_same_shape(left.shape, right.shape)
 		};

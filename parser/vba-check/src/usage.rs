@@ -236,7 +236,7 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 		for parameter in &callable.parameters {
 			self.add_local(parameter.name_node, Symbol::Variable(parameter.shape), 0);
 			let is_record = self.project.class(parameter.shape) == Class::Record;
-			if is_record && (parameter.by_value || parameter.is_optional) {
+			if is_record && (parameter.by_value == Some(true) || parameter.is_optional) {
 				self.report(ProblemKind::RecordParameter, parameter.name_node);
 			}
 		}
@@ -319,7 +319,9 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 		match self.project.resolve(ty, self.reader.home) {
 			Target::Module(id) => {
 				let module = self.project.at(id);
-				module.kind == ModuleKind::Document || !module.is_creatable
+				// `Alias` only gives another name to the type of a variable
+				let is_alias = library::module(id).is_some() && ty.last_name() != module.name;
+				module.kind == ModuleKind::Document || !module.is_creatable || is_alias
 			}
 			// The last ones are reported for another reason
 			Target::Unknown | Target::Several | Target::Missing | Target::Procedures => false,
@@ -996,9 +998,7 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 		// It can also be the name of an `Enum`, or `VBA.Strings`
 		let is_other = module.types.contains_key(&name)
 			|| (library::module(id).is_some()
-				&& (library::is_language(name)
-					|| self.project.library_module(name).is_some()
-					|| self.project.library_type(name).is_some()));
+				&& (library::is_language(name) || self.project.is_in_libraries(name)));
 		if entry.is_none() && module.is_complete && !is_other {
 			self.report(ProblemKind::UnknownMember, name_node);
 		}

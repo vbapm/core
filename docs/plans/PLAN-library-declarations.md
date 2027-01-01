@@ -68,7 +68,8 @@ Procedures have no body and no `End Sub`, like `Declare` and `Event` in VBA.
 | Property | `get`, `let`, `set` | `Property Get`, `Let`, `Set` |
 | Member that is a variable | `var`, `read` | `Public Name As String`, `Public ReadOnly ...` |
 | Default member | `*` | `Attribute Item.VB_UserMemId = 0` |
-| Hidden member | `!Name` | `Attribute Name.VB_MemberFlags = "40"` |
+| Member that code should not use | `!Name` | `Attribute Name.VB_MemberFlags = "1"` |
+| Hidden member | Not there | `Attribute Name.VB_MemberFlags = "40"` |
 | Can be used with `New` | `new` | `Attribute VB_Creatable = True` |
 | Members usable without the object, such as `Range` | `global` | `Attribute VB_GlobalNameSpace = True` |
 | Has no other members than the listed ones | `closed` | `Attribute Lib_Closed = True` |
@@ -241,10 +242,12 @@ answer.
 
 Each step is a separate pull request.
 
-1. **Format.** Describe it in `docs/design`, and read it with the parser.
+1. **Format.** Describe it in `docs/design`, and read it with the parser. Done, see
+   [library-declarations.md](../design/library-declarations.md).
 2. **Conversion.** Generate the 6 files again and remove the `.txt` ones. The results of all the tests of
    `vba-check`, which come from Excel, must stay the same. The file of `Scripting` is only kept for these
-   tests.
+   tests. Done: the 6 files take 1,242 kB, or 157 kB compressed, with the values of the constants.
+   `Scripting` moves to the tests in the next step, when a caller can give its own files.
 3. **Loading.** Give the libraries to the checker as text, and add the checks to the WebAssembly module.
 4. **Use in `vba build`.** Choose the libraries from the target and the references, and show the compile
    errors as warnings.

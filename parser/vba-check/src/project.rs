@@ -64,6 +64,9 @@ pub(crate) struct Project<'a> {
 	enums: HashMap<Name<'a>, bool>,
 	/// The libraries that are known, in the order where a name is looked for.
 	libraries: Vec<&'static Library>,
+	/// How many of them, from the first one, can be searched for a name alone. The names of the other
+	/// ones can be hidden by a module or a library that is missing.
+	visible: usize,
 	/// Whether a name that is not found does not exist. Otherwise it can be in a library that is not
 	/// known, or in a module that is missing.
 	knows_all: bool,
@@ -79,13 +82,21 @@ impl<'a> Project<'a> {
 		surroundings: &Surroundings<'a>,
 	) -> Self {
 		let names = surroundings.libraries.iter();
-		let libraries: Vec<_> = names.filter_map(|name| library::library(name)).collect();
+		let found: Vec<_> = names.map(|name| library::library(name)).collect();
+		let knows_modules =
+			surroundings.has_all_modules && modules.iter().all(|module| module.is_complete);
+		let is_closed = |library: &Option<&Library>| library.is_some_and(Library::is_closed);
+		let visible = match found.iter().position(|library| !is_closed(library)) {
+			_ if !knows_modules => 0,
+			// The names that it has are certain, but not the ones of the next library
+			Some(first) => first + usize::from(found[first].is_some()),
+			None => found.len(),
+		};
 		let mut project = Project {
-			knows_all: surroundings.has_all_modules
-				&& libraries.len() == surroundings.libraries.len()
-				&& modules.iter().all(|module| module.is_complete),
+			knows_all: knows_modules && found.iter().all(is_closed),
 			own_name: surroundings.project_name.map(Name),
-			libraries,
+			libraries: found.into_iter().flatten().collect(),
+			visible,
 			by_name: HashMap::new(),
 			globals: HashMap::new(),
 			types: HashMap::new(),
@@ -174,9 +185,23 @@ impl<'a> Project<'a> {
 		self.own_name
 	}
 
+	/// The libraries where a name alone is looked for.
+	fn visible(&self) -> impl Iterator<Item = &'static Library> {
+		self.libraries[..self.visible].iter().copied()
+	}
+
+	/// Whether a library can have this name before one of its own.
+	pub(crate) fn is_in_libraries(&self, name: Name) -> bool {
+		self.libraries.iter().any(|library| {
+			library.is_named(name)
+				|| library.module_named(name).is_some()
+				|| library.find_type(name).is_some()
+		})
+	}
+
 	/// What a name means in the libraries, when the project does not declare it.
 	pub(crate) fn find_in_libraries(&self, name: Name) -> Option<Entry<'static>> {
-		self.libraries.iter().find_map(|library| {
+		self.visible().find_map(|library| {
 			let symbols: &'static HashMap<Name, Entry> = &library.whole().symbols;
 			symbols.get(&name).copied()
 		})
@@ -187,14 +212,13 @@ impl<'a> Project<'a> {
 		let mut libraries = self.libraries.iter();
 		let whole = libraries.find(|library| library.is_named(name));
 		whole.map(|library| library.id()).or_else(|| {
-			let mut libraries = self.libraries.iter();
-			libraries.find_map(|library| library.module_named(name))
+			self.visible()
+				.find_map(|library| library.module_named(name))
 		})
 	}
 
 	pub(crate) fn library_type(&self, name: Name) -> Option<LibraryType> {
-		let mut libraries = self.libraries.iter();
-		libraries.find_map(|library| library.find_type(name))
+		self.visible().find_map(|library| library.find_type(name))
 	}
 
 	pub(crate) fn module(&self, name: Name<'a>) -> Option<ModuleId> {
@@ -321,11 +345,7 @@ impl<'a> Project<'a> {
 
 	/// Whether a type that was not found can be the same as another one.
 	fn can_be(&self, unknown: Shape<'a>, other: Target<'_, 'a>, shape: Shape<'a>) -> bool {
-		let last = |ty| match ty {
-			Type::Named(name) | Type::Qualified { last: name, .. } => Some(name),
-			_ => None,
-		};
-		let Some(name) = last(unknown.ty) else {
+		let Some(name) = unknown.ty.last_name() else {
 			return true;
 		};
 		if !self.modules[unknown.home].is_complete {
@@ -334,7 +354,7 @@ impl<'a> Project<'a> {
 		match other {
 			// It can be an `Enum` of a library
 			Target::Simple(simple) => simple == Name("Long"),
-			_ => last(shape.ty) == Some(name),
+			_ => shape.ty.last_name() == Some(name),
 		}
 	}
 

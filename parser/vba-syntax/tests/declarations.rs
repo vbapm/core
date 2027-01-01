@@ -174,6 +174,8 @@ fn keywords_are_names() {
 		"Public Function As Long",
 		"Public ReadOnly As Long",
 		"Public ReadOnly Next As Long",
+		"Function Left$(String)",
+		"Property Let Date$(ByVal RHS As String)",
 		"Attribute Select.VB_MemberFlags = \"40\"",
 		"Function Save([Optional], [As] As Long)",
 	] {
