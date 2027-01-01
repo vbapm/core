@@ -186,7 +186,8 @@ function noteMissing(libraries: string[]): void {
 	env.reporter.log(
 		Message.DeclarationsMissing,
 		`Undeclared names are not checked, because vbapm does not know what these libraries contain: ` +
-			`${libraries.join(", ")}.\nSee ${DECLARATIONS_URL}\n`
+			`${libraries.join(", ")}.\n` +
+			`Run "vbapm declare" to describe them, or see ${DECLARATIONS_URL}\n`
 	);
 }
 

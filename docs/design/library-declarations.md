@@ -113,9 +113,10 @@ file.
 
 ## Files of vbapm
 
-[`read-libraries.ps1`](../../parser/read-libraries.ps1) writes the files in `src/vba/libraries` from the
-libraries that are installed on the computer, and the one of `Scripting` for the tests of the checker. COM
-describes an object with several parts, which become one class:
+`vba declare` writes the file of a library that is installed on the computer, with
+[`declare.ps1`](../../run-scripts/declare.ps1). [`read-libraries.ps1`](../../parser/read-libraries.ps1) uses
+the same script for the files in `src/vba/libraries`, and for the one of `Scripting` in the tests of the
+checker. COM describes an object with several parts, which become one class:
 
 - The members come from its main interface, and the events from another one.
 - The name of the main interface, such as `_Worksheet`, becomes an `Alias` of the class.

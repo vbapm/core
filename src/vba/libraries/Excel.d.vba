@@ -1,4 +1,4 @@
-' Written by parser/read-libraries.ps1
+' Written by `vba declare`
 Attribute VB_Name = "Excel"
 Attribute Lib_Guid = "{00020813-0000-0000-C000-000000000046}"
 Attribute Lib_Version = "1.9"

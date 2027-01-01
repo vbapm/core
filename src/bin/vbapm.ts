@@ -23,6 +23,7 @@ const commands: { [name: string]: () => Promise<Command> } = {
 	new: async () => (await import("./vbapm-new")).default,
 	init: async () => (await import("./vbapm-init")).default,
 	add: async () => (await import("./vbapm-add")).default,
+	declare: async () => (await import("./vbapm-declare")).default,
 	build: async () => (await import("./vbapm-build")).default,
 	config: async () => (await import("./vbapm-config")).default,
 	test: async () => (await import("./vbapm-test")).default,
@@ -60,6 +61,7 @@ const help = dedent`
     - new           Create a new project / package in a new directory
     - init          Initialize a new project / package in the current directory
     - add           Create and register a new source file in vbaproject.toml
+    - declare       Describe the referenced libraries for the checks of build (Windows only)
     - build         Build project from manifest
     - config        Get and set repository/global configuration
     - test          Run tests for built target

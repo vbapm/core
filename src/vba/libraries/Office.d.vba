@@ -1,4 +1,4 @@
-' Written by parser/read-libraries.ps1
+' Written by `vba declare`
 Attribute VB_Name = "Office"
 Attribute Lib_Guid = "{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}"
 Attribute Lib_Version = "2.8"

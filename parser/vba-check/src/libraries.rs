@@ -592,6 +592,10 @@ mod tests {
 			include_str!("../../../src/vba/libraries/Office.d.vba"),
 			include_str!("../../../src/vba/libraries/MSForms.d.vba"),
 			include_str!("../tests/library/Scripting.d.vba"),
+			include_str!("../../../src/vba/libraries/Word.d.vba"),
+			include_str!("../../../src/vba/libraries/PowerPoint.d.vba"),
+			include_str!("../../../src/vba/libraries/Access.d.vba"),
+			include_str!("../../../src/vba/libraries/DAO.d.vba"),
 		];
 		let files = files.map(|code| Library::new(code).unwrap());
 		let libraries = Libraries::new(&files.each_ref().map(Some), true);
@@ -608,9 +612,9 @@ mod tests {
 				}
 				let ty = reader.type_of_clause(node);
 				let is_known = match ty {
-					// The objects of the VBA editor. Its library is not included
+					// The objects of the VBA editor and of a database. They are not included
 					Type::Qualified {
-						first: Name("VBIDE"),
+						first: Name("VBIDE" | "ADODB"),
 						..
 					} => true,
 					Type::Named(_) | Type::Qualified { .. } => {

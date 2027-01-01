@@ -1,4 +1,4 @@
-' Written by parser/read-libraries.ps1
+' Written by `vba declare`
 Attribute VB_Name = "stdole"
 Attribute Lib_Guid = "{00020430-0000-0000-C000-000000000046}"
 Attribute Lib_Version = "2.0"

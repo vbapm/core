@@ -1,7 +1,18 @@
 import { readFileSync } from "node:fs";
 
-/** The libraries that have a declaration file in vbapm. */
-type LibraryName = "VBA" | "Excel" | "stdole" | "Office" | "MSForms";
+/** The libraries that have a declaration file in vbapm: the ones that Office adds to a project. */
+export const INCLUDED_LIBRARIES = [
+	"VBA",
+	"Excel",
+	"stdole",
+	"Office",
+	"MSForms",
+	"Word",
+	"PowerPoint",
+	"Access",
+	"DAO"
+] as const;
+type LibraryName = (typeof INCLUDED_LIBRARIES)[number];
 
 /** The libraries that Excel adds to each project, in their order. */
 export const EXCEL_LIBRARIES: LibraryName[] = ["VBA", "Excel", "stdole", "Office"];

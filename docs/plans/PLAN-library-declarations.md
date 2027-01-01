@@ -1,6 +1,6 @@
 # Plan: library declarations in `.d.vba` files
 
-Status: in progress.
+Status: done, except for what depends on the targets of other applications.
 
 ## Goal
 
@@ -128,7 +128,8 @@ Each application adds references by itself. They are not in the manifest, so the
   "OLE Automation". It is also the only application that vbapm supports today.
 - **The ones of the other applications must be checked** in a new file of each, when vbapm supports their
   targets. The order matters when two libraries have the same name.
-- **vbapm includes the files of the 4 libraries of Excel,** and the one of `MSForms`, see below.
+- **vbapm includes the files of the 4 libraries of Excel,** the one of `MSForms`, see below, and the ones of
+  the other applications.
 - This table is the only place that depends on the application. It can also say which class each document
   module has, such as `Workbook` for `ThisWorkbook` in Excel and `Document` for `ThisDocument` in Word.
 
@@ -154,7 +155,8 @@ dependency, so look at the files that the build loaded and not only at the manif
 Each entry of `[references]` already has a GUID. vbapm looks for a declaration file with the same GUID. The
 references of dependencies count too, since the build adds them to the workbook.
 
-Only the libraries that Office adds by itself are included in vbapm. The user chose the other ones, such as
+Only the libraries that Office adds by itself to the projects of its applications are included in vbapm.
+The user chose the other ones, such as
 `Scripting`, and can add their declarations if needed. `Scripting` is common, so it is a good candidate for
 the first package.
 
@@ -230,9 +232,9 @@ answer.
 |---|---|
 | `parser/vba-syntax` | Read declaration files. Normal code must not accept the additions |
 | `parser/vba-check` | Get the libraries as text from the caller instead of 6 fixed ones |
-| `parser/read-libraries.ps1` | Write the new format, with the values of the constants |
+| `run-scripts/declare.ps1` | Write the new format, with the values of the constants. `parser/read-libraries.ps1` runs it for the files of vbapm |
 | WebAssembly module | Get the declaration files as input. They stay out of the module |
-| `lib/` | Include the 5 files of vbapm, copied by rolldown |
+| `lib/` | Include the files of vbapm, copied by rolldown |
 | `src/manifest` | Read, check and write `[declarations]`. If it is not written back, a command such as `vba add` could remove it |
 | `src/build` | Find the files for the project. Its modules, its dependencies and its references are already loaded there |
 | `[source.files]` | A wildcard such as `src/**/*` must skip `.d.vba` files, as it does for `.pq` files |
@@ -258,9 +260,12 @@ All the steps are in the pull request of the syntax warnings,
 5. **Manifest.** Add `[declarations]`, in projects and packages. Done, see the
    [guide](../guides/declarations.md).
 6. **Generator.** A command such as `vba declare ADODB` writes the file of a referenced library that is
-   installed on the computer. The file can then be committed for the CI or for a Mac.
+   installed on the computer. The file can then be committed for the CI or for a Mac. Done: it reads the
+   registered library in Windows PowerShell, without Excel. All the 400 libraries that could be read on a
+   computer gave files without mistakes.
 7. **Other applications.** Generate `Word`, `PowerPoint`, `Access` and `DAO`. This only needs the
-   applications, so it can be done before vbapm supports their targets.
+   applications, so it can be done before vbapm supports their targets. Done: they are used when a project
+   references one of them. The 4 files take 1,616 kB, or 188 kB compressed.
 
 Steps 1 to 4 are useful without the manifest, and 5 without the generator.
 

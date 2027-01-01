@@ -93,6 +93,13 @@ test("finds the file of another VBA project by its name", async () => {
 	expect((await select(graph, manifest("p", { Toolbox: "one.d.vba" })))[4][1]).toBe(false);
 });
 
+test("knows the other libraries of Office", async () => {
+	const word = (minor: number) =>
+		graphOf(reference("Word", "{00020905-0000-0000-C000-000000000046}", 8, minor));
+	expect((await select(word(7), manifest("project")))[4]).toEqual(["Word", true]);
+	expect((await select(word(99), manifest("project")))[4]).toEqual(["Word", false]);
+});
+
 test("lists the files that cannot be read", async () => {
 	const dependency = manifest("package", { Scripting: "missing.d.vba" });
 	const { libraries, unreadable } = await selectLibraries(graphOf(), manifest("p"), [dependency]);

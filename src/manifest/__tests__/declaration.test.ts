@@ -1,5 +1,6 @@
-import { mkdtemp, readFile, rm, writeFile } from "fs/promises";
+import { mkdtemp, rm, writeFile } from "fs/promises";
 import { tmpdir } from "os";
+import { readFile, reset } from "../../utils/fs";
 import { join } from "../../utils/path";
 import { formatManifest, loadManifest, parseManifest, writeManifest } from "../index";
 
@@ -30,8 +31,11 @@ test("keeps [declarations] when the manifest is written", async () => {
 		const manifest = await loadManifest(dir);
 		manifest.src.push({ name: "A", path: join(dir, "src/A.bas") });
 		await writeManifest(manifest, dir);
-		expect(await readFile(path, "utf8")).toContain(section);
+		const toml = String(await readFile(path));
+		expect(toml).toContain(section);
+		expect(toml).toContain('A = "src/A.bas"');
 	} finally {
+		reset();
 		await rm(dir, { recursive: true, force: true });
 	}
 });

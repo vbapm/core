@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `vba build` now shows a warning with the file, line and column of the code that VBA cannot compile, such as syntax errors, undeclared names and wrong arguments. It does not stop the build. ([#192])
-- A `[declarations]` section in `vbaproject.toml` lists files that describe other libraries, such as `Scripting`, for these checks. ([#192])
+- A `[declarations]` section in `vbaproject.toml` lists files that describe other libraries, such as `Scripting`, for these checks. `vba declare` writes these files from the libraries installed on Windows. ([#192])
 
 ## [0.12.0] - 2026-12-30
 

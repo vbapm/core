@@ -89,7 +89,10 @@ export enum ErrorCode {
 	SourceNameMismatch = "source-name-mismatch",
 	SourceEncodingUndetermined = "source-encoding-undetermined",
 	SourceEncodingMismatch = "source-encoding-mismatch",
-	PeerReferenceMissingPath = "peer-reference-missing-path"
+	PeerReferenceMissingPath = "peer-reference-missing-path",
+	DeclareUnsupportedPlatform = "declare-unsupported-platform",
+	DeclareUnknownReference = "declare-unknown-reference",
+	DeclareFailed = "declare-failed"
 }
 
 export function manifestOk(value: any, message: string) {

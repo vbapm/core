@@ -10,10 +10,12 @@ WARN: VBA cannot compile the code of these source files:
 
 To find a name that does not exist, it must know all the names that do. vbapm knows the libraries that
 Excel adds to each project: `VBA`, `Excel`, `stdole` and `Office`, and `MSForms` when the project has a
-form or its reference. For any other library in `[references]`, the build shows this message:
+form or its reference. It also knows `Word`, `PowerPoint`, `Access` and `DAO`. For any other library in
+`[references]`, the build shows this message:
 
 ```txt
 Undeclared names are not checked, because vbapm does not know what these libraries contain: Scripting.
+Run "vbapm declare" to describe them, or see ...
 ```
 
 The other checks, such as the syntax and the arguments of your own procedures, still work. To check
@@ -21,8 +23,17 @@ everything, add a declaration file for each library in the message.
 
 ## Add a declaration file
 
-A declaration file describes a library in a language that is close to VBA, and its name ends with
-`.d.vba`. List it in `vbaproject.toml` with the name of the library:
+On Windows, this command writes the files of all these libraries and lists them in `vbaproject.toml`:
+
+```txt
+vba declare
+```
+
+To choose the libraries, or to update their files, add their names: `vba declare Scripting ADODB`. They
+must be installed on the computer. Commit the files, so that the checks are the same everywhere.
+
+You can also write a file by hand or get it from someone else. A declaration file describes a library in a language that is close to VBA, and its name ends with
+`.d.vba`. It is listed in `vbaproject.toml` with the name of the library:
 
 ```toml
 [references]

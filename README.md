@@ -261,6 +261,15 @@ Add a development-only source to `[dev-src]`:
 vba add TestHelpers --dev
 ```
 
+### `declare`
+
+Describe the libraries in `[references]` for the checks of `vba build`, which can then find undeclared names (Windows only). It writes a file for each library and lists it in `[declarations]`. See [Library declarations](docs/guides/declarations.md).
+
+```txt
+vba declare
+vba declare Scripting ADODB
+```
+
 ### `build`
 
 Build an Excel workbook from the project's source. The built file is written to the directory specified by `build-dir` in `vbaproject.toml` (defaults to `build/`). If a previously built file is found it is moved to a `.backup` directory under the build directory to protect against losing any previously saved work.
