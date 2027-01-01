@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `vba build` now shows a warning with the file, line and column of the syntax errors in VBA source files. They do not stop the build.
+
 ## [0.12.0] - 2026-12-30
 
 ### Breaking changes
