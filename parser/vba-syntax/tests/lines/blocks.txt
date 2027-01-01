@@ -100,6 +100,59 @@ no  Sub Q()\nEnd Sub\nPrivate Const K = 1||b = 5
 no  Sub Q()\nEnd Sub\nPrivate Declare PtrSafe Function GetTickCount Lib "kernel32" () As Long||b = 5
 no  Sub Q()\nEnd Sub\nOption Base 0||b = 5
 no  Sub Q()\nEnd Sub\nPrivate z As Long||b = 5
+no  #If 0 Then\n#End If x
+no  #If 1 Then\n#End If x
+no  #If 1 Then\n#Else\n#End If x
+yes #If 0 Then\n#Else x\n#End If
+no  #If 0 Then\n#If 1 Then\n#End If x\n#End If
+no  #If 0 Then\n#If 1 Then x\n#End If\n#End If
+no  #If Len("""") = 1 Then\nx = (\n#End If
+yes #If Len("""") = 0 Then\nx = (\n#End If
+no  #If Len("""a""") = 3 Then\nx = (\n#End If
+no  #If Len("") = 0 Then\nx = (\n#End If
+yes #If 0 Then\n#End If
+yes #If 0 Then\n#End If 'x
+no  #If 0 Then\n#End If: x = 1
+yes #If Mac Then\nx = (\n#End If
+no  #If 1 Then\n#Else x\n#End If
+no  #If 1 Then\n#Else x = (\n#End If
+yes #If 0 Then\n#Else x = (\n#End If
+yes #If 0 Then\n#Else: x = 1\n#End If
+yes #If 0 Then\n#Else If 1 Then\n#End If
+yes #If 0 Then\n#ElseIf 1 Then x\n#End If
+no  #If 1 Then\n#ElseIf 1 Then x\n#End If
+no  #If 1 Then\n#ElseIf (\n#End If
+yes #If 0 Then\n#ElseIf (\n#End If
+no  #If 1 Then\n#ElseIf 1\n#End If
+yes #If 0 Then\n#If 0 Then\n#ElseIf (\n#End If\n#End If
+yes #If 0 Then\n#If 0 Then\n#Else x\n#End If\n#End If
+no  #If 0 Then\n#If (\n#End If\n#End If
+yes #If 0 Then\n#Foo\n#End If
+yes #If 0 Then\n#Const\n#End If
+yes #If 0 Then\n#End\n#End If
+no  #If 0 Then\n#If 1 Then\n#Else\n#Else\n#End If\n#End If
+yes #If 0 Then\n#EndIf
+no  #If 0 Then\n#EndIf x
+no  #If 0 Then\n#End If x = (
+yes #If 0 Then\n#Else Dim x As Long\n#End If
+no  #If 1 Then x\n#End If
+no  #If 0 Then\n#ElseIf 1 Then\n#Else x\n#End If
+yes #If 1 Then\n#ElseIf 0 Then\n#Else x\n#End If
+yes #If 1 Then\n#ElseIf 1 Then\n#Else x\n#End If
+yes #If 0 Then\n#ElseIf 1 Then x\ny = (\n#End If
+yes #If 0 Then\n#ElseIf 1\ny = (\n#End If
+yes #If 0 Then\n#ElseIf (\ny = (\n#End If
+no  #If 0 Then\n#ElseIf (\n#Else\ny = (\n#End If
+yes #If 0 Then\n#Else x\ny = (\n#End If
+no  #If 0 Then\n#Else\n#Else\n#End If
+no  #If 0 Then\n#If 0 Then\n#Else\n#ElseIf 1 Then\n#End If\n#End If
+yes #If 0 Then\n#End\ny = (\n#End If
+no  #If 1 Then\n#End\n#End If
+yes #If 0 Then\n#End Sub\n#End If
+no  #If 0 Then\n#If 0 Then x\n#End If\n#End If
+no  #If 0 Then\n#If 1\n#End If\n#End If
+no  #If 0 Then\n#If\n#End If\n#End If
+yes #If 0 Then\n#ElseIf 1 Then\ny = 1\n#End If
 # KNOWN DIFFERENCES
 # Not a label, because it is not at the start of the line. The call of a procedure that does not exist is found with the names
 no! If a Then lbl: b = 5

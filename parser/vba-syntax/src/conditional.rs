@@ -100,8 +100,9 @@ impl Evaluator<'_> {
 				return Some(value.cloned().unwrap_or(Value::Number(0.0)));
 			}
 			NodeKind::StringLiteral => {
-				let text = text.trim_matches('"').replace("\"\"", "\"");
-				return Some(Value::Text(text));
+				let text = text.strip_prefix('"').unwrap_or(text);
+				let text = text.strip_suffix('"').unwrap_or(text);
+				return Some(Value::Text(text.replace("\"\"", "\"")));
 			}
 			NodeKind::ParenthesizedExpression => return next(),
 			NodeKind::IndexExpression => return self.call(id, depth),

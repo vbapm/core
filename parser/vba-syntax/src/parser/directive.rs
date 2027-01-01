@@ -8,7 +8,7 @@ use super::{Parsed, Parser};
 use crate::conditional::{Evaluator, Value, key};
 use crate::error::ErrorKind;
 use crate::keyword::Keyword;
-use crate::token::TokenKind;
+use crate::token::{Token, TokenKind};
 use crate::tree::{BlockId, Branch, BranchId, NodeId, NodeKind, StatementId};
 
 /// An `#If` that is open.
@@ -37,26 +37,29 @@ impl Parser<'_> {
 			Keyword::If => NodeKind::IfDirective,
 			Keyword::ElseIf => NodeKind::ElseIfDirective,
 			Keyword::Else => NodeKind::ElseDirective,
-			Keyword::End | Keyword::EndIf => NodeKind::EndIfDirective,
+			Keyword::EndIf => NodeKind::EndIfDirective,
+			// A branch that is not active can have any other `#End`
+			Keyword::End if self.peek(1).keyword == Keyword::If => NodeKind::EndIfDirective,
 			_ => NodeKind::UnknownStatement,
 		};
-		// The directives of an inner `#If` that are missing something still have an effect
+		let starts_branch = matches!(kind, NodeKind::ElseIfDirective | NodeKind::ElseDirective);
+		let word = self.word().token;
 		let outer = self.is_active;
-		if matches!(kind, NodeKind::ElseIfDirective | NodeKind::ElseDirective) {
-			// The line itself is not part of the branch before it
-			match self.end_branch() {
-				true => self.is_active = self.parent_is_active(),
-				false => kind = NodeKind::UnknownStatement,
-			}
+		if starts_branch && outer && !self.end_branch(keyword, word) {
+			kind = NodeKind::UnknownStatement;
 		}
-		let result = self.directive_text(keyword);
+		// VBA checks the lines that start and end an `#If` even in a branch that is not active
+		self.is_active |= matches!(kind, NodeKind::IfDirective | NodeKind::EndIfDirective);
+		let mut result = self.directive_text(keyword);
 		if result.is_ok() && self.kind() != TokenKind::Newline {
-			let _: Parsed = self.unexpected();
+			result = self.unexpected();
 		}
 		self.at = self.line.len() - 1;
 		self.last_end = self.line_end();
-		if kind == NodeKind::UnknownStatement {
-			self.is_active = outer;
+		self.is_active = outer;
+		// After a branch that is not active, it ignores an `#ElseIf` or `#Else` with a mistake
+		if starts_branch && !outer && (result.is_err() || !self.end_branch(keyword, word)) {
+			kind = NodeKind::UnknownStatement;
 		}
 		let condition = self.pending.get(mark.pending).copied();
 		let is_true = |parser: &Self| {
@@ -150,15 +153,12 @@ impl Parser<'_> {
 	}
 
 	/// Ends a branch at `#ElseIf` or `#Else`. Returns whether there is one.
-	fn end_branch(&mut self) -> bool {
-		let is_else = self.keyword() == Keyword::Else;
+	fn end_branch(&mut self, keyword: Keyword, word: Token) -> bool {
+		let is_else = keyword == Keyword::Else;
 		let end = self.block;
 		let Some(open) = self.conditionals.last_mut() else {
-			let _: Parsed = self.fail(ErrorKind::NoBlock(if is_else {
-				"#Else"
-			} else {
-				"#ElseIf"
-			}));
+			let directive = if is_else { "#Else" } else { "#ElseIf" };
+			self.report(ErrorKind::NoBlock(directive), word.start, word.end);
 			return false;
 		};
 		open.ends.push(end);
@@ -166,8 +166,9 @@ impl Parser<'_> {
 		let after_else = open.has_else;
 		open.has_else |= is_else;
 		if after_else {
-			self.is_active = self.parent_is_active();
-			let _: Parsed = self.fail(ErrorKind::AfterElse);
+			let is_active = std::mem::replace(&mut self.is_active, true);
+			self.report(ErrorKind::AfterElse, word.start, word.end);
+			self.is_active = is_active;
 		}
 		true
 	}
