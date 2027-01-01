@@ -32,12 +32,10 @@ if (content.includes(homedir()) || content.includes(folder)) {
 const { exports } = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(built)));
 const number = value => [value, 0, 0, 0];
 const text = value => [...number(value.length), ...new TextEncoder().encode(value)];
-const project = new Uint8Array(
-	[
-		...[number(0), number(0), text(""), number(0), number(1)],
-		...[number(0), text("M"), text("Sub A()\n  x = (1\nEnd Sub")]
-	].flat()
-);
+// Not for a Mac, not all modules known, no name, no libraries and one file
+const surroundings = [number(0), number(0), text(""), number(0), number(1)];
+const file = [number(0), text("M"), text("Sub A()\n  x = (1\nEnd Sub")];
+const project = new Uint8Array([surroundings, file].flat(2));
 // Before reading `buffer`, which is replaced when the memory grows
 const input = exports.input(project.length);
 new Uint8Array(exports.memory.buffer, input, project.length).set(project);
