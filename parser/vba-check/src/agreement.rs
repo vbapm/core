@@ -9,7 +9,7 @@ use crate::symbols::{
 	Array, Callable, CallableId, CallableKind, Definition, Module, Parameter, Property, Reader,
 	Shape, Symbol, Type,
 };
-use crate::{ModuleKind, library};
+use crate::{ModuleKind, libraries};
 
 struct Checker<'a, 'p> {
 	reader: Reader<'a>,
@@ -113,7 +113,7 @@ impl<'a> Checker<'a, '_> {
 				Target::Module(id) => {
 					known.push(id);
 					let interface = self.project.at(id);
-					if interface.kind != ModuleKind::Class || library::module(id).is_some() {
+					if interface.kind != ModuleKind::Class || libraries::is_library(id) {
 						continue;
 					}
 					// A class of the project cannot have another name before it
@@ -272,7 +272,7 @@ impl<'a> Checker<'a, '_> {
 			return;
 		}
 		if class.events.is_empty() {
-			if class.is_complete && library::module(id).is_none() {
+			if class.is_complete && !libraries::is_library(id) {
 				self.report(ProblemKind::NoEvents, name_node);
 			}
 			return;

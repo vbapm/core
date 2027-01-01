@@ -1,6 +1,6 @@
 # Plan: library declarations in `.d.vba` files
 
-Status: not started.
+Status: in progress.
 
 ## Goal
 
@@ -231,7 +231,7 @@ answer.
 |---|---|
 | `parser/vba-syntax` | Read declaration files. Normal code must not accept the additions |
 | `parser/vba-check` | Get the libraries as text from the caller instead of 6 fixed ones |
-| `data/read-libraries.ps1` | Write the new format, with the values of the constants |
+| `parser/read-libraries.ps1` | Write the new format, with the values of the constants |
 | WebAssembly module | Get the declaration files as input. They stay out of the module |
 | `lib/` | Include the 5 files of vbapm, copied by rolldown |
 | `src/manifest` | Read, check and write `[declarations]`. If it is not written back, a command such as `vba add` could remove it |
@@ -240,15 +240,16 @@ answer.
 
 ## Steps
 
-Each step is a separate pull request.
+All the steps are in the pull request of the syntax warnings,
+[#192](https://github.com/vbapm/core/pull/192).
 
 1. **Format.** Describe it in `docs/design`, and read it with the parser. Done, see
    [library-declarations.md](../design/library-declarations.md).
 2. **Conversion.** Generate the 6 files again and remove the `.txt` ones. The results of all the tests of
    `vba-check`, which come from Excel, must stay the same. The file of `Scripting` is only kept for these
    tests. Done: the 6 files take 1,242 kB, or 157 kB compressed, with the values of the constants.
-   `Scripting` moves to the tests in the next step, when a caller can give its own files.
 3. **Loading.** Give the libraries to the checker as text, and add the checks to the WebAssembly module.
+   Done: the files of vbapm are in `src/vba/libraries`, and the one of `Scripting` is with the tests.
 4. **Use in `vba build`.** Choose the libraries from the target and the references, and show the compile
    errors as warnings.
 5. **Manifest.** Add `[declarations]`, in projects and packages.

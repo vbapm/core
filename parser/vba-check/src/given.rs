@@ -3,7 +3,7 @@
 //! Only what Excel refuses in all cases is reported. It accepts most conversions, such as a `String`
 //! for a `Long`, and looks at the value when the code runs.
 
-use crate::library;
+use crate::libraries;
 use crate::name::Name;
 use crate::problem::ProblemKind;
 use crate::project::{Project, Target};
@@ -37,7 +37,7 @@ impl<'a> Wanted<'a> {
 	/// Nothing is certain if the parameter accepts anything, or if its type is not known.
 	pub(crate) fn new(parameter: &Parameter<'a>, is_declare: bool) -> Option<Self> {
 		let shape = parameter.shape;
-		let is_library = library::module(shape.home).is_some();
+		let is_library = libraries::is_library(shape.home);
 		let is_array = shape.array != Array::No;
 		if parameter.is_list || (is_array && (is_library || is_declare)) {
 			return None;

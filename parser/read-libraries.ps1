@@ -1,7 +1,8 @@
 # Writes the declaration files of the libraries that are installed on this computer. The format is in
 # docs/design/library-declarations.md. It needs Excel, but does not start it:
 # ./read-libraries.ps1 [<folder>]
-param([string]$folder = $PSScriptRoot)
+# Without a folder, they replace the ones of vbapm and of the tests.
+param([string]$folder)
 Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
@@ -288,7 +289,7 @@ public static class LibraryReader {
         types.GetLibAttr(out var pointer);
         var version = Read<System.Runtime.InteropServices.ComTypes.TYPELIBATTR>(pointer);
         types.ReleaseTLibAttr(pointer);
-        var text = new StringBuilder("' Written by parser/vba-check/data/read-libraries.ps1\n");
+        var text = new StringBuilder("' Written by parser/read-libraries.ps1\n");
         text.Append("Attribute VB_Name = \"" + library + "\"\n");
         text.Append("Attribute Lib_Guid = \"" + version.guid.ToString("B").ToUpperInvariant() + "\"\n");
         text.Append("Attribute Lib_Version = \"" + version.wMajorVerNum + "." + version.wMinorVerNum + "\"\n");
@@ -359,6 +360,9 @@ $files = [ordered]@{
 }
 foreach ($name in $files.Keys) {
 	$text = [LibraryReader]::Dump($files[$name])
-	[IO.File]::WriteAllText((Join-Path $folder "$name.d.vba"), $text)
+	# vbapm does not include this one
+	$own = $name -eq "Scripting" ? "$PSScriptRoot/vba-check/tests/library" : "$PSScriptRoot/../src/vba/libraries"
+	$path = Join-Path ($folder ? $folder : $own) "$name.d.vba"
+	[IO.File]::WriteAllText($path, $text)
 	"$name $($text.Length)"
 }

@@ -14,7 +14,7 @@ use crate::symbols::{
 	Array, Callable, CallableId, CallableKind, Definition, Entry, Module, ModuleId, Parameter,
 	Property, Reader, Shape, Symbol, Type,
 };
-use crate::{Line, ModuleKind, library};
+use crate::{Line, ModuleKind, libraries};
 
 /// The functions that can be in a constant value.
 const CONSTANT_FUNCTIONS: &[&str] = &[
@@ -303,7 +303,7 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 			let can_have_events = match target {
 				// The ones of the project are checked with the declarations
 				Target::Module(id) => {
-					library::module(id).is_none_or(|class| !class.events.is_empty())
+					!libraries::is_library(id) || !self.project.at(id).events.is_empty()
 				}
 				Target::Unknown | Target::Several | Target::Missing | Target::Procedures => true,
 				_ => false,
@@ -320,7 +320,7 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 			Target::Module(id) => {
 				let module = self.project.at(id);
 				// `Alias` only gives another name to the type of a variable
-				let is_alias = library::module(id).is_some() && ty.last_name() != module.name;
+				let is_alias = libraries::is_library(id) && ty.last_name() != module.name;
 				module.kind == ModuleKind::Document || !module.is_creatable || is_alias
 			}
 			// The last ones are reported for another reason
@@ -929,7 +929,7 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 		if let Some(id) = project.library_module(name) {
 			return Found::Module(id);
 		}
-		let is_known = library::is_language(name)
+		let is_known = libraries::is_language(name)
 			|| project.own_name() == Some(name)
 			|| project.find_in_libraries(name).is_some()
 			|| project.library_type(name).is_some();
@@ -997,8 +997,8 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 		let entry = entry.filter(|entry| entry.is_public || id == self.reader.home);
 		// It can also be the name of an `Enum`, or `VBA.Strings`
 		let is_other = module.types.contains_key(&name)
-			|| (library::module(id).is_some()
-				&& (library::is_language(name) || self.project.is_in_libraries(name)));
+			|| (libraries::is_library(id)
+				&& (libraries::is_language(name) || self.project.is_in_libraries(name)));
 		if entry.is_none() && module.is_complete && !is_other {
 			self.report(ProblemKind::UnknownMember, name_node);
 		}
@@ -1278,8 +1278,8 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 		let project = self.project;
 		let callable = project.callable(id);
 		let is_plain = callable.result.array != Array::No || self.is_plain(callable.result);
-		let is_library = library::module(id.home).is_some();
-		if is_library && library::is_special(self.reader.name(usage.name_node)) {
+		let is_library = libraries::is_library(id.home);
+		if is_library && libraries::is_special(self.reader.name(usage.name_node)) {
 			let parameters = &callable.parameters;
 			self.arguments(parameters, usage.list, usage.name_node, Kind::Special);
 			return State::Unknown;
@@ -1307,7 +1307,7 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 		let project = self.project;
 		let count = usage.list.map_or(0, |list| self.children(list).count());
 		let has_value = callable.kind != CallableKind::Sub;
-		let is_library = library::module(callable.result.home).is_some();
+		let is_library = libraries::is_library(callable.result.home);
 		if has_value && callable.parameters.is_empty() && count > 0 {
 			// The arguments are for the value of the function, such as an object
 			let result = callable.result;
@@ -1373,7 +1373,7 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 			Some(Role::Call(_)) => {
 				let is_library = property
 					.read
-					.is_some_and(|id| library::module(id.home).is_some());
+					.is_some_and(|id| libraries::is_library(id.home));
 				if is_library || read.is_none_or(|read| self.cannot_be_called(read.result)) {
 					self.report(ProblemKind::NotAProcedure, usage.name_node);
 				}
@@ -1519,7 +1519,7 @@ impl<'a, 'm, 'p> Checker<'a, 'm, 'p> {
 	fn library_class(&self, shape: Shape<'a>) -> Option<&'m Module<'a>> {
 		let project = self.project;
 		match project.resolve(shape.ty, shape.home) {
-			Target::Module(id) if shape.array == Array::No && library::module(id).is_some() => {
+			Target::Module(id) if shape.array == Array::No && libraries::is_library(id) => {
 				Some(project.at(id))
 			}
 			_ => None,

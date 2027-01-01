@@ -75,7 +75,9 @@ on CI.
 The VBA tokenizer and parser are written in Rust, in `parser/`. vbapm uses them through a WebAssembly module,
 `src/vba/vba_syntax.wasm`, which is committed. You only need Rust to change the parser.
 
-`parser/vba-check` finds the compile errors that need more than the syntax. It is not part of the module yet.
+`parser/vba-check` finds the compile errors that need more than the syntax. What it knows about Excel and the
+other libraries comes from the [declaration files](docs/design/library-declarations.md) in
+`src/vba/libraries`.
 
 After a change in `parser/`, run the checks from that folder:
 

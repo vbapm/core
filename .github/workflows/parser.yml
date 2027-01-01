@@ -7,10 +7,12 @@ on:
       - '**'
     paths:
       - 'parser/**'
+      - 'src/vba/libraries/**'
       - '.github/workflows/parser.yml'
   pull_request:
     paths:
       - 'parser/**'
+      - 'src/vba/libraries/**'
       - '.github/workflows/parser.yml'
 
 permissions:

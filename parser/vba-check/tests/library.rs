@@ -1,8 +1,11 @@
 //! Compares the checks with what Excel 16.0 (build 20625, 64 bits) answers about code that uses the
 //! libraries of a new workbook. The lines are like those of `cases.rs`.
 
+mod files;
+
 use std::num::NonZeroUsize;
 
+use files::libraries;
 use vba_check::{File, ModuleKind, Surroundings, check_project};
 
 #[test]
@@ -42,16 +45,16 @@ fn aliases() {
 
 #[test]
 fn scripting() {
-	let libraries = [LIBRARIES, &["Scripting"]].concat();
-	compare(include_str!("library/scripting.txt"), &libraries);
+	let names = [LIBRARIES, &["Scripting"]].concat();
+	compare(include_str!("library/scripting.txt"), &names);
 }
 
 /// The ones of a new workbook with a form.
 const LIBRARIES: &[&str] = &["VBA", "Excel", "stdole", "Office", "MSForms"];
 
-fn compare(lines: &str, libraries: &[&str]) {
+fn compare(lines: &str, names: &[&str]) {
 	let surroundings = Surroundings {
-		libraries,
+		libraries: &libraries(names),
 		project_name: Some("VBAProject"),
 		has_all_modules: true,
 	};
@@ -99,7 +102,7 @@ fn compare(lines: &str, libraries: &[&str]) {
 /// What is missing can have the same name as something in a library, and comes before it.
 #[test]
 fn hidden_names() {
-	let check = |libraries, has_all_modules, line: &str| {
+	let check = |names: &[&str], has_all_modules, line: &str| {
 		let code = format!("Sub P()\n{line}\nEnd Sub");
 		let file = File {
 			name: "T",
@@ -107,7 +110,7 @@ fn hidden_names() {
 			kind: ModuleKind::Standard,
 		};
 		let surroundings = Surroundings {
-			libraries,
+			libraries: &libraries(names),
 			project_name: Some("VBAProject"),
 			has_all_modules,
 		};

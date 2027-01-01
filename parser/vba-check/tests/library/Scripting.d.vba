@@ -1,4 +1,4 @@
-' Written by parser/vba-check/data/read-libraries.ps1
+' Written by parser/read-libraries.ps1
 Attribute VB_Name = "Scripting"
 Attribute Lib_Guid = "{420B2830-E718-11CF-893D-00A0C9054228}"
 Attribute Lib_Version = "1.0"

@@ -1,4 +1,4 @@
-' Written by parser/vba-check/data/read-libraries.ps1
+' Written by parser/read-libraries.ps1
 Attribute VB_Name = "MSForms"
 Attribute Lib_Guid = "{0D452EE1-E08F-101A-852E-02608C4D0BB4}"
 Attribute Lib_Version = "2.0"

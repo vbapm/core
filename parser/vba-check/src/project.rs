@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 use std::collections::hash_map::{Entry as MapEntry, HashMap};
 
-use crate::library::{self, Library, LibraryType};
+use crate::libraries::{Libraries, LibraryType};
 use crate::name::Name;
 use crate::symbols::{
 	Callable, CallableId, Definition, Entry, Module, ModuleId, Reader, Shape, Symbol, Type,
@@ -62,11 +62,7 @@ pub(crate) struct Project<'a> {
 	types: HashMap<Name<'a>, Option<ModuleId>>,
 	/// The names of the public `Enum`, and whether another one or a module has the same.
 	enums: HashMap<Name<'a>, bool>,
-	/// The libraries that are known, in the order where a name is looked for.
-	libraries: Vec<&'static Library>,
-	/// How many of them, from the first one, can be searched for a name alone. The names of the other
-	/// ones can be hidden by a module or a library that is missing.
-	visible: usize,
+	libraries: Libraries<'a>,
 	/// Whether a name that is not found does not exist. Otherwise it can be in a library that is not
 	/// known, or in a module that is missing.
 	knows_all: bool,
@@ -81,22 +77,14 @@ impl<'a> Project<'a> {
 		readers: &[Reader<'a>],
 		surroundings: &Surroundings<'a>,
 	) -> Self {
-		let names = surroundings.libraries.iter();
-		let found: Vec<_> = names.map(|name| library::library(name)).collect();
 		let knows_modules =
 			surroundings.has_all_modules && modules.iter().all(|module| module.is_complete);
-		let is_closed = |library: &Option<&Library>| library.is_some_and(Library::is_closed);
-		let visible = match found.iter().position(|library| !is_closed(library)) {
-			_ if !knows_modules => 0,
-			// The names that it has are certain, but not the ones of the next library
-			Some(first) => first + usize::from(found[first].is_some()),
-			None => found.len(),
-		};
+		let mut libraries = surroundings.libraries.iter();
 		let mut project = Project {
-			knows_all: knows_modules && found.iter().all(is_closed),
+			knows_all: knows_modules
+				&& libraries.all(|library| library.is_some_and(|library| library.is_closed())),
 			own_name: surroundings.project_name.map(Name),
-			libraries: found.into_iter().flatten().collect(),
-			visible,
+			libraries: Libraries::new(surroundings.libraries, knows_modules),
 			by_name: HashMap::new(),
 			globals: HashMap::new(),
 			types: HashMap::new(),
@@ -167,7 +155,7 @@ impl<'a> Project<'a> {
 
 	/// A module of the project, or a class of a library.
 	pub(crate) fn at(&self, id: ModuleId) -> &Module<'a> {
-		match library::module(id) {
+		match self.libraries.module(id) {
 			Some(module) => module,
 			None => &self.modules[id],
 		}
@@ -185,40 +173,24 @@ impl<'a> Project<'a> {
 		self.own_name
 	}
 
-	/// The libraries where a name alone is looked for.
-	fn visible(&self) -> impl Iterator<Item = &'static Library> {
-		self.libraries[..self.visible].iter().copied()
-	}
-
 	/// Whether a library can have this name before one of its own.
 	pub(crate) fn is_in_libraries(&self, name: Name) -> bool {
-		self.libraries.iter().any(|library| {
-			library.is_named(name)
-				|| library.module_named(name).is_some()
-				|| library.find_type(name).is_some()
-		})
+		self.libraries.has_name(name)
 	}
 
 	/// What a name means in the libraries, when the project does not declare it.
-	pub(crate) fn find_in_libraries(&self, name: Name) -> Option<Entry<'static>> {
-		self.visible().find_map(|library| {
-			let symbols: &'static HashMap<Name, Entry> = &library.whole().symbols;
-			symbols.get(&name).copied()
-		})
+	pub(crate) fn find_in_libraries(&self, name: Name) -> Option<Entry<'a>> {
+		self.libraries.find(name)
 	}
 
 	/// A library, or one of its modules of functions, such as `Strings`.
 	pub(crate) fn library_module(&self, name: Name) -> Option<ModuleId> {
-		let mut libraries = self.libraries.iter();
-		let whole = libraries.find(|library| library.is_named(name));
-		whole.map(|library| library.id()).or_else(|| {
-			self.visible()
-				.find_map(|library| library.module_named(name))
-		})
+		let whole = self.libraries.named(name);
+		whole.or_else(|| self.libraries.find_module(name))
 	}
 
-	pub(crate) fn library_type(&self, name: Name) -> Option<LibraryType> {
-		self.visible().find_map(|library| library.find_type(name))
+	pub(crate) fn library_type(&self, name: Name) -> Option<LibraryType<'_, 'a>> {
+		self.libraries.find_type(name)
 	}
 
 	pub(crate) fn module(&self, name: Name<'a>) -> Option<ModuleId> {
@@ -276,10 +248,10 @@ impl<'a> Project<'a> {
 					return Target::Unknown;
 				}
 				let Some(id) = self.module(first) else {
-					let mut libraries = self.libraries.iter();
-					return match libraries.find(|library| library.is_named(first)) {
-						Some(library) => library
-							.find_type(last)
+					return match self.libraries.named(first) {
+						Some(library) => self
+							.libraries
+							.type_in(library, last)
 							.map_or(Target::Missing, library_target),
 						// It can have the name of the project before it
 						None if self.knows_all && self.own_name.is_some_and(|own| own != first) => {
@@ -378,7 +350,7 @@ impl<'a> Project<'a> {
 	}
 }
 
-fn library_target<'p, 'a>(found: LibraryType) -> Target<'p, 'a> {
+fn library_target<'p, 'a>(found: LibraryType<'p, 'a>) -> Target<'p, 'a> {
 	match found {
 		LibraryType::Class(id) => Target::Module(id),
 		LibraryType::Enum(entry) => Target::Enum(entry),

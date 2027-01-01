@@ -7,6 +7,7 @@
 mod agreement;
 mod declarations;
 mod given;
+mod libraries;
 mod library;
 mod name;
 mod problem;
@@ -20,6 +21,7 @@ use std::num::NonZeroUsize;
 
 use vba_syntax::{NodeId, NodeKind, SyntaxTree, TooLong};
 
+pub use library::Library;
 pub use problem::{Problem, ProblemKind};
 
 use declarations::Declarations;
@@ -61,9 +63,9 @@ pub struct File<'a> {
 /// What the code of a project can use besides its own modules.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Surroundings<'a> {
-	/// The names of the libraries that the project references, such as `Excel`, in their order. Without
-	/// all of them, a name that is not declared is not reported.
-	pub libraries: &'a [&'a str],
+	/// The libraries that the project references, in their order. There is nothing for the ones without
+	/// a declaration file: a name that is not declared can come from them, so it is not reported.
+	pub libraries: &'a [Option<&'a Library<'a>>],
 	/// The name of the project, usually `VBAProject`.
 	pub project_name: Option<&'a str>,
 	/// Whether the files have all the modules of the project, also the documents and the forms.

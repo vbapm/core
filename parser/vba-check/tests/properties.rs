@@ -1,9 +1,12 @@
 //! What must be true for the checks of any text, on random and damaged code.
 
+mod files;
+
 use std::collections::HashSet;
 use std::num::NonZeroUsize;
 use std::time::{Duration, Instant};
 
+use files::libraries;
 use vba_check::{File, ModuleKind, Problem, ProblemKind, Surroundings, check, check_project};
 use vba_syntax::parse;
 
@@ -234,6 +237,7 @@ fn random_modules_are_accepted() {
 #[test]
 fn random_projects_are_accepted() {
 	let mut random = Random(0x2026_1230);
+	let all = libraries(&["VBA", "Excel", "stdole", "Office"]);
 	let mut found = HashSet::new();
 	for _ in 0..8_000 {
 		let modules: Vec<_> = (0..1 + random.below(4))
@@ -249,7 +253,7 @@ fn random_projects_are_accepted() {
 			})
 			.collect();
 		let surroundings = Surroundings {
-			libraries: [&[][..], &["VBA", "Excel", "stdole", "Office"]][random.below(2)],
+			libraries: [&[][..], &all][random.below(2)],
 			project_name: [None, Some("P"), Some("K")][random.below(3)],
 			has_all_modules: random.below(2) == 0,
 		};

@@ -1,15 +1,15 @@
 //! Lists the mistakes that need more than the syntax, in the VBA files of a folder. All of them are
 //! read as one project:
-//! `cargo run --release --example problems <folder> [<number of threads>] [<library>...]`
+//! `cargo run --release --example problems <folder> [<number of threads>] [<library.d.vba>...]`
 //!
-//! With the names of the libraries that the project references, such as `VBA Excel stdole Office`,
-//! the folder must have all the modules of the project.
+//! With the declaration files of the libraries that the project references, in their order, the folder
+//! must have all the modules of the project.
 
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 use std::{fs, io};
 
-use vba_check::{File, ModuleKind, Surroundings, check_project};
+use vba_check::{File, Library, ModuleKind, Surroundings, check_project};
 
 fn main() -> io::Result<()> {
 	let mut args = std::env::args().skip(1);
@@ -18,8 +18,13 @@ fn main() -> io::Result<()> {
 		Some(number) => number.parse().expect("the number of threads is wrong"),
 		None => std::thread::available_parallelism()?,
 	};
-	let libraries: Vec<_> = args.collect();
-	let libraries: Vec<_> = libraries.iter().map(String::as_str).collect();
+	let libraries = args.map(fs::read_to_string);
+	let libraries = libraries.collect::<io::Result<Vec<_>>>()?;
+	let libraries: Vec<_> = libraries
+		.iter()
+		.map(|code| Library::new(code).expect("a declaration file has a mistake"))
+		.collect();
+	let libraries: Vec<_> = libraries.iter().map(Some).collect();
 	let surroundings = Surroundings {
 		libraries: &libraries,
 		project_name: Some("VBAProject"),
