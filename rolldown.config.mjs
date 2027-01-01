@@ -164,11 +164,12 @@ function shebang() {
 				path.resolve(options.dir, "THIRD_PARTY_NOTICES.md")
 			);
 
-			// Loaded by src/vba/syntax.ts
-			fs.copyFileSync(
-				path.resolve("src", "vba", "vba_syntax.wasm"),
-				path.resolve(options.dir, "vba_syntax.wasm")
-			);
+			// Loaded by src/vba
+			for (const name of ["vba_syntax.wasm", "libraries"]) {
+				fs.cpSync(path.resolve("src", "vba", name), path.resolve(options.dir, name), {
+					recursive: true
+				});
+			}
 		}
 	};
 }

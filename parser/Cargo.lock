@@ -26,5 +26,6 @@ dependencies = [
 name = "vba-syntax-wasm"
 version = "0.0.0"
 dependencies = [
+ "vba-check",
  "vba-syntax",
 ]

@@ -1,4 +1,4 @@
-//! Checks the syntax of VBA code from JavaScript.
+//! Checks VBA code from JavaScript.
 //!
 //! JavaScript and WebAssembly only exchange numbers and bytes, so a check takes three calls:
 //!
@@ -6,10 +6,18 @@
 //! 2. `check()` reads it and returns the length of the result.
 //! 3. `output()` gives the position of the result, a list of mistakes in JSON.
 //!
+//! `check()` only needs the code of one file, and finds the mistakes in its syntax. `check_project()`
+//! takes its place for a whole project: [`project_mistakes`] describes its input and its result.
+//!
 //! The tree is not given to JavaScript: copying it could take longer than building it.
 
+mod mistakes;
+mod project;
+
 use std::cell::RefCell;
-use std::fmt::Write;
+
+use mistakes::Mistakes;
+pub use project::project_mistakes;
 
 thread_local! {
 	static INPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
@@ -26,12 +34,22 @@ pub extern "C" fn input(length: usize) -> *mut u8 {
 	})
 }
 
-/// Checks the code and returns the length of the result, in bytes.
+/// Checks the syntax of the code and returns the length of the result, in bytes.
 #[unsafe(no_mangle)]
 pub extern "C" fn check() -> usize {
-	let code = INPUT.take();
+	answer(|code| mistakes(&String::from_utf8_lossy(code)))
+}
+
+/// Checks a project and returns the length of the result, in bytes.
+#[unsafe(no_mangle)]
+pub extern "C" fn check_project() -> usize {
+	answer(project_mistakes)
+}
+
+fn answer(check: impl Fn(&[u8]) -> String) -> usize {
+	let input = INPUT.take();
 	OUTPUT.with_borrow_mut(|output| {
-		*output = mistakes(&String::from_utf8_lossy(&code));
+		*output = check(&input);
 		output.len()
 	})
 }
@@ -42,38 +60,16 @@ pub extern "C" fn output() -> *const u8 {
 	OUTPUT.with_borrow(|output| output.as_ptr())
 }
 
-/// The mistakes in the code, in JSON. Lines and columns start at 1, and columns count UTF-16 units
-/// as JavaScript and editors do.
+/// The mistakes in the syntax of the code, in a list in JSON. Lines and columns start at 1, and columns
+/// count UTF-16 units as JavaScript and editors do.
 pub fn mistakes(code: &str) -> String {
-	let mut json = String::from("[");
-	let Ok(tree) = vba_syntax::parse(code) else {
-		// Only for more than 4 GB, which JavaScript cannot give
-		return String::from("[]");
-	};
-	// The mistakes are in the order of the code, so nothing is counted twice
-	let (mut line, mut column, mut position) = (1, 1, 0);
-	for error in tree.errors() {
-		let before = &code[position..error.start as usize];
-		position = error.start as usize;
-		let rest = match before.rfind('\n') {
-			Some(last) => {
-				line += before.matches('\n').count();
-				column = 1;
-				&before[last + 1..]
-			}
-			None => before,
-		};
-		column += rest.encode_utf16().count();
-		let separator = if json.len() > 1 { "," } else { "" };
-		// The names and messages are ours, and none has a quote or a backslash
-		let _ = write!(
-			json,
-			"{separator}{{\"kind\":\"{}\",\"message\":\"{}\",\"line\":{line},\"column\":{column}}}",
-			error.kind.name(),
-			error.kind
-		);
+	let mut json = String::new();
+	let mut mistakes = Mistakes::new(&mut json, code);
+	// It only fails for more than 4 GB, which JavaScript cannot give
+	for error in vba_syntax::parse(code).unwrap_or_default().errors() {
+		mistakes.add(error.kind.name(), &error.kind, error.start);
 	}
-	json.push(']');
+	mistakes.finish();
 	json
 }
 
