@@ -27,17 +27,24 @@ impl<'a> Mistakes<'a> {
 
 	/// Adds a mistake, which cannot be before the previous one.
 	pub(crate) fn add(&mut self, kind: &str, message: &dyn Display, start: u32) {
-		let before = &self.code[self.position..start as usize];
-		self.position = start as usize;
-		let rest = match before.rfind('\n') {
-			Some(last) => {
-				self.line += before.matches('\n').count();
+		let end = start as usize;
+		let mut line_start = self.position;
+		let code = self.code.as_bytes();
+		for index in self.position..end {
+			// A line ends with CRLF, LF or only CR
+			let is_end = match code[index] {
+				b'\n' => true,
+				b'\r' => code.get(index + 1) != Some(&b'\n'),
+				_ => false,
+			};
+			if is_end {
+				self.line += 1;
 				self.column = 1;
-				&before[last + 1..]
+				line_start = index + 1;
 			}
-			None => before,
-		};
-		self.column += rest.encode_utf16().count();
+		}
+		self.column += self.code[line_start..end].encode_utf16().count();
+		self.position = end;
 		if !self.is_first {
 			self.json.push(',');
 		}

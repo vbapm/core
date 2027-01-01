@@ -89,6 +89,19 @@ mod tests {
 		);
 	}
 
+	#[test]
+	fn all_line_endings() {
+		for end in ["\n", "\r\n", "\r"] {
+			let code = ["Sub A()", "", "x = ", "y = (1", "End Sub"].join(end);
+			assert_eq!(
+				mistakes(&code),
+				"[{\"kind\":\"expected\",\"message\":\"Expected an expression\",\"line\":3,\"column\":4},\
+				 {\"kind\":\"expected\",\"message\":\"Expected `)`\",\"line\":4,\"column\":7}]",
+				"{end:?}"
+			);
+		}
+	}
+
 	/// One mistake on each line, or all of them on the same line.
 	#[test]
 	fn many_mistakes_take_linear_time() {
