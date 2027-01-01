@@ -143,7 +143,12 @@ export async function importTarget(
 	await emptyDir(staging);
 
 	const build_graph = await loadFromProject(project, dependencies, options);
-	await reportCodeProblems(project, build_graph, info.blankTarget ? undefined : target);
+	await reportCodeProblems(
+		project,
+		dependencies,
+		build_graph,
+		info.blankTarget ? undefined : target
+	);
 
 	const import_graph = await stageBuildGraph(build_graph, staging, targetCodepage);
 

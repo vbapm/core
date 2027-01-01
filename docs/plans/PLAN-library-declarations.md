@@ -213,10 +213,9 @@ with or without them.
 | Case | Result |
 |---|---|
 | No file | The library is unknown. Names that are not declared are not reported in the whole project, since they could come from it. The build says so once and how to add the file |
-| Two dependencies have the same library | The highest version of the library. If it is the same, a warning |
-| The reference has a newer minor version than the file | The library is used, but unknown members are not reported |
-| Another major version | The library is unknown |
-| The file has a mistake | An error with the line in the project, a warning in a dependency. The library is unknown |
+| Two dependencies have the same library | The highest version of the library, or the first dependency if it is the same |
+| The reference has a newer minor version than the file, or another major version | The library is unknown |
+| The file has a mistake | A warning with the line, since the checks never stop a build. The library is unknown |
 | Reference to another VBA project (`peer = true`), which has no GUID | The file is found by name |
 
 ### Packages for several applications
@@ -256,7 +255,8 @@ All the steps are in the pull request of the syntax warnings,
      sheets come from the files of the target, and a new workbook (`--target` without a target in the
      manifest) has none.
    - On a Mac, the libraries are not used, since the files come from Excel for Windows.
-5. **Manifest.** Add `[declarations]`, in projects and packages.
+5. **Manifest.** Add `[declarations]`, in projects and packages. Done, see the
+   [guide](../guides/declarations.md).
 6. **Generator.** A command such as `vba declare ADODB` writes the file of a referenced library that is
    installed on the computer. The file can then be committed for the CI or for a Mac.
 7. **Other applications.** Generate `Word`, `PowerPoint`, `Access` and `DAO`. This only needs the

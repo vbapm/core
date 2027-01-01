@@ -1,10 +1,11 @@
 import { yellowBright } from "@timhall/ansi-colors";
 import { env } from "../env";
+import { Manifest } from "../manifest";
 import { Target } from "../manifest/target";
 import { Message } from "../messages";
 import { Project } from "../project";
 import { readDocumentModules } from "./read-document-modules";
-import { relative } from "../utils/path";
+import { join, relative } from "../utils/path";
 import {
 	checkProject,
 	CodeProblem,
@@ -14,9 +15,11 @@ import {
 } from "../vba/check-project";
 import { BuildGraph } from "./build-graph";
 import { Component } from "./component";
-import { selectLibraries } from "./select-libraries";
+import { SelectedLibraries, selectLibraries } from "./select-libraries";
 
 const debug = env.debug("vbapm:check");
+
+const DECLARATIONS_URL = "https://github.com/vbapm/core/blob/main/docs/guides/declarations.md";
 
 const MAX_LISTED_PROBLEMS = 20;
 
@@ -29,10 +32,13 @@ export interface CheckOptions {
  * Show a warning for the code that VBA cannot compile. It never stops the build, and neither does a
  * failure of the check itself.
  *
+ * @param dependencies - All the dependencies, also the ones that are not in the build, since they can
+ *   describe a library.
  * @param target - Target with the workbook that receives the code, or `undefined` for a new one.
  */
 export async function reportCodeProblems(
 	project: Project,
+	dependencies: Manifest[],
 	graph: BuildGraph,
 	target: Target | undefined,
 	options: CheckOptions = {}
@@ -41,19 +47,44 @@ export async function reportCodeProblems(
 	const start = performance.now();
 	const { components } = graph;
 
+	const describe = (path: string, dependency?: string) => {
+		const file = relative(project.paths.dir, path).replace(/\\/g, "/");
+		return { file, owner: dependency ? ` (from "${dependency}")` : "" };
+	};
+	const list = (path: string, dependency: string | undefined, problems: CodeProblem[]) => {
+		const { file, owner } = describe(path, dependency);
+		return problems.map(
+			({ column, line, message }) => `  ${file}:${line}:${column}${owner}: ${message}`
+		);
+	};
+
 	let found: (CodeProblem[] | undefined)[];
+	const wrongDeclarations: string[] = [];
 	try {
 		const documents = target && (await readDocumentModules(target));
 		const files = toFiles(components, documents);
 		try {
-			found = check({
+			// The libraries of Office are not the same on a Mac
+			const { libraries, unreadable }: SelectedLibraries = isMac
+				? { libraries: [{ name: "Office" }], unreadable: [] }
+				: await selectLibraries(graph, project.manifest, dependencies);
+			for (const { path, dependency } of unreadable) {
+				const { file, owner } = describe(path, dependency);
+				wrongDeclarations.push(`  ${file}${owner}: The file cannot be read`);
+			}
+			const result = check({
 				files: [...files, ...emptyDocuments(files, documents)],
-				// The libraries of Office are not the same on a Mac
-				libraries: isMac ? [undefined] : selectLibraries(graph),
+				libraries: libraries.map(({ code }) => code),
 				projectName: graph.name,
 				hasAllModules: documents !== undefined,
 				isMac
-			}).files;
+			});
+			found = result.files;
+			libraries.forEach(({ path, dependency }, index) => {
+				if (path) wrongDeclarations.push(...list(path, dependency, result.libraries[index]));
+			});
+			const missing = libraries.filter(({ code }) => !code).map(({ name }) => name);
+			if (documents && !isMac && missing.length > 0) noteMissing(missing);
 		} catch (error) {
 			debug("failed to check the project", error);
 			found = files.map(file => checkAlone(file, check, isMac));
@@ -67,16 +98,19 @@ export async function reportCodeProblems(
 	const problems: string[] = [];
 	const unchecked: string[] = [];
 	components.forEach((component, index) => {
-		const path = component.details.path;
-		const file = path ? relative(project.paths.dir, path).replace(/\\/g, "/") : component.filename;
+		const path = component.details.path ?? join(project.paths.dir, component.filename);
 		const dependency = graph.fromDependencies.components.get(component);
-		const owner = dependency ? ` (from "${dependency}")` : "";
 		const own = found[index];
-		if (!own) unchecked.push(`  ${file}`);
-		for (const { column, line, message } of own ?? []) {
-			problems.push(`  ${file}:${line}:${column}${owner}: ${message}`);
-		}
+		if (own) problems.push(...list(path, dependency, own));
+		else unchecked.push(`  ${describe(path).file}`);
 	});
+	if (wrongDeclarations.length > 0) {
+		warn(
+			Message.DeclarationProblems,
+			"These declaration files contain mistakes, so the checks do not use them:",
+			wrongDeclarations
+		);
+	}
 	if (problems.length > 0) {
 		warn(Message.CodeProblems, "VBA cannot compile the code of these source files:", problems);
 	}
@@ -146,6 +180,14 @@ function checkAlone(
 		debug(`failed to check ${file.name}`, error);
 		return undefined;
 	}
+}
+
+function noteMissing(libraries: string[]): void {
+	env.reporter.log(
+		Message.DeclarationsMissing,
+		`Undeclared names are not checked, because vbapm does not know what these libraries contain: ` +
+			`${libraries.join(", ")}.\nSee ${DECLARATIONS_URL}\n`
+	);
 }
 
 function warn(message: Message, intro: string, lines: string[]): void {

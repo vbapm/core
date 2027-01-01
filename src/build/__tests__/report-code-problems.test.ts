@@ -1,7 +1,10 @@
+import { mkdtemp, rm, writeFile } from "fs/promises";
+import { tmpdir } from "os";
 import { stripVTControlCharacters } from "util";
 import { reset } from "../../../tests/__helpers__/project";
 import { standard } from "../../../tests/__fixtures__";
 import { env } from "../../env";
+import { Manifest } from "../../manifest";
 import { Target } from "../../manifest/target";
 import { Project } from "../../project";
 import { join } from "../../utils/path";
@@ -11,7 +14,7 @@ import { Component, ComponentType } from "../component";
 import { Codepage } from "../encoding-sniffer";
 import { CheckOptions, reportCodeProblems } from "../report-code-problems";
 
-const project = { paths: { dir: "/project" } } as Project;
+const project = { paths: { dir: "/project" }, manifest: {} } as Project;
 /** It has ThisWorkbook, Sheet1, Sheet2 and Sheet3. */
 const workbook = { path: join(standard, "targets/xlsm") } as Target;
 
@@ -27,7 +30,13 @@ const graphOf = (...components: Component[]): BuildGraph => ({
 	fromDependencies: { components: new Map(), references: new Map() }
 });
 const report = (graph: BuildGraph, target?: Target, options: CheckOptions = {}) =>
-	reportCodeProblems(project, graph, target, { isMac: false, ...options });
+	reportCodeProblems(project, [], graph, target, { isMac: false, ...options });
+const scripting = {
+	name: "Scripting",
+	guid: "{420B2830-E718-11CF-893D-00A0C9054228}",
+	major: 1,
+	minor: 0
+};
 
 let log: jest.SpyInstance;
 beforeEach(() => {
@@ -75,12 +84,45 @@ test("limits the number of listed problems", async () => {
 test("reports no missing name if something is not known", async () => {
 	// A new workbook has sheets whose name depends on the language of Office
 	await report(graphOf(module("A", ...MISSING)));
-	const graph = graphOf(module("A", ...MISSING));
-	const reference = { guid: "{420B2830-E718-11CF-893D-00A0C9054228}", major: 1, minor: 0 };
-	graph.references.push({ name: "Scripting", ...reference });
-	await report(graph, workbook);
 	await report(graphOf(module("A", ...MISSING)), workbook, { isMac: true });
 	expect(logged()).toEqual([]);
+
+	const graph = graphOf(module("A", ...MISSING));
+	graph.references.push(scripting);
+	await report(graph, workbook);
+	expect(logged()).toEqual([["declarations-missing", expect.stringContaining(": Scripting.\n")]]);
+});
+
+test("uses the declaration files of the project and of its dependencies", async () => {
+	const graph = graphOf(module("A", ...MISSING));
+	graph.references.push(scripting);
+	const path = join(process.cwd(), "parser/vba-check/tests/library/Scripting.d.vba");
+	const manifest = { name: "package", declarations: [{ name: "Scripting", path }] } as Manifest;
+
+	await reportCodeProblems(project, [manifest], graph, workbook, { isMac: false });
+	const own = { ...project, manifest } as Project;
+	await reportCodeProblems(own, [], graph, workbook, { isMac: false });
+	expect(logged().map(([id]) => id)).toEqual(["code-problems", "code-problems"]);
+});
+
+test("shows the mistakes in declaration files, which are not used", async () => {
+	const dir = await mkdtemp(join(tmpdir(), "vbapm-declarations-"));
+	try {
+		const code = [`Attribute Lib_Guid = "${scripting.guid}"`, 'Attribute Lib_Version = "1.0"'];
+		await writeFile(join(dir, "A.d.vba"), [...code, "Sub"].join("\n"));
+		const declarations = ["A", "B"].map(name => ({ name, path: join(dir, `${name}.d.vba`) }));
+		const graph = graphOf(module("A", ...MISSING));
+		graph.references.push(scripting);
+
+		const own = { paths: { dir }, manifest: { declarations } } as Project;
+		await reportCodeProblems(own, [], graph, workbook, { isMac: false });
+		expect(logged()).toHaveLength(1);
+		const [id, message] = logged()[0];
+		expect(id).toBe("declaration-problems");
+		expect(message).toContain("\n\n  B.d.vba: The file cannot be read\n  A.d.vba:3:1: ");
+	} finally {
+		await rm(dir, { recursive: true, force: true });
+	}
 });
 
 test("uses the library of forms only with a form or its reference", async () => {

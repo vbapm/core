@@ -10,22 +10,32 @@ export const EXCEL_LIBRARIES: LibraryName[] = ["VBA", "Excel", "stdole", "Office
 export const FORMS_LIBRARY: LibraryName = "MSForms";
 
 /** A declaration file (`.d.vba`), see docs/design/library-declarations.md. */
-export interface Declarations {
-	guid: string;
+export interface LibraryFile {
 	code: string;
+	/** Nothing for a VBA project. */
+	guid?: string;
+	major: number;
+	minor: number;
 }
 
-const loaded = new Map<LibraryName, Declarations>();
+const loaded = new Map<LibraryName, LibraryFile>();
 
 /** Read a declaration file of vbapm. */
-export function loadDeclarations(name: LibraryName): Declarations {
-	let declarations = loaded.get(name);
-	if (!declarations) {
+export function loadLibrary(name: LibraryName): LibraryFile {
+	let library = loaded.get(name);
+	if (!library) {
 		// In lib/, the folder is copied next to the bundled files
-		const code = readFileSync(new URL(`./libraries/${name}.d.vba`, import.meta.url), "utf8");
-		const guid = /^Attribute Lib_Guid = "(.+)"/m.exec(code)?.[1] ?? "";
-		declarations = { guid, code };
-		loaded.set(name, declarations);
+		const url = new URL(`./libraries/${name}.d.vba`, import.meta.url);
+		library = parseLibrary(readFileSync(url, "utf8"));
+		loaded.set(name, library);
 	}
-	return declarations;
+	return library;
+}
+
+/** Read which library a declaration file is for. The checker reads the rest. */
+export function parseLibrary(code: string): LibraryFile {
+	const attribute = (name: string) =>
+		new RegExp(`^[ \\t]*Attribute[ \\t]+${name}[ \\t]*=[ \\t]*"([^"]*)"`, "im").exec(code)?.[1];
+	const [major = 0, minor = 0] = (attribute("Lib_Version") ?? "").split(".").map(Number);
+	return { code, guid: attribute("Lib_Guid"), major: major || 0, minor: minor || 0 };
 }

@@ -4,8 +4,8 @@ A declaration file describes the public parts of a library, such as the objects 
 code. It is for VBA what a `.d.ts` file is for JavaScript: it lets a tool check code that uses the library
 without the library itself.
 
-This document describes the format. How vbapm will find and use the files is in the
-[plan](../plans/PLAN-library-declarations.md). The reader is `parse_declarations` in
+This document describes the format. The [guide](../guides/declarations.md) explains how to add a file to a
+project, and the [plan](../plans/PLAN-library-declarations.md) has the reasons behind the choices. The reader is `parse_declarations` in
 [`parser/vba-syntax`](../../parser/vba-syntax/src/parser/library.rs).
 
 ## Example

@@ -711,6 +711,15 @@ h = { git = "https://", rev = "abc1234" }
 Scripting = { version = "1.0", guid = "{...}" }
 ```
 
+### [declarations]
+
+The files that describe other libraries for the checks of `vba build`, by library name. They are never added to the built file. See [Library declarations](docs/guides/declarations.md).
+
+```toml
+[declarations]
+Scripting = "declarations/Scripting.d.vba"
+```
+
 ### [dev-src,dependencies,references]
 
 `[dev-src]`, `[dev-dependencies]`, and `[dev-references]` are included during development and are excluded when building with the `--release` flag (i.e. `vba build --release`)

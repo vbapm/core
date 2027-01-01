@@ -1,4 +1,5 @@
 import walk from "walk-sync";
+import { isDeclarationPath } from "../manifest/declaration";
 import {
 	isPowerQueryPath,
 	isPowerQuerySource,
@@ -10,7 +11,7 @@ import { join, relative } from "../utils/path";
 /**
  * List the source files of a manifest section with the entry that applies to
  * each of them. An individual entry takes precedence over a wildcard. Power Query
- * files are left out.
+ * files are left out, and the declaration files that match a wildcard too.
  */
 export function expandManifestSources(sources: Source[], projectDir: string): Map<string, Source> {
 	const paths = new Map<string, Source>();
@@ -30,7 +31,7 @@ export function expandManifestSources(sources: Source[], projectDir: string): Ma
 			: source.path;
 		const matched = walk(projectDir, { globs: [pattern], directories: false });
 		for (const file of matched) {
-			if (isPowerQueryPath(file)) continue;
+			if (isPowerQueryPath(file) || isDeclarationPath(file)) continue;
 
 			const sourcePath = join(projectDir, file);
 			const hasExactEntry = sources.some(

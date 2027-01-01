@@ -42,6 +42,24 @@ test("should ignore Power Query wildcard matches in the VBA build graph", async 
 	}
 });
 
+test("should ignore the declaration files that match a wildcard", async () => {
+	const { project, dependencies } = await setup(empty);
+	const root = await mkdtemp(join(tmpdir(), "vbapm-declarations-build-"));
+
+	try {
+		await mkdir(join(root, "src"), { recursive: true });
+		await writeFile(join(root, "src", "A.bas"), 'Attribute VB_Name = "A"\r\n', "utf8");
+		await writeFile(join(root, "src", "B.d.vba"), 'Attribute VB_Name = "B"\n', "utf8");
+		project.paths.dir = root;
+		project.manifest.src = [{ name: "src", path: "src/**/*" }];
+
+		const graph = await loadFromProject(project, dependencies);
+		expect(graph.components.map(({ name }) => name)).toEqual(["A"]);
+	} finally {
+		await rm(root, { recursive: true, force: true });
+	}
+});
+
 test("loads project Power Queries separately from VBA components", async () => {
 	const { project, dependencies } = await setup(empty);
 	const root = await mkdtemp(join(tmpdir(), "vbapm-power-query-build-"));
