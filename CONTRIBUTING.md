@@ -70,6 +70,26 @@ after refreshing `lib/`. Run `pnpm run build:addins` directly when you need to
 build the add-in independently. The bootstrap refresh workflow uses `--force`
 on CI.
 
+### VBA parser (Rust)
+
+The VBA tokenizer and parser are written in Rust, in `parser/`. vbapm uses them through a WebAssembly module,
+`src/vba/vba_syntax.wasm`, which is committed. You only need Rust to change the parser.
+
+After a change in `parser/`, run the checks from that folder:
+
+```powershell
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked --release
+```
+
+Then rebuild the module from the repository root and commit it with the change:
+
+```powershell
+rustup target add wasm32-unknown-unknown   # only once
+pnpm run build:wasm
+```
+
 ### Test Commands
 
 - **Unit tests:** `pnpm run test`

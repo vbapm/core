@@ -1,0 +1,14 @@
+[package]
+name = "vba-syntax"
+version = "0.0.0"
+description = "Tokenizer and parser for VBA code"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+unicode-ident = "1"
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"

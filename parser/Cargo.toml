@@ -1,0 +1,15 @@
+[workspace]
+members = ["vba-syntax", "vba-syntax-wasm"]
+resolver = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+
+# For WebAssembly. A panic stops the module, and the caller starts a new one
+[profile.wasm]
+inherits = "release"
+panic = "abort"
+# As fast as level 3 in Node, and 15% smaller
+opt-level = "s"
+strip = true
