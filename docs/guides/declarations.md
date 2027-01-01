@@ -32,8 +32,22 @@ vba declare
 To choose the libraries, or to update their files, add their names: `vba declare Scripting ADODB`. They
 must be installed on the computer. Commit the files, so that the checks are the same everywhere.
 
-You can also write a file by hand or get it from someone else. A declaration file describes a library in a language that is close to VBA, and its name ends with
-`.d.vba`. It is listed in `vbaproject.toml` with the name of the library:
+### Why the command needs Windows
+
+The command runs a PowerShell script, [`declare.ps1`](../../run-scripts/declare.ps1). It uses the GUID and
+the version in `[references]` to find the library in the Windows registry, and then reads its type library
+through COM. This is the same description that the Object Browser of the VBA editor shows. Excel is not
+opened, and the code of the library is not run.
+
+The registry and COM only exist on Windows, so the command stops with an error on other systems. The files
+that it writes are plain text, and `vba build` reads them without the script or the library. Another computer
+can use them as they are, such as a CI runner where the library is not installed.
+
+### Write a file by hand
+
+You can also write a file by hand or get it from someone else. A declaration file describes a library in a
+language that is close to VBA, and its name ends with `.d.vba`. It is listed in `vbaproject.toml` with the
+name of the library:
 
 ```toml
 [references]
