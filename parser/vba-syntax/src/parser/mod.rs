@@ -11,6 +11,7 @@ mod block;
 mod declaration;
 mod directive;
 mod expression;
+mod library;
 mod statement;
 
 use std::collections::HashMap;
@@ -32,8 +33,22 @@ pub fn parse(code: &str) -> Result<SyntaxTree, TooLong> {
 /// Reads the code of a module. It accepts any text: what it does not understand is in
 /// [`SyntaxTree::errors`]. The constants decide which branches of `#If` are active.
 pub fn parse_with(code: &str, constants: &Constants) -> Result<SyntaxTree, TooLong> {
+	read(code, constants, false)
+}
+
+/// Reads a declaration file (`.d.vba`), which describes the public parts of a library. Like
+/// [`parse_with`], it accepts any text.
+///
+/// The format is VBA with a few additions, such as `Class`, and without the code of the
+/// procedures. Any word can be a name in it, because libraries have members such as `Select`.
+pub fn parse_declarations(code: &str, constants: &Constants) -> Result<SyntaxTree, TooLong> {
+	read(code, constants, true)
+}
+
+fn read(code: &str, constants: &Constants, is_library: bool) -> Result<SyntaxTree, TooLong> {
 	let mut parser = Parser {
 		code,
+		is_library,
 		lexer: Lexer::new(code)?,
 		line: Vec::new(),
 		at: 0,
@@ -90,6 +105,8 @@ struct Checkpoint {
 
 struct Parser<'a> {
 	code: &'a str,
+	/// Whether the code is a declaration file.
+	is_library: bool,
 	lexer: Lexer<'a>,
 	/// The tokens of the current line. The last one is always a [`TokenKind::Newline`].
 	line: Vec<Word>,
@@ -129,10 +146,10 @@ struct Parser<'a> {
 impl Parser<'_> {
 	fn module(&mut self) {
 		let mut more = self.next_line();
-		while more && self.at_end() {
+		while more && self.kind() == TokenKind::Newline {
 			more = self.next_line();
 		}
-		if more && self.keyword() == Keyword::Version {
+		if more && self.keyword() == Keyword::Version && !self.is_library {
 			more = self.module_header();
 		}
 		while more {

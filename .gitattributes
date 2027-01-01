@@ -15,6 +15,9 @@
 *.[vV][bB][aA]              -text diff
 *.[dD][oO][cC][cC][lL][sS]  -text diff
 
+# Library declarations - Never imported in Excel, so they don't need CRLF line endings (d.vba)
+*.[dD].[vV][bB][aA]         text eol=lf
+
 # VBA extensions - Mark as binary (frx)
 *.[fF][rR][xX]              binary
 

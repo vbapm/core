@@ -52,6 +52,12 @@ pub enum ErrorKind {
 	InsideProcedure,
 	/// A declaration after the first procedure of the module.
 	AfterProcedure,
+	/// A statement that a declaration file cannot have.
+	NotDeclaration,
+	/// A declaration in the wrong part of a declaration file. The text tells where it can be.
+	WrongPlace(&'static str),
+	/// `End Sub` in a declaration file, where procedures only have their first line.
+	ProcedureEnd,
 	/// Too many expressions inside each other.
 	TooDeep,
 }
@@ -78,6 +84,9 @@ impl ErrorKind {
 			ErrorKind::OutsideProcedure => "outside-procedure",
 			ErrorKind::InsideProcedure => "inside-procedure",
 			ErrorKind::AfterProcedure => "after-procedure",
+			ErrorKind::NotDeclaration => "not-declaration",
+			ErrorKind::WrongPlace(_) => "wrong-place",
+			ErrorKind::ProcedureEnd => "procedure-end",
 			ErrorKind::TooDeep => "too-deep",
 		}
 	}
@@ -87,6 +96,7 @@ impl fmt::Display for ErrorKind {
 	fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		let text = match self {
 			ErrorKind::Expected(what) => return write!(formatter, "Expected {what}"),
+			ErrorKind::WrongPlace(place) => return write!(formatter, "This is {place}"),
 			ErrorKind::MissingEnd(block) => {
 				return write!(
 					formatter,
@@ -121,6 +131,8 @@ impl fmt::Display for ErrorKind {
 			ErrorKind::OutsideProcedure => "This is only allowed in a procedure",
 			ErrorKind::InsideProcedure => "This is not allowed in a procedure",
 			ErrorKind::AfterProcedure => "Declarations must be before the first procedure",
+			ErrorKind::NotDeclaration => "Only declarations are allowed in this file",
+			ErrorKind::ProcedureEnd => "A procedure has no body and no `End` in a declaration file",
 			ErrorKind::TooDeep => "Too many expressions inside each other",
 		};
 		formatter.write_str(text)

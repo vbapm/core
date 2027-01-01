@@ -5,12 +5,23 @@ mod common;
 use std::time::{Duration, Instant};
 
 use common::Random;
-use vba_syntax::{BlockKind, NodeKind, SyntaxTree, parse};
+use vba_syntax::{BlockKind, Constants, NodeKind, SyntaxTree, parse, parse_declarations};
 
-/// Panics if a position or a relation in the tree is wrong.
+/// Panics if a position or a relation is wrong in the tree of a module or a declaration file.
+/// Returns the one of the module.
 #[track_caller]
 fn check(code: &str) -> SyntaxTree {
+	check_tree(
+		code,
+		&parse_declarations(code, &Constants::default()).unwrap(),
+	);
 	let tree = parse(code).unwrap();
+	check_tree(code, &tree);
+	tree
+}
+
+#[track_caller]
+fn check_tree(code: &str, tree: &SyntaxTree) {
 	let mut end = 0;
 	for statement in tree.statements() {
 		let node = tree.node(statement.node);
@@ -54,7 +65,6 @@ fn check(code: &str) -> SyntaxTree {
 		assert!(block.parent.is_none_or(|parent| parent.index() < index));
 		assert!(block.end.is_none_or(|end| end > block.start));
 	}
-	tree
 }
 
 const PARTS: &[&str] = &[
@@ -160,6 +170,14 @@ const PARTS: &[&str] = &[
 	"Declare",
 	"Lib",
 	"Event",
+	"Class",
+	"Class C",
+	"End Class",
+	"Module",
+	"Module M",
+	"End Module",
+	"Alias",
+	"Public ReadOnly",
 	"Implements",
 	"Option",
 	"DefInt",
@@ -281,6 +299,9 @@ fn unusual_files_take_linear_time() {
 		"Public ",
 		"Type T\n",
 		"Enum E\n",
+		"Class C\n",
+		"End Class\n",
+		"Class C\nSub A()\n",
 		"Case 1\n",
 		"Select Case a\n",
 		"#If 1 Then\n",

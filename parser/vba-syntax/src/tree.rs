@@ -142,6 +142,10 @@ named_kinds! {
 		While "while",
 		/// `With`
 		With "with",
+		/// `Class`, only in declaration files
+		Class "class",
+		/// `Module`, only in declaration files
+		Module "module",
 	}
 }
 
@@ -173,6 +177,8 @@ impl BlockKind {
 			Do => "Do",
 			While => "While",
 			With => "With",
+			Class => "Class",
+			Module => "Module",
 		}
 	}
 
@@ -191,6 +197,8 @@ impl BlockKind {
 			Do => "Loop",
 			While => "Wend",
 			With => "End With",
+			Class => "End Class",
+			Module => "End Module",
 		}
 	}
 }
@@ -235,6 +243,16 @@ named_kinds! {
 		PropertyLetDeclaration "property-let-declaration",
 		/// The first line of `Property Set`. Children: the name and the parameters.
 		PropertySetDeclaration "property-set-declaration",
+
+		// Only in declaration files
+		/// The first line of `Class`. Child: the name.
+		ClassDeclaration "class-declaration",
+		/// The first line of `Module`. Child: the name.
+		ModuleDeclaration "module-declaration",
+		/// `Alias`, another name of a type. Children: the name and the type.
+		AliasDeclaration "alias-declaration",
+		/// `Public ReadOnly`. Children: the variables.
+		ReadOnlyDeclaration "read-only-declaration",
 
 		// Declarations anywhere
 		/// `Dim`, `Private`, `Public`, `Global` or `Static`. Children: the variables.

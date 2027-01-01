@@ -6,7 +6,7 @@ use crate::tree::{BlockKind, NodeKind};
 
 /// Where a type is written, which decides what is allowed.
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum TypeOf {
+pub(super) enum TypeOf {
 	Variable,
 	Parameter,
 	/// A parameter of `Declare`, which can be `Any`.
@@ -19,7 +19,7 @@ enum TypeOf {
 
 /// What the parameters belong to.
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Parameters {
+pub(super) enum Parameters {
 	Procedure,
 	/// `Property Let` or `Property Set`: the last one is the new value.
 	Property,
@@ -90,6 +90,14 @@ impl Parser<'_> {
 		for _ in 0..modifiers.count {
 			self.bump();
 		}
+		self.procedure_signature(kind)?;
+		// The editor moves it to the start of the line
+		self.eat_word(Keyword::Static);
+		Ok(())
+	}
+
+	/// The first line of a procedure, after its modifiers.
+	pub(super) fn procedure_signature(&mut self, kind: BlockKind) -> Parsed {
 		self.bump();
 		if !matches!(kind, BlockKind::Sub | BlockKind::Function) {
 			self.bump();
@@ -111,8 +119,15 @@ impl Parser<'_> {
 		if returns && !has_suffix && self.keyword() == Keyword::As {
 			self.as_clause(TypeOf::Function)?;
 		}
-		// The editor moves it to the start of the line
-		self.eat_word(Keyword::Static);
+		Ok(())
+	}
+
+	/// The name of something that cannot have the symbol of a type.
+	pub(super) fn name_without_suffix(&mut self) -> Parsed {
+		if self.name()? {
+			self.fail_here(ErrorKind::Unexpected);
+			return Err(super::Failed);
+		}
 		Ok(())
 	}
 
@@ -123,6 +138,7 @@ impl Parser<'_> {
 
 	pub(super) fn name_as(&mut self, kind: NodeKind) -> Parsed<bool> {
 		let is_name = match self.kind() {
+			TokenKind::Name if self.is_library => self.keyword() != Keyword::As,
 			TokenKind::Name => !self.keyword().is_reserved(),
 			TokenKind::BracketedName => true,
 			_ => false,
@@ -134,7 +150,7 @@ impl Parser<'_> {
 		Ok(self.line[self.at.saturating_sub(1)].token.kind == TokenKind::TypeSuffix)
 	}
 
-	fn parameters(&mut self, kind: Parameters) -> Parsed {
+	pub(super) fn parameters(&mut self, kind: Parameters) -> Parsed {
 		let mark = self.open();
 		self.bump();
 		if self.kind() != TokenKind::RightParen {
@@ -179,10 +195,7 @@ impl Parser<'_> {
 			if is_by_value {
 				return self.expected("no array after `ByVal`");
 			}
-			let bounds = self.open();
-			self.bump();
-			self.expect(TokenKind::RightParen, "`)`")?;
-			self.close(NodeKind::ArrayBounds, bounds);
+			self.empty_bounds()?;
 		} else if is_array {
 			return self.expected("`()`");
 		}
@@ -209,8 +222,17 @@ impl Parser<'_> {
 		Ok(is_array)
 	}
 
+	/// `()` after the name of an array.
+	pub(super) fn empty_bounds(&mut self) -> Parsed {
+		let mark = self.open();
+		self.bump();
+		self.expect(TokenKind::RightParen, "`)`")?;
+		self.close(NodeKind::ArrayBounds, mark);
+		Ok(())
+	}
+
 	/// `As` and a type.
-	fn as_clause(&mut self, place: TypeOf) -> Parsed {
+	pub(super) fn as_clause(&mut self, place: TypeOf) -> Parsed {
 		let mark = self.open();
 		self.bump();
 		let keyword = self.keyword();
@@ -219,7 +241,8 @@ impl Parser<'_> {
 			self.close(NodeKind::AsClause, mark);
 			return Ok(());
 		}
-		if keyword == Keyword::Any && place == TypeOf::DeclareParameter {
+		let can_be_any = place == TypeOf::DeclareParameter || self.is_library;
+		if keyword == Keyword::Any && can_be_any {
 			self.leaf(NodeKind::TypeName);
 		} else if place == TypeOf::Constant && !keyword.is_type() {
 			return self.expected("a type of the language, such as `Long`");
@@ -339,8 +362,11 @@ impl Parser<'_> {
 			if !has_suffix && self.keyword() == Keyword::As {
 				self.as_clause(TypeOf::Constant)?;
 			}
-			self.expect(TokenKind::Equal, "`=`")?;
-			self.expression()?;
+			// A library can have constants whose value is not known
+			if !self.is_library || self.kind() == TokenKind::Equal {
+				self.expect(TokenKind::Equal, "`=`")?;
+				self.expression()?;
+			}
 			self.close(NodeKind::Constant, mark);
 			if !self.eat(TokenKind::Comma) {
 				return Ok(());

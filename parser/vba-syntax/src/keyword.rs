@@ -35,8 +35,8 @@ keywords! {
 		UBound Unlock Until Variant Wend While With WithEvents Write Xor
 	}
 	others {
-		Access Alias Append Assert Base Begin BeginProperty Binary Compare Database EndProperty Error
-		Explicit Go Lib Line Mid MidB Module Name Output Property PtrSafe Random Read Step Text
+		Access Alias Append Assert Base Begin BeginProperty Binary Class Compare Database EndProperty Error
+		Explicit Go Lib Line Mid MidB Module Name Output Property PtrSafe Random Read ReadOnly Step Text
 		Version Width
 	}
 }

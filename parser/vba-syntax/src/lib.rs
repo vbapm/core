@@ -17,7 +17,7 @@ mod tree;
 pub use conditional::Constants;
 pub use error::{ErrorKind, SyntaxError};
 pub use lexer::{Lexer, TooLong, tokenize};
-pub use parser::{parse, parse_with};
+pub use parser::{parse, parse_declarations, parse_with};
 pub use token::{Token, TokenKind};
 pub use tree::{
 	Block, BlockId, BlockKind, Branch, BranchId, Node, NodeId, NodeKind, Statement, StatementId,

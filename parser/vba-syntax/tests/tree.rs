@@ -344,3 +344,9 @@ fn module_header() {
 			.ends_with("\r\nEnd")
 	);
 }
+
+#[test]
+fn first_line_is_checked() {
+	let message = "This is only allowed in a procedure".to_owned();
+	assert_eq!(errors("Else"), [(message, "Else")]);
+}

@@ -62,7 +62,11 @@ impl Parser<'_> {
 		let mark = self.open();
 		let mut block = self.block;
 		self.continues = false;
-		let (kind, result) = self.any_statement(&mut block);
+		let (kind, result) = if self.is_library {
+			self.library_statement(&mut block)
+		} else {
+			self.any_statement(&mut block)
+		};
 		self.after_then = self.continues;
 		let is_complete = result.is_ok() && (self.continues || self.at_end());
 		if !is_complete {
@@ -194,11 +198,7 @@ impl Parser<'_> {
 			NodeKind::EventDeclaration => self.event(),
 			NodeKind::TypeDeclaration | NodeKind::EnumDeclaration => {
 				self.bump();
-				if self.name()? {
-					self.fail_here(ErrorKind::Unexpected);
-					return Err(Failed);
-				}
-				Ok(())
+				self.name_without_suffix()
 			}
 			NodeKind::OptionDirective => self.option(),
 			NodeKind::ImplementsDirective => {
@@ -586,18 +586,14 @@ impl Parser<'_> {
 		let mut one = |parser: &mut Self, kind, word| {
 			let id = parser.end_block_of(|open| open == kind, word)?;
 			*block = Some(id);
-			let is_empty = parser.tree.block(id).start.index() + 1 == parser.tree.statements.len();
-			if is_empty && matches!(kind, BlockKind::Type | BlockKind::Enum) {
-				parser.fail_here(ErrorKind::NoMembers);
-			}
 			Ok(())
 		};
 		let result = match keyword {
 			Keyword::If => one(self, BlockKind::If, "End If"),
 			Keyword::With => one(self, BlockKind::With, "End With"),
 			Keyword::Select => one(self, BlockKind::SelectCase, "End Select"),
-			Keyword::Type => one(self, BlockKind::Type, "End Type"),
-			Keyword::Enum => one(self, BlockKind::Enum, "End Enum"),
+			Keyword::Type => self.end_members(BlockKind::Type, "End Type", block),
+			Keyword::Enum => self.end_members(BlockKind::Enum, "End Enum", block),
 			Keyword::Sub | Keyword::Function | Keyword::Property => {
 				*block = self.procedure();
 				match keyword {
@@ -619,6 +615,21 @@ impl Parser<'_> {
 			}
 		};
 		(NodeKind::EndClause, result)
+	}
+
+	/// The end of `Type` or `Enum`, after its words.
+	pub(super) fn end_members(
+		&mut self,
+		kind: BlockKind,
+		word: &'static str,
+		block: &mut Option<BlockId>,
+	) -> Parsed {
+		let id = self.end_block_of(|open| open == kind, word)?;
+		*block = Some(id);
+		if self.tree.block(id).start.index() + 1 == self.tree.statements.len() {
+			self.fail_here(ErrorKind::NoMembers);
+		}
+		Ok(())
 	}
 
 	fn exit(&mut self) -> Parsed {
