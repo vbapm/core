@@ -35,6 +35,7 @@ export interface CheckOptions {
  * @param dependencies - All the dependencies, also the ones that are not in the build, since they can
  *   describe a library.
  * @param target - Target with the workbook that receives the code, or `undefined` for a new one.
+ * @returns Whether all the files could be checked and have no problem.
  */
 export async function reportCodeProblems(
 	project: Project,
@@ -42,7 +43,7 @@ export async function reportCodeProblems(
 	graph: BuildGraph,
 	target: Target | undefined,
 	options: CheckOptions = {}
-): Promise<void> {
+): Promise<boolean> {
 	const { check = checkProject, isMac = process.platform === "darwin" } = options;
 	const start = performance.now();
 	const { components } = graph;
@@ -119,6 +120,7 @@ export async function reportCodeProblems(
 	if (unchecked.length > 0) {
 		warn(Message.CodeUnchecked, "The code of these files could not be checked:", unchecked);
 	}
+	return wrongDeclarations.length + problems.length + unchecked.length === 0;
 }
 
 /** The names of modules ignore case. */

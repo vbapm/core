@@ -4,6 +4,8 @@ export enum Message {
 	BuildProjectLoading = "build-project-loading",
 	BuildTargetBuilding = "build-target-building",
 	BuildLockfileWriting = "build-lockfile-writing",
+	BuildChecking = "build-checking",
+	BuildChecked = "build-checked",
 
 	ExportProjectLoading = "export-project-loading",
 	ExportToStaging = "export-to-staging",

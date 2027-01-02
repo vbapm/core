@@ -8,6 +8,9 @@ WARN: VBA cannot compile the code of these source files:
   src/Report.bas:12:5: `Totl` is not declared
 ```
 
+To only run these checks, without building the workbook, use `vba build --check`. It fails if it finds a
+problem.
+
 To find a name that does not exist, it must know all the names that do. vbapm knows the libraries that
 Excel adds to each project: `VBA`, `Excel`, `stdole` and `Office`, and `MSForms` when the project has a
 form or its reference. It also knows `Word`, `PowerPoint`, `Access` and `DAO`. For any other library in

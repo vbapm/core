@@ -1,5 +1,6 @@
 export { addSource } from "./actions/add-source";
 export { buildProject } from "./actions/build-project";
+export { checkBuild } from "./actions/check-build";
 export { createProject } from "./actions/create-project";
 export { declareLibraries } from "./actions/declare-libraries";
 export { exportProject, exportProject as extractProject } from "./actions/export-project";
