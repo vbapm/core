@@ -83,6 +83,16 @@ describe("freshness metadata", () => {
 		expect(result.reason).toContain("is not the recorded build");
 	});
 
+	test("rejects a parser record without the hash of its output", () => {
+		const output = fixture("output.wasm", "built");
+		const metadata = join(directory, "output.wasm.fresh.json");
+		writeFreshness(metadata, "parser");
+
+		const result = checkFreshness(output, metadata, "parser");
+		expect(result.fresh).toBe(false);
+		expect(result.reason).toContain("invalid freshness record");
+	});
+
 	test("is deterministic regardless of input order", () => {
 		const first = fixture("first.txt", "first");
 		const second = fixture("second.txt", "second");

@@ -167,7 +167,9 @@ function checkFreshness(
 		record.schemaVersion !== SCHEMA_VERSION ||
 		record.algorithm !== ALGORITHM ||
 		typeof record.fingerprint !== "string" ||
-		!Array.isArray(record.inputs)
+		!Array.isArray(record.inputs) ||
+		// The module of the parser is committed, so it can change without its record
+		(scope === "parser" && typeof record.output !== "string")
 	) {
 		return { fresh: false, reason: `invalid freshness record: ${displayPath(metadata)}` };
 	}
