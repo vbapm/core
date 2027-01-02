@@ -19,8 +19,9 @@ clearly which of the two it changes:
 
 ```txt
 vba install https://github.com/owner/dictionary     From GitHub
-vba install dictionary                              From the packages folder
-vba install ../dictionary                           From any other folder
+vba install dictionary                              From the default registry
+vba install --registry=myreg dictionary             From another registry
+vba install ../dictionary                           From a folder
 vba update dictionary
 vba uninstall dictionary
 ```
@@ -33,8 +34,9 @@ The commands for packages are for all of them, including the
 | Question | Decision or suggestion |
 |---|---|
 | How is a package from GitHub written? | With its full URL |
-| Can packages come from a local or network folder? | Yes, from a packages folder or from any path |
-| Where is the packages folder? | In `VBAPM_PACKAGES`, or `.vba/packages` in the user folder by default |
+| What does a name alone mean? | A package of the default registry, as in `vbaproject.toml` |
+| How are other registries added? | In a `[registries]` table. A registry can be online or in a folder |
+| Where are local packages? | In the registry `local`: `VBAPM_PACKAGES`, or `.vba/packages` in the user folder |
 | What is `@owner/package` for? | Reserved for the future registry of vbapm |
 | What happens to the current `vba update`? | It becomes `vba build --vba-only`, in two releases |
 | How does `vba remove` recognize a file? | By its extension, which is required |
@@ -50,31 +52,76 @@ The way a package is written says where it comes from, so the command never gues
 | Written as | Source | In `vbaproject.toml` |
 |---|---|---|
 | `https://github.com/owner/name` | A repository on GitHub | `{ git = "https://github.com/owner/name", tag = "v1.0.0" }` |
-| `dictionary` | The packages folder | `{ version = "^1.0.0", registry = "local" }` |
+| `dictionary` | The default registry | `"^1.0.0"` |
+| `--registry=myreg dictionary` | The registry `myreg` | `{ version = "^1.0.0", registry = "myreg" }` |
 | `./name`, `../name`, `C:\name`, `\\server\share\name` | This folder | `{ path = "../name" }` |
-| `@owner/package` | The registry, later | To decide |
+| `@owner/package` | The future registry of vbapm | To decide |
 | `owner/name` | An error that suggests the full URL or `./owner/name` | |
 
-`vba install @owner/package` gives an error that says that the registry is not available yet, so that the form
+`vba install @owner/package` gives an error that says that this registry is not available yet, so that the form
 cannot get another meaning before then.
 
-### The packages folder
+A package is only searched in one place. If it is not in the default registry but it is in `local`, the error
+suggests `--registry=local`. The command never changes the source by itself, since another registry could have a
+different package with the same name.
 
-A person or a team can keep its packages in one folder, on the computer or on a network drive. Its address is in
-the environment variable `VBAPM_PACKAGES`. Without it, the folder is `.vba/packages` in the user folder, such as
-`C:\Users\<User>\.vba\packages`.
+### Registries
+
+`[registries]` in `vbaproject.toml` gives the address of each registry by name:
+
+```toml
+[registries]
+myreg = 'G:\Common\VBA\packages'
+team = '\\server\share\vba-packages'
+vendor = './packages'
+online = { index = "https://github.com/owner/registry", packages = "https://packages.example.com" }
+```
+
+Three entries always exist, and the table can replace them:
+
+| Name | Without an entry in the table |
+|---|---|
+| `vba-blocks` | The index `https://github.com/vba-blocks/registry` and the packages `https://packages.vba-blocks.com` |
+| `default` | `"vba-blocks"`, until vbapm has its own registry |
+| `local` | The folder in the environment variable `VBAPM_PACKAGES`, or `~/.vba/packages` |
+
+**`default`** is the name of another registry, or an address. The lockfile has the name of the registry that was
+used, such as `vba-blocks`, so that a change of the default is noticed.
+
+**Online registries** need two addresses today: a Git repository with the list of the versions, and the place of the
+downloads. An `https` address alone is an error that explains this. It can be accepted once a registry has both at
+the same address.
+
+**Folders** can be written in these ways:
+
+| Written as | Meaning |
+|---|---|
+| `'G:\Common\VBA\packages'` | A path. Single quotes are easier, since `\` must be doubled in double quotes |
+| `'file:///G:\Common\VBA\packages'` | The same. Only the prefix is removed, so `%20` is not read as a space |
+| `'\\server\share\packages'` or `'file://server/share/packages'` | A network folder |
+| `'./packages'` | Relative to the folder of `vbaproject.toml` |
+| `'~/.vba/packages'` | In the user folder, on all systems |
+| `'%USERPROFILE%\.vba\packages'` | With an environment variable. If it is not defined, it is an error |
+
+An environment variable lets each computer have its own address, such as `myreg = '%TEAM_PACKAGES%'`. The lockfile
+only has the name of the registry, never its address.
+
+Only the `[registries]` of the project are used. Those of its dependencies are ignored, so a package cannot change
+where the others come from. If a dependency needs a registry that the project does not have, the error gives its name.
+
+The names have letters, numbers, `-` and `_`. An unknown name is an error that lists the registries of the project.
+
+### Registries in a folder
+
+A person or a team can keep its packages in a folder, on the computer or on a network drive:
 
 ```txt
-VBAPM_PACKAGES=\\server\share\vba-packages
-
-\\server\share\vba-packages
+G:\Common\VBA\packages
   dictionary/vbaproject.toml              One version
   json/1.0.0/vbaproject.toml              Several versions
   json/1.1.0/vbaproject.toml
 ```
 
-- **The address is never in the project.** `vbaproject.toml` and `vbaproject.lock` only have the name `local`, so
-  each computer can have the folder in another place. With a `path`, everyone needs the same one.
 - **The version comes from the manifest** of the package. If it is not the name of its folder, or if the package
   has another name, the command gives an error.
 - **If `dictionary/vbaproject.toml` exists,** the folders next to it are not read as versions.
@@ -82,17 +129,19 @@ VBAPM_PACKAGES=\\server\share\vba-packages
 - **The lockfile keeps the version.** If it is no longer in the folder, the build stops and suggests
   `vba update dictionary`.
 - **If the folder cannot be read,** such as a network drive that is not connected, the error shows its address and
-  says if it comes from `VBAPM_PACKAGES`. vbapm does not use the default folder instead, since it could have
-  another package with the same name.
-- **A relative address** in `VBAPM_PACKAGES` is an error, since its meaning would depend on the current folder.
+  where it comes from. vbapm does not use another registry instead.
 
 ```txt
-Package "dictionary" not found in \\server\share\vba-packages (from VBAPM_PACKAGES).
-
-To install a package from GitHub, use its full URL.
+Package "dictionary" not found in the registry "local" (\\server\share\vba-packages, from VBAPM_PACKAGES).
 ```
 
 Packages are added to the folder by copying them. A command to publish them there could come later.
+
+### Cache of online registries
+
+The cache uses only the name of the registry. Two projects can use the name `myreg` for different addresses, and the
+second one would get the packages of the first. For all the registries except `vba-blocks`, the names of the folders
+in the cache need a part that depends on the address.
 
 ### Other folders
 
@@ -106,8 +155,8 @@ project folder, such as `C:/work/app/C:/shared/dictionary`. Three places need a 
 | `formatDependencies` | Writes an absolute path as a relative one |
 
 `vba install` keeps the path as the user wrote it, but relative to the project when the command runs in another
-folder. If it is absolute, a message says that it must exist on every computer, and suggests the packages folder.
-Paths are written with `/`, such as `//server/share/dictionary`, since `\` must be doubled in TOML.
+folder. If it is absolute, a message says that it must exist on every computer, and suggests a registry in a
+folder. Paths are written with `/`, such as `//server/share/dictionary`, since `\` must be doubled in double quotes.
 
 `PathSource` also has a missing `await`, so a folder that does not exist gives the error of a missing manifest.
 
@@ -182,6 +231,7 @@ Usage: vba install [package] [options]
 
 Options:
   --dev               Add to [dev-dependencies] instead of [dependencies]
+  --registry=NAME     Use a registry of the project instead of the default one
 
 Options for a package from GitHub:
   --tag=TAG           Use a tag
@@ -192,13 +242,13 @@ Options for a package from GitHub:
 
 The URL of a repository can end with `.git`. The address of a folder or a branch, with `/tree/`, gives an error
 that suggests `--branch` and `--directory`. The options for GitHub have the names of the keys in the manifest, and
-give an error with any other package.
+give an error with any other package. So does `--registry` with a URL or a path.
 
 ### With a package
 
 1. **Choose the version.** On GitHub, without an option, use the newest tag that is a version, such as `v1.2.0`.
-   Skip pre-releases such as `v2.0.0-beta`. If there is no such tag, use the default branch and say so. In the
-   packages folder, use the newest version that is not a pre-release. For a path, there is nothing to choose.
+   Skip pre-releases such as `v2.0.0-beta`. If there is no such tag, use the default branch and say so. In a
+   registry, use the newest version that is not a pre-release. For a path, there is nothing to choose.
 2. **Read the manifest of the package,** after downloading the repository at this commit for GitHub. Its name is
    the name of the dependency, so the user does not write it.
 3. **Check the project:**
@@ -227,8 +277,8 @@ Choose one of its packages with --directory:
 ### Without a package
 
 `vba install` downloads the dependencies of the project and writes the lockfile if it is missing or out of
-date. This prepares a project to work offline, and is useful on a server without Excel. Packages from a network
-folder are not copied, so they still need the network.
+date. This prepares a project to work offline, and is useful on a server without Excel. Packages from a registry
+in a network folder are not copied, so they still need the network.
 
 ## `vba uninstall`
 
@@ -259,7 +309,7 @@ dependency:
 
 | In the manifest | `vba update` | `vba update --latest` |
 |---|---|---|
-| `version = "^1.0.0"`, also with `registry = "local"` | Newest version that matches | Newest version, and change the range |
+| `version = "^1.0.0"`, also with `registry` | Newest version that matches | Newest version, and change the range |
 | `branch`, or only `git` | Newest commit of the branch | The same |
 | `tag = "v1.0.0"` | Commit of this tag, in case it was moved | Newest version tag, and change `tag` |
 | `tag = "stable"` | Commit of this tag | The same, since it is not a version |
@@ -289,18 +339,21 @@ json         1.0.1, no change
 | `src/actions/update-dependencies.ts` | New |
 | `src/actions/remove-source.ts` | New |
 | `src/actions/add-source.ts` | Refuse a URL, `@owner/package` and the folder of a package |
-| `src/sources/local-source.ts` | New. Lists the versions in the packages folder |
-| `src/env.ts`, `src/config.ts` | Read `VBAPM_PACKAGES` and add the source `local`. `env.packages` is already the cache of the registry, so this folder needs another name |
+| `src/manifest/registries.ts` | New. Reads and checks `[registries]` |
+| `src/sources/folder-source.ts` | New. Lists the versions of a registry in a folder |
+| `src/sources/registry-source.ts` | Names in the cache that depend on the address |
+| `src/config.ts`, `src/project.ts` | Add the registries of the project to those of `loadConfig`. This function already reads a `registry` table from the configuration of the user, which stays as it is |
+| `src/env.ts` | Read `VBAPM_PACKAGES`. `env.packages` is already the cache of the registries, so it needs another name |
 | `src/manifest/dependency.ts`, `src/lockfile/index.ts` | Absolute paths, see above |
 | `src/sources/path-source.ts` | The missing `await` |
-| `src/lockfile/is-lockfile-valid.ts` | Compare `registry` too. A dependency that moves to `local` with the same version keeps the old package |
+| `src/lockfile/is-lockfile-valid.ts` | Compare `registry` too. A dependency that moves to another registry with the same version keeps the old package |
 | `src/actions/update-project.ts` | No change, `vba build --vba-only` uses it |
 | `src/bin/vbapm-update.ts` | Update packages, and the error for the old use |
 | `src/bin/vbapm-install.ts`, `src/bin/vbapm-uninstall.ts`, `src/bin/vbapm-remove.ts`, `src/bin/vbapm.ts` | New commands and the help |
 | `src/bin/parse-args.ts` | Declare `--dev`, `--latest` and `--dry-run` as boolean. Otherwise `vba update --latest dictionary` reads the name as the value of `--latest` |
 | `src/project.ts` | Let `loadProject` receive a changed manifest and the names to update. These are resolved again even if the lockfile is valid |
 | `src/resolve` | Keep the locked versions of the other packages, see below |
-| `src/sources/git-source.ts` | Read a package without knowing its name, list the packages of a repository, and refuse a package that depends on `local` |
+| `src/sources/git-source.ts` | Read a package without knowing its name, list the packages of a repository, and refuse a package that depends on a registry in a folder by its name |
 | `src/utils/git.ts` | List the tags of a repository, with `listServerRefs` as in `findCommit` |
 | `src/actions/build-project.ts` | Move the part that writes the lockfile to a function that the commands share |
 | `tests/update.e2e.ts`, `tests/power-query.e2e.ts` | Use `build --vba-only` |
@@ -329,9 +382,9 @@ and not become `rev`.
   installation scripts.
 - The code of a package runs when the user runs it in the workbook. `vba install` shows the repository and the
   commit, so that they can be reviewed first.
-- A package from GitHub cannot depend on a package of `local`, as it cannot have `path` dependencies. Otherwise it
-  could use code that is on the computer.
-- Everyone who can write in a shared packages folder can change the code of the projects that use it. The lockfile
+- A package from GitHub cannot name a registry that is in a folder, such as `local`, as it cannot have `path`
+  dependencies. Otherwise it could use code that is on the computer.
+- Everyone who can write in a shared folder can change the code of the projects that use it. The lockfile
   has the version but not the content, so a change without a new version is not noticed.
 - The checks of `GitSource` also apply: paths in the archive, links and files outside the repository.
 
@@ -339,8 +392,9 @@ and not become `rev`.
 
 1. **Keep the locked versions** of registry packages in the resolver.
 2. **Absolute paths and network addresses** in `path`. This is a bug fix, and useful without the commands.
-3. **The packages folder,** as the source `local`. It can already be used by editing `vbaproject.toml`.
-4. **`vba install <package>`** for the three sources, and the error of `vba add`.
+3. **`[registries]`** with `local` and the other folders. They can already be used by editing `vbaproject.toml`. Online
+   registries can come later, with the change of the cache.
+4. **`vba install <package>`** for registries, folders and GitHub, and the error of `vba add`.
 5. **`vba update <names>`** with `--dry-run`, and the error for the old use.
 6. **`vba uninstall` and `vba remove`.**
 7. **`vba install`** without a package.
@@ -364,12 +418,15 @@ step updates the README and the changelog.
 - `vba update` without a name, and with each of the old options, gives the error and changes no file
 - A `path` that is relative, absolute, on another drive and on the network, in the manifest and after the lockfile is
   read again
-- The packages folder: from `VBAPM_PACKAGES`, by default, missing, relative, with one and several versions, and with
-  a wrong name or version
-- `vbaproject.toml` and `vbaproject.lock` never have the address of the packages folder
-- The same project with the packages folder in another place, without a change of the lockfile
-- A dependency that moves between `local` and another registry with the same version
+- `[registries]`: each way to write a folder, an unknown name, an undefined variable and an `https` address alone
+- `default` and `local` with and without an entry in the table, and `local` with and without `VBAPM_PACKAGES`
+- A registry in a folder: missing, with one and several versions, and with a wrong name or version
+- `vbaproject.lock` never has the address of a folder. Another address does not change the lockfile
+- A dependency that moves to another registry with the same version, and a change of `default`
+- The `[registries]` of a dependency are ignored
 - A package from GitHub that depends on `local` is refused
+- Two online registries with the same name and different addresses do not share the cache
+- `vba install dictionary` when only `local` has it gives the error that suggests `--registry=local`
 - `vba update --latest dictionary` and `vba install --dev <url>` read the name and the URL
 - `vba add` with a URL, `@owner/package` or the folder of a package gives the error and creates no file
 - `vba install` with `owner/name`, `@owner/package` and an address with `/tree/`
@@ -379,17 +436,16 @@ step updates the README and the changelog.
 
 ## Open questions
 
-1. Should the registry packages of today be accepted by `vba install`? They have no `@`, such as `dictionary`, so
-   they would look like a package of the packages folder. Suggestion: no, wait for the
-   [registry migration](../design/registry_migration.md) and `@owner/package`. They can still be added by editing
-   `vbaproject.toml`.
+1. Should `default` change once vbapm has its own registry? `dictionary = "^1"` in an existing project would then
+   come from another place. Suggestion: no. The new registry has the names with `@owner/`, and the names without it
+   stay on `vba-blocks`. See the [registry migration](../design/registry_migration.md).
 2. Should a package from GitHub be allowed to have a name that starts with `@` in its manifest? It could be
    confused with a package of the registry. Suggestion: no, refuse it when it is installed.
 3. Should `vba remove` have an option to also delete the file? Suggestion: later, if people ask for it.
-4. Should `VBAPM_PACKAGES` accept several folders, such as one for the person and one for the team? Suggestion: later.
-   The order would decide which package is used when both have it.
-5. Should the lockfile have a checksum of the packages in the folder? It would show that the files changed without a
-   new version, but every change during development would need `vba update`. Suggestion: later, and only for packages
+4. Should `[registries]` also be accepted in a file for the user, for all the projects? A project that uses it would
+   not build on another computer. Suggestion: later, since `local` and environment variables cover the main cases.
+5. Should the lockfile have a checksum of the packages of a registry in a folder? It would show that the files
+   changed without a new version, but every change during development would need `vba update`. Suggestion: later, and only for packages
    with a folder for each version.
-6. Should `vba install dictionary@1.0.0` choose a version in the packages folder? Suggestion: later, together with the
-   registry.
+6. Should `vba install dictionary@1.0.0` choose a version? Suggestion: yes, but after the first version of the
+   command.
