@@ -46,6 +46,10 @@ Public Function ImportGraph(Graph As Variant) As String
     Dim ActiveEndLine As Long, ActiveEndCol As Long
     CaptureActiveCodePane Document.VBProject, ActiveComponentName, ActiveStartLine, ActiveStartCol, ActiveEndLine, ActiveEndCol
 
+    If Values.Exists("workbookCodeName") Then
+        RestoreWorkbookCodeName Document, CStr(Values("workbookCodeName")), Values("src")
+    End If
+
     Dim Src As Dictionary
     For Each Src In Values("src")
         Output.Messages.Add "src: " & Src("name") & ", " & Src("path")
@@ -110,6 +114,52 @@ ErrorHandling:
 
     Output.Errors.Add Err.Number & ": " & Err.Description
     ImportGraph = Output.Result
+End Function
+
+''
+' Restore the code name that the target declares for the workbook.
+'
+' Excel ignores the workbook's declared code name when it creates the VBA project
+' of a target, and gives the workbook module its default name instead.
+' Without this, the source of the workbook module would be added as a class module.
+''
+Private Sub RestoreWorkbookCodeName(Document As Object, CodeName As String, Sources As Collection)
+    ' The code name is only in sync with the VBA project once its components are loaded
+    Dim ComponentCount As Long
+    ComponentCount = Document.VBProject.VBComponents.Count
+
+    Dim CurrentName As String
+    CurrentName = Document.CodeName
+    If CodeName = "" Or CurrentName = "" Or CurrentName = CodeName Then Exit Sub
+
+    Dim DeclaredType As String
+    DeclaredType = GetSourceType(Sources, CodeName)
+
+    ' A standard module or a form can't be the workbook module, and needs the name for itself
+    If DeclaredType = "module" Or DeclaredType = "form" Then Exit Sub
+
+    ' Keep the current name if that's the one the sources use for the workbook module
+    If DeclaredType = "" Then
+        Select Case GetSourceType(Sources, CurrentName)
+        Case "class", "object"
+            Exit Sub
+        End Select
+    End If
+
+    ' Setting VBComponent.Name instead would not update the workbook's code name,
+    ' which leaves a second workbook module in the saved file
+    Document.VBProject.VBComponents(CurrentName).Properties("_CodeName").Value = CodeName
+End Sub
+
+' Get the type of the source with the given name, or an empty string if there is none
+Private Function GetSourceType(Sources As Collection, Name As String) As String
+    Dim Source As Dictionary
+    For Each Source In Sources
+        If StrComp(Source("name"), Name, vbTextCompare) = 0 Then
+            GetSourceType = Source("type")
+            Exit Function
+        End If
+    Next Source
 End Function
 
 Private Function NormalizeQueryFormula(ByVal Formula As String) As String

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - A package that cannot be found or downloaded now shows the reason instead of "Unable to resolve dependency graph". ([#197])
+- `vba build` now builds a workbook module with a custom code name (e.g. `MyProjectWB`) into the workbook's document module instead of a class module, so that its event handlers run. ([#169](https://github.com/vbapm/core/issues/169))
 - `vba extract` and `vba init --from` now record the VBA project name of the workbook as `codename` in `vbaproject.toml`, so the next `vba build` no longer resets it to `VBAProject`. ([#170](https://github.com/vbapm/core/issues/170))
 
 ## [0.12.0] - 2026-12-30
