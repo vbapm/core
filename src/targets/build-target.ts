@@ -2,6 +2,7 @@ import dedent from "@timhall/dedent";
 import { createDocument, importGraph } from "../addin";
 import { loadFromProject, stageBuildGraph } from "../build";
 import { Codepage, resolveDeclaredCodepage } from "../build/encoding-sniffer";
+import { readWorkbookCodeName } from "../build/read-document-modules";
 import { reportCodeProblems } from "../build/report-code-problems";
 import { CliError, ErrorCode } from "../errors";
 import { Target } from "../manifest/target";
@@ -74,7 +75,9 @@ export async function buildTarget(target: Target, info: ProjectInfo, options: Bu
 		throw new CliError(ErrorCode.TargetIsOpen, targetIsOpen(target, file));
 	}
 
-	await importTarget(target, info, staged, options);
+	const workbookCodeName = info.blankTarget ? undefined : await readWorkbookCodeName(target);
+
+	await importTarget(target, info, staged, { ...options, workbookCodeName });
 
 	// Backup and move from staging to build directory
 	try {
@@ -131,7 +134,7 @@ export async function importTarget(
 	target: Target,
 	info: ProjectInfo,
 	file: string,
-	options: BuildOptions = {}
+	options: BuildOptions & { workbookCodeName?: string } = {}
 ) {
 	const { project, dependencies } = info;
 
