@@ -75,7 +75,7 @@ source = "git+https://github.com/vbapm/declarations#tag=v1.0.0&rev=<commit>&dire
 - **No `path` dependencies inside a `git` package.** They would have to stay in the repository. They give an
   error.
 - **Updates.** There is no command to move to the newest commit of a branch. Deleting `vbaproject.lock` does it
-  for all the dependencies. See the [plan for the commands](PLAN-install-upgrade.md).
+  for all the dependencies. See the [plan for the commands](PLAN-package-commands.md).
 - **Two addresses for the same name.** The one in the project is used, without a message.
 - **Conflicts.** When the newest versions of the registry packages do not work together, the second solver
   refuses packages that have `git` or `path` dependencies.
@@ -216,6 +216,6 @@ is not reported. Files for Mac could be added to the repository later.
 
 1. Should private repositories work, with a token such as `GITHUB_TOKEN`? Suggestion: later, since the files
    for the declarations are public.
-2. Should there be a command to add any package, such as `vba install <repository>`? `vba add` only adds source
+2. Should there be a command to add any package, such as `vba install <url>`? `vba add` only adds source
    files. Suggestion: yes, after step 2, since it is useful for all packages. See the
-   [plan for the commands](PLAN-install-upgrade.md).
+   [plan for the commands](PLAN-package-commands.md).
