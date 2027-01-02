@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256",
-  "fingerprint": "sha256-3aae58c6f329ff0d7018290c6c107d22eb59ffc80b32ef1d91209b54a91fdd4a",
+  "fingerprint": "sha256-3bde89f830be3346a11b67c3b8cdd29fc950000a78100bdcb12e9ffd4520ac8e",
   "inputs": [
     "addins/src/Build.bas",
     "addins/src/DebugLog.bas",

@@ -105,6 +105,37 @@ describe("workbook with a custom code name", () => {
 		});
 	});
 
+	test("keeps the default name when a standard module uses the declared one", async () => {
+		await setup(withDrawing, "workbook-codename-module", async cwd => {
+			await renameWorkbook(cwd, "ThisWorkbook");
+			await declareCodeName(cwd, "MyProjectWB");
+			await writeFile(
+				join(cwd, "src", "MyProjectWB.bas"),
+				'Attribute VB_Name = "MyProjectWB"\r\nPublic Sub Unrelated()\r\nEnd Sub\r\n'
+			);
+			const manifest = join(cwd, "vbaproject.toml");
+			await writeFile(
+				manifest,
+				(await readFile(manifest, "utf8")).replace(
+					'Probe = "src/Probe.bas"',
+					'Probe = "src/Probe.bas"\nMyProjectWB = "src/MyProjectWB.bas"'
+				)
+			);
+			await execute(cwd, "build");
+
+			const result = await run("excel", join(cwd, "build", "with-drawing.xlsm"), "Probe.Inspect");
+
+			const [components, handled] = result.messages;
+			expect(components.split(";").filter(Boolean).sort()).toEqual([
+				"MyProjectWB:1",
+				"Probe:1",
+				"Sheet1:100",
+				"ThisWorkbook:100"
+			]);
+			expect(handled).toBe("handled:True");
+		});
+	});
+
 	test("keeps the workbook module through a build and extract round-trip", async () => {
 		await setup(withDrawing, "workbook-codename-extract", async cwd => {
 			await renameWorkbook(cwd, "MyProjectWB");

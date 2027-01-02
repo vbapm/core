@@ -132,19 +132,31 @@ Private Sub RestoreWorkbookCodeName(Document As Object, CodeName As String, Sour
     CurrentName = Document.CodeName
     If CodeName = "" Or CurrentName = "" Or CurrentName = CodeName Then Exit Sub
 
+    Dim DeclaredType As String
+    DeclaredType = GetSourceType(Sources, CodeName)
+
+    ' A standard module or a form can't be the workbook module, and needs the name for itself
+    If DeclaredType = "module" Or DeclaredType = "form" Then Exit Sub
+
     ' Keep the current name if that's the one the sources use for the workbook module
-    If HasSource(Sources, CurrentName) And Not HasSource(Sources, CodeName) Then Exit Sub
+    If DeclaredType = "" Then
+        Select Case GetSourceType(Sources, CurrentName)
+        Case "class", "object"
+            Exit Sub
+        End Select
+    End If
 
     ' Setting VBComponent.Name instead would not update the workbook's code name,
     ' which leaves a second workbook module in the saved file
     Document.VBProject.VBComponents(CurrentName).Properties("_CodeName").Value = CodeName
 End Sub
 
-Private Function HasSource(Sources As Collection, Name As String) As Boolean
+' Get the type of the source with the given name, or an empty string if there is none
+Private Function GetSourceType(Sources As Collection, Name As String) As String
     Dim Source As Dictionary
     For Each Source In Sources
         If StrComp(Source("name"), Name, vbTextCompare) = 0 Then
-            HasSource = True
+            GetSourceType = Source("type")
             Exit Function
         End If
     Next Source
