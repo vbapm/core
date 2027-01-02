@@ -195,11 +195,14 @@ Scripting = "Scripting.d.vba"
 ```toml
 # vbaproject.toml of the project
 [dev-dependencies]
-scripting-declarations = "^1"
+scripting-declarations = { path = "../scripting-declarations" }
 ```
 
-This reuses what exists for dependencies: versions, `path` and `git`, the lockfile and the downloads. A
-package can also provide the declarations of a library that its own code references, so its users have
+This reuses what exists for dependencies. Only `path` can be used for now: `git` dependencies are not
+implemented, and vbapm has no registry of its own yet. See the [plan](PLAN-shared-declarations.md) to share
+the files of common libraries without a package.
+
+A package can also provide the declarations of a library that its own code references, so its users have
 nothing to add.
 
 **Declarations never end up in the workbook.** They only inform the checks, so the built file is the same
@@ -256,7 +259,8 @@ All the steps are in the pull request of the syntax warnings,
    - Undeclared names are only reported if all the modules of the workbook are known. The names of the
      sheets come from the files of the target, and a new workbook (`--target` without a target in the
      manifest) has none.
-   - On a Mac, the libraries are not used, since the files come from Excel for Windows.
+   - On a Mac, the files of Excel for Windows are used too, with the functions that only exist on a Mac.
+     What is missing in Excel for Mac is not reported. Separate files for Mac can be added later.
 5. **Manifest.** Add `[declarations]`, in projects and packages. Done, see the
    [guide](../guides/declarations.md).
 6. **Generator.** A command such as `vba declare ADODB` writes the file of a referenced library that is
