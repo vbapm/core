@@ -17,9 +17,8 @@ export async function readDocumentModules(target: Target): Promise<string[] | un
 	// The modules of an existing VBA project are not known
 	if (await pathExists(join(folder, "vbaProject.bin"))) return;
 
-	const workbook = join(folder, "workbook.xml");
-	if (!(await pathExists(workbook))) return;
-	const names = [await readCodeName(workbook, "workbookPr")];
+	if (!(await pathExists(join(folder, "workbook.xml")))) return;
+	const names = [await readWorkbookCodeName(target)];
 
 	for (const name of SHEET_FOLDERS) {
 		const sheets = join(folder, name);
@@ -29,6 +28,13 @@ export async function readDocumentModules(target: Target): Promise<string[] | un
 		}
 	}
 	return names.every(name => name !== undefined) ? names : undefined;
+}
+
+/** The name that a target declares for the module of its workbook. */
+export async function readWorkbookCodeName(target: Target): Promise<string | undefined> {
+	const workbook = join(target.path, "xl", "workbook.xml");
+	if (!(await pathExists(workbook))) return;
+	return readCodeName(workbook, "workbookPr");
 }
 
 async function readCodeName(path: string, element: string): Promise<string | undefined> {

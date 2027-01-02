@@ -19,6 +19,8 @@ export interface AddinOptions {
 	background?: boolean;
 	metadataOnly?: boolean;
 	keepOpen?: boolean;
+	/** Code name that the target declares for the workbook. */
+	workbookCodeName?: string;
 }
 
 export const extensions: { [application: string]: string[] } = {
@@ -75,7 +77,8 @@ export async function importGraph(
 				name,
 				src: components,
 				references: resolvedReferences,
-				powerQueries
+				powerQueries,
+				workbookCodeName: options.workbookCodeName
 			})
 		],
 		{ keepOpen: options.open, background: options.background }
