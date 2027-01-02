@@ -63,3 +63,59 @@ describe("exportTarget source encoding", () => {
 		expect((await readFile(join(root, "src", "C.bas"))).toString()).toContain("' é new");
 	});
 });
+
+describe("exportTarget codename", () => {
+	let root: string;
+	beforeEach(() => {
+		root = mkdtempSync(join(tmpdir(), "vbapm-export-codename-"));
+	});
+	afterEach(() => {
+		reset();
+		rmSync(root, { recursive: true, force: true });
+	});
+
+	const section = '[project]\nname = "x"\ntarget = "xlsm"\n';
+
+	async function extract(manifest: string, name: string): Promise<string> {
+		const staging = join(root, "staging");
+		mkdirSync(staging);
+		writeFileSync(
+			join(root, "vbaproject.toml"),
+			`${manifest}\n[source]\nencoding = "utf-8"\n\n[source.files]\nModules = "src/*.bas"\n`
+		);
+		writeFileSync(join(staging, "project.json"), JSON.stringify({ name, references: [] }));
+
+		const { project, dependencies } = await setup(root);
+		await exportTarget(project.manifest.target!, { project, dependencies }, staging, {
+			vbaOnly: true
+		});
+		return (await readFile(join(root, "vbaproject.toml"))).toString();
+	}
+
+	test("records the VBA project name", async () => {
+		const toml = await extract(section, "MyProject");
+		expect(toml).toContain(`${section}codename = "MyProject"\n`);
+	});
+
+	test("updates the codename when the VBA project was renamed", async () => {
+		const toml = await extract(`${section}codename = "OldName"\n`, "NewName");
+		expect(toml).toContain(`${section}codename = "NewName"\n`);
+	});
+
+	test("does not record the default name", async () => {
+		expect(await extract(section, "VBAProject")).not.toContain("codename");
+	});
+
+	test("keeps a declared codename when the workbook has the default name", async () => {
+		const toml = await extract(`${section}codename = "MyProject"\n`, "VBAProject");
+		expect(toml).toContain('codename = "MyProject"');
+	});
+
+	test("does not add a codename to packages", async () => {
+		const toml = await extract(
+			'[package]\nname = "x"\nversion = "1.0.0"\nauthors = ["A"]\ntarget = "xlsm"\n',
+			"MyProject"
+		);
+		expect(toml).not.toContain("codename");
+	});
+});

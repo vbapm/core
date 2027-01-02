@@ -76,7 +76,12 @@ export async function exportTarget(
 
 		// Without a declared encoding, the files written below could end up in a
 		// different encoding than the existing ones
-		if (await declareSourceEncodings(project, transformed_build_graph.components)) {
+		const encodingsChanged = await declareSourceEncodings(
+			project,
+			transformed_build_graph.components
+		);
+		const codenameChanged = updateCodename(project, exported_build_graph.name);
+		if (encodingsChanged || codenameChanged) {
 			await writeManifest(project.manifest, project.paths.dir);
 		}
 
@@ -117,6 +122,23 @@ export async function exportTarget(
 
 	// Finally, cleanup staging
 	await remove(staging);
+}
+
+/**
+ * Record the VBA project name of the workbook, so that the next build keeps it.
+ *
+ * A default name doesn't replace a declared codename, since the workbook may
+ * have been built before the codename was added to the manifest.
+ *
+ * @returns Whether the manifest was changed.
+ */
+function updateCodename(project: Project, name: string | undefined): boolean {
+	const { manifest } = project;
+	if (manifest.type !== "project" || !name || name === "VBAProject") return false;
+	if (manifest.codename === name) return false;
+
+	manifest.codename = name;
+	return true;
 }
 
 async function readWorksheetCodeNames(staging: string): Promise<Map<string, string>> {
