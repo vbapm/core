@@ -44,6 +44,9 @@ jobs:
           CI: true
       - name: Check config templates sync
         run: pnpm run check:config-templates
+      # It does not need Rust
+      - name: Check that the parser module is up to date
+        run: pnpm run build:wasm:check
       - name: Format Check
         run: pnpm run format:check
       - name: Lint Check

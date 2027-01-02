@@ -8,6 +8,19 @@ const ALGORITHM = "sha256";
 
 const INPUT_ROOTS = ["addins", "scripts/bootstrap", "lib"];
 const ADDIN_INPUT_ROOTS = ["addins"];
+/** What the WebAssembly module is built from, without the tests and the examples. */
+const PARSER_INPUT_ROOTS = ["vba-check", "vba-syntax", "vba-syntax-wasm"].map(
+	crate => `parser/${crate}/src`
+);
+const PARSER_EXTRA_INPUTS = [
+	"parser/Cargo.lock",
+	"parser/Cargo.toml",
+	"parser/build-wasm.mjs",
+	"parser/rust-toolchain.toml",
+	"parser/vba-check/Cargo.toml",
+	"parser/vba-syntax/Cargo.toml",
+	"parser/vba-syntax-wasm/Cargo.toml"
+];
 const EXTRA_INPUTS = ["package.json", "pnpm-lock.yaml", "rolldown.config.mjs"];
 const SCRIPT_INPUTS = [
 	"scripts/build-addins.js",
@@ -19,7 +32,7 @@ const SCRIPT_INPUTS = [
 ];
 const REQUIRED_LIB_OUTPUTS = ["lib/vbapm.js", "lib/index.js"];
 const EXCLUDED_ROOTS = ["addins/build", "scripts/bootstrap/build"];
-type FingerprintScope = "all" | "addin";
+type FingerprintScope = "all" | "addin" | "parser";
 
 function normalizeRepoPath(file: string): string {
 	return relative(ROOT, resolve(file)).replace(/\\/g, "/");
@@ -55,10 +68,12 @@ function walk(dir: string, files: string[] = []): string[] {
 
 function getFingerprintInputs(scope: FingerprintScope = "all"): string[] {
 	const paths: string[] = [];
-	const inputRoots = scope === "addin" ? ADDIN_INPUT_ROOTS : INPUT_ROOTS;
-	const extraInputs = scope === "addin" ? [] : EXTRA_INPUTS;
-	const scriptInputs = scope === "addin" ? [] : SCRIPT_INPUTS;
-	const requiredLibOutputs = scope === "addin" ? [] : REQUIRED_LIB_OUTPUTS;
+	const inputRoots = { all: INPUT_ROOTS, addin: ADDIN_INPUT_ROOTS, parser: PARSER_INPUT_ROOTS }[
+		scope
+	];
+	const extraInputs = { all: EXTRA_INPUTS, addin: [], parser: PARSER_EXTRA_INPUTS }[scope];
+	const scriptInputs = scope === "all" ? SCRIPT_INPUTS : [];
+	const requiredLibOutputs = scope === "all" ? REQUIRED_LIB_OUTPUTS : [];
 
 	for (const root of inputRoots) {
 		walk(join(ROOT, root), paths);
@@ -107,6 +122,10 @@ function computeFingerprint(inputPaths: string[] = getFingerprintInputs()): stri
 	return `${ALGORITHM}-${hash.digest("hex")}`;
 }
 
+function hashFile(file: string): string {
+	return `${ALGORITHM}-${createHash(ALGORITHM).update(readFileSync(file)).digest("hex")}`;
+}
+
 function createFreshnessRecord(scope: FingerprintScope = "all") {
 	const inputPaths = getFingerprintInputs(scope);
 
@@ -148,7 +167,9 @@ function checkFreshness(
 		record.schemaVersion !== SCHEMA_VERSION ||
 		record.algorithm !== ALGORITHM ||
 		typeof record.fingerprint !== "string" ||
-		!Array.isArray(record.inputs)
+		!Array.isArray(record.inputs) ||
+		// The module of the parser is committed, so it can change without its record
+		(scope === "parser" && typeof record.output !== "string")
 	) {
 		return { fresh: false, reason: `invalid freshness record: ${displayPath(metadata)}` };
 	}
@@ -161,11 +182,22 @@ function checkFreshness(
 		return { fresh: false, reason: `source fingerprint changed for ${displayPath(output)}` };
 	}
 
+	if (record.output !== undefined && record.output !== hashFile(output)) {
+		return { fresh: false, reason: `${displayPath(output)} is not the recorded build` };
+	}
+
 	return { fresh: true, reason: "" };
 }
 
-function writeFreshness(metadata: string, scope: FingerprintScope = "all") {
-	const record = createFreshnessRecord(scope);
+/**
+ * @param output - Output to recognize later by its content. It is for an output that is committed, which
+ *   can change without its record.
+ */
+function writeFreshness(metadata: string, scope: FingerprintScope = "all", output?: string) {
+	const record = {
+		...createFreshnessRecord(scope),
+		...(output === undefined ? {} : { output: hashFile(output) })
+	};
 	mkdirSync(dirname(metadata), { recursive: true });
 	writeFileSync(metadata, `${JSON.stringify(record, null, 2)}\n`, "utf8");
 	return record;

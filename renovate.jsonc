@@ -26,6 +26,11 @@
       "matchDepTypes": ["packageManager"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+    {
+      "description": "The WebAssembly module of the parser must be rebuilt with each version of Rust",
+      "matchFileNames": ["parser/rust-toolchain.toml"],
+      "enabled": false
     }
   ],
   "customManagers": [

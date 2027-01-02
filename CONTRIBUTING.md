@@ -57,6 +57,8 @@ The `dev` command is composed of:
 and run the add-in freshness check. The add-in check watches only VBA and XML
 files under `addins/`, so TypeScript changes do not start Excel by default.
 VBA or XML changes make the add-in stale and trigger its rebuild.
+They also rebuild the WebAssembly module of the [parser](#vba-parser-rust) when its
+Rust sources have changed, which is the only case where the build needs Rust.
 
 When a TypeScript change is known to affect the add-in build or the bootstrap
 workbook, force the full freshness check:
@@ -87,12 +89,12 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --release
 ```
 
-Then rebuild the module from the repository root and commit it with the change:
+Then run `pnpm run build` from the repository root. It rebuilds the module when the Rust sources have changed,
+and `pnpm run build:wasm` always does. Commit the module and `vba_syntax.wasm.fresh.json` with the change,
+otherwise CI fails.
 
-```powershell
-rustup target add wasm32-unknown-unknown   # only once
-pnpm run build:wasm
-```
+[Rustup](https://rustup.rs) installs the version of Rust in `parser/rust-toolchain.toml` the first time. To
+change this version, edit the file, rebuild the module and commit both.
 
 ### Test Commands
 

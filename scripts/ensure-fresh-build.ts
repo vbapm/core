@@ -3,9 +3,11 @@
  *
  * This entry point runs freshness checks in dependency order:
  *
- * 1. Rebuilds `lib/` when the TypeScript sources or build configuration are newer.
- * 2. Checks `addins/build/vbapm.xlam` when its VBA or XML sources are newer.
- * 3. With `--force`, checks `scripts/bootstrap/build/bootstrap.xlsm` when the
+ * 1. Rebuilds `src/vba/vba_syntax.wasm` when the Rust sources in `parser/` have
+ *    changed. Rust is only needed in that case.
+ * 2. Rebuilds `lib/` when the TypeScript sources or build configuration are newer.
+ * 3. Checks `addins/build/vbapm.xlam` when its VBA or XML sources are newer.
+ * 4. With `--force`, checks `scripts/bootstrap/build/bootstrap.xlsm` when the
  *    add-in or its related sources are newer.
  *
  * The add-in check watches only files under `addins/`, so TypeScript changes do
@@ -26,9 +28,10 @@ import { fileURLToPath } from "node:url";
 
 const SCRIPT_DIR = fileURLToPath(new URL(".", import.meta.url));
 const ROOT = resolve(SCRIPT_DIR, "..");
-const CHECKS = ["ensure-fresh-lib.ts", "ensure-fresh-addin.ts"];
+const CHECKS = ["ensure-fresh-parser.ts", "ensure-fresh-lib.ts", "ensure-fresh-addin.ts"];
 const FORCE_CHECKS = ["ensure-fresh-bootstrap.ts"];
 const CHECK_EMOJIS: Record<string, string> = {
+	"ensure-fresh-parser.ts": "🦀",
 	"ensure-fresh-lib.ts": "📦",
 	"ensure-fresh-addin.ts": "📎",
 	"ensure-fresh-bootstrap.ts": "🥾"

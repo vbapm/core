@@ -55,6 +55,44 @@ describe("freshness metadata", () => {
 		expect(checkFreshness(output, metadata).fresh).toBe(false);
 	});
 
+	test("uses only what the WebAssembly module is built from for its fingerprint", () => {
+		const inputs = createFreshnessRecord("parser").inputs;
+
+		expect(inputs).toEqual(
+			expect.arrayContaining([
+				"parser/Cargo.lock",
+				"parser/build-wasm.mjs",
+				"parser/rust-toolchain.toml",
+				"parser/vba-check/Cargo.toml",
+				"parser/vba-syntax/src/parser/mod.rs"
+			])
+		);
+		expect(inputs.every((path: string) => path.startsWith("parser/"))).toBe(true);
+		expect(inputs.some((path: string) => /\/(target|tests|examples)\//.test(path))).toBe(false);
+	});
+
+	test("rejects an output that is not the recorded one", () => {
+		const output = fixture("output.wasm", "built");
+		const metadata = join(directory, "output.wasm.fresh.json");
+		writeFreshness(metadata, "parser", output);
+		expect(checkFreshness(output, metadata, "parser").fresh).toBe(true);
+
+		writeFileSync(output, "other");
+		const result = checkFreshness(output, metadata, "parser");
+		expect(result.fresh).toBe(false);
+		expect(result.reason).toContain("is not the recorded build");
+	});
+
+	test("rejects a parser record without the hash of its output", () => {
+		const output = fixture("output.wasm", "built");
+		const metadata = join(directory, "output.wasm.fresh.json");
+		writeFreshness(metadata, "parser");
+
+		const result = checkFreshness(output, metadata, "parser");
+		expect(result.fresh).toBe(false);
+		expect(result.reason).toContain("invalid freshness record");
+	});
+
 	test("is deterministic regardless of input order", () => {
 		const first = fixture("first.txt", "first");
 		const second = fixture("second.txt", "second");
