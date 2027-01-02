@@ -4,6 +4,9 @@
  * Every worktree shares the same Excel, so the lock covers the whole machine.
  * Windows closes the pipe when its process ends, even after a crash, so the
  * lock can't go stale. The holder answers connections with details of its run.
+ *
+ * The lock follows the holder, not the processes it started. To stop a run, kill
+ * its whole process tree, or a build in progress can outlive the lock.
  */
 import { connect, createServer, type Server } from "node:net";
 import { setTimeout as sleep } from "node:timers/promises";

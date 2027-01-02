@@ -55,6 +55,7 @@ The lock does not cover:
 - Jest started directly, for example with `jest --config e2e.config.mjs` or by `tests/multilang-loop.ps1`, which only runs in CI.
 - Builds started on their own, such as `pnpm run build` or `pnpm run build:addins`. Don't start one in a worktree while its e2e tests are running.
 - Branches that don't have `scripts/run-e2e.ts` yet.
+- What is left of a build when only the `scripts/run-e2e.ts` process is killed or crashes. The build can continue for a few seconds without the lock.
 - macOS.
 
 ## Getting unstuck
@@ -67,10 +68,10 @@ The run that holds the lock is still alive. A full run takes several minutes, so
 2. If you can't find that terminal, use the PID from the waiting message:
 
    ```powershell
-   Stop-Process -Id <PID> -Force
+   taskkill /PID <PID> /T /F
    ```
 
-   This also stops its Jest process and frees the lock. The waiting run starts within a few seconds.
+   This frees the lock, and the waiting run starts within a few seconds. Keep `/T`, which also stops the processes that the run started. Without it, for example with `Stop-Process`, a build in progress can keep using Excel for a few seconds after the lock is free.
 
 If the message says `unknown run`, the holder didn't answer. List the e2e runs to find its PID. Runs that are waiting are listed too, so look for the oldest one:
 
