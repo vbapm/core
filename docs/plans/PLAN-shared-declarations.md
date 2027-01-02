@@ -87,14 +87,14 @@ index.json
 libraries/
   ADODB/
     vbaproject.toml
-    6.1.d.vba
+    ADODB-6.1.d.vba
   MSXML2/
     vbaproject.toml
-    3.0.d.vba
-    6.0.d.vba
+    MSXML2-3.0.d.vba
+    MSXML2-6.0.d.vba
   Scripting/
     vbaproject.toml
-    1.0.d.vba
+    Scripting-1.0.d.vba
 ```
 
 Each folder is a package with all the versions of a library. The build takes the file with the GUID and the
@@ -107,8 +107,8 @@ version = "1.0.0"
 authors = ["vbapm"]
 
 [declarations]
-MSXML2 = "6.0.d.vba"
-MSXML2-3 = "3.0.d.vba"
+MSXML2 = "MSXML2-6.0.d.vba"
+MSXML2-3 = "MSXML2-3.0.d.vba"
 ```
 
 `index.json` lists the GUID, the version and the path of each file, so that `vba declare` can find the package
