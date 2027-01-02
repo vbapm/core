@@ -6,6 +6,7 @@ import { jest } from "@jest/globals";
 import { GitDependency } from "../../manifest/dependency";
 import { join } from "../../utils/path";
 import * as git from "../../utils/git";
+import { reset } from "../../utils/fs";
 
 const COMMIT = "06b6c45a2e8086a7a761f00bead7460852d6b602";
 const OTHER = "1e49ba826b979d1851029dc965ecb6a3ead2a32c";
@@ -158,4 +159,46 @@ test("refuses an archive of another commit or with unsafe paths", async () => {
 	archives.set(url, Buffer.from(archive.toString("latin1").split("/aa/").join("/../"), "latin1"));
 	await expect(source.resolve(dependency())).rejects.toThrow(/Failed to download/);
 	expect(readdirSync(cache)).toEqual([]);
+});
+
+test("refuses a package with files out of its repository", async () => {
+	const url = `${URL}/archive/${COMMIT}.zip`;
+	const form = (path: string) => `VERSION 5.00\nOleObjectBlob = "${path}":0000\n`;
+	const resolve = async (rest: string, files: Record<string, string> = {}) => {
+		reset();
+		rmSync(cache, { recursive: true, force: true });
+		archives.set(url, await zip({ "packages/a/vbaproject.toml": manifest("a", rest), ...files }));
+		const [registration] = await new GitSource(cache).resolve({
+			name: "a",
+			git: URL,
+			directory: "packages/a"
+		});
+		return registration;
+	};
+
+	for (const rest of [
+		'[source.files]\nA = "../../../a.bas"',
+		'[source.files]\nA = "../../../*.bas"',
+		'[source.files]\nA = "..\\\\..\\\\..\\\\a.bas"',
+		'[source.files]\nA = { path = "a.frm", binary = "../../../a.frx" }',
+		'[declarations]\nA = "../../../a.d.vba"'
+	]) {
+		await expect(resolve(rest)).rejects.toThrow(/out of its repository/);
+	}
+	const source = '[source.files]\nA = "a.frm"';
+	await expect(resolve(source, { "packages/a/a.frm": form("../../../a.frx") })).rejects.toThrow(
+		/out of its repository/
+	);
+
+	// A package can use the files of another folder of the repository
+	await resolve('[source.files]\nA = "../../shared/a.bas"');
+	const locked = await resolve(source, { "packages/a/a.frm": form("../b/a.frx") });
+
+	// A locked package is not resolved again
+	writeFileSync(
+		join(cache, `vbapm--declarations-${COMMIT}/packages/a/a.frm`),
+		form("../../../a.frx")
+	);
+	reset();
+	await expect(new GitSource(cache).fetch(locked)).rejects.toThrow(/out of its repository/);
 });

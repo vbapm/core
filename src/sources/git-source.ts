@@ -1,6 +1,7 @@
 import dedent from "@timhall/dedent";
 import { open, rm } from "fs/promises";
 import { stringify as stringifyQuery } from "querystring";
+import { findBinaryPath } from "../build/component";
 import { env } from "../env";
 import { CliError, ErrorCode } from "../errors";
 import { loadManifest, Manifest } from "../manifest";
@@ -12,9 +13,9 @@ import {
 	normalizeGitUrl
 } from "../manifest/dependency";
 import { download } from "../utils/download";
-import { pathExists, tmpFile } from "../utils/fs";
+import { pathExists, readFile, tmpFile } from "../utils/fs";
 import { findCommit } from "../utils/git";
-import { join } from "../utils/path";
+import { dirname, extname, isAbsolute, join, relative } from "../utils/path";
 import { UnzipFile } from "../utils/zip";
 import { extractOnce } from "./extract-once";
 import {
@@ -86,6 +87,8 @@ export class GitSource implements Source {
 		const dependency = <GitDependency>toDependency(registration);
 		const { name, rev, directory } = dependency;
 		const { dir } = await this.checkout(name, getRepository(dependency), rev!);
+		// A locked package was not loaded by resolve
+		await loadPackage(dependency, dir);
 		return directory ? join(dir, directory) : dir;
 	}
 
@@ -232,5 +235,28 @@ async function loadPackage(dependency: GitDependency, root: string): Promise<Man
 			`Dependency "${name}" depends on "${local.name}" with a path, which is not supported in a git dependency.`
 		);
 	}
+	await checkPaths(manifest, root, git);
 	return manifest;
+}
+
+/** A downloaded package must not add other files of the computer to a build. */
+async function checkPaths(manifest: Manifest, root: string, git: string): Promise<void> {
+	const check = (path: string) => {
+		const fromRoot = relative(root, path);
+		if (!/^\.\.(\/|$)/.test(fromRoot) && !isAbsolute(fromRoot)) return;
+		throw new CliError(
+			ErrorCode.SourceUnsupported,
+			`Dependency "${manifest.name}" uses a file that is out of its repository ${git} (${path}).`
+		);
+	};
+
+	for (const { path } of manifest.declarations ?? []) check(path);
+	for (const { path, binary } of manifest.src) {
+		check(path);
+		if (binary) check(binary);
+		// The build reports a missing file
+		if (binary || extname(path) !== ".frm" || !(await pathExists(path))) continue;
+		const companion = findBinaryPath(await readFile(path));
+		if (companion) check(join(dirname(path), companion));
+	}
 }
