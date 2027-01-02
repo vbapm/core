@@ -15,10 +15,11 @@ import { Version } from "./version";
     index + packages are loading in config and used for resolve and fetching
 
   - path: path
-  - git: { git, branch?, tag?, rev?, directory? }
+  - git: { git, branch?, tag?, rev? | commit?, directory? }
 
     Where git is the address of a GitHub repository. Without branch, tag or rev,
-    its default branch is used. The package is in directory, or at the root
+    its default branch is used. The package is in directory, or at the root.
+    commit is another name of rev
 */
 
 export interface DependencyDetails {
@@ -40,6 +41,8 @@ export interface GitDependency extends DependencyDetails {
 	tag?: string;
 	branch?: string;
 	rev?: string;
+	/** Set if the manifest has `commit` instead of `rev`, to write it in the same way. */
+	revKey?: "commit";
 	/** Folder of the package in the repository. */
 	directory?: string;
 }
@@ -79,6 +82,7 @@ export function parseDependency(name: string, value: Version | any, dir: string)
 		tag,
 		branch,
 		rev,
+		commit,
 		directory
 	}: {
 		registry?: string;
@@ -88,6 +92,7 @@ export function parseDependency(name: string, value: Version | any, dir: string)
 		tag?: string;
 		branch?: string;
 		rev?: string;
+		commit?: string;
 		directory?: string;
 	} = value;
 
@@ -101,19 +106,20 @@ export function parseDependency(name: string, value: Version | any, dir: string)
 	} else if (path) {
 		return { name, path: trailing(join(dir, path)) };
 	} else {
-		for (const [key, value] of Object.entries({ git, branch, tag, rev })) {
+		for (const [key, value] of Object.entries({ git, branch, tag, rev, commit })) {
 			manifestOk(
 				value === undefined || isString(value),
 				`Invalid dependency <${name}>, ${key} must be text in quotes. \n\n${EXAMPLE}`
 			);
 		}
 		manifestOk(
-			[branch, tag, rev].filter(Boolean).length <= 1,
-			`Invalid dependency <${name}>, only one of branch, tag and rev can be used. \n\n${EXAMPLE}`
+			[branch, tag, rev, commit].filter(Boolean).length <= 1,
+			`Invalid dependency <${name}>, only one of branch, tag and rev (or commit) can be used. \n\n${EXAMPLE}`
 		);
+		const revision = rev || commit;
 		manifestOk(
-			!rev || /^[0-9a-f]{7,40}$/i.test(rev),
-			`Invalid dependency <${name}>, rev must be a commit with at least 7 characters. \n\n${EXAMPLE}`
+			!revision || /^[0-9a-f]{7,40}$/i.test(revision),
+			`Invalid dependency <${name}>, ${commit ? "commit" : "rev"} must be a commit with at least 7 characters. \n\n${EXAMPLE}`
 		);
 		if (directory !== undefined) {
 			const isInside =
@@ -132,7 +138,8 @@ export function parseDependency(name: string, value: Version | any, dir: string)
 			git: git!,
 			...(branch && { branch }),
 			...(tag && { tag }),
-			...(rev && { rev }),
+			...(revision && { rev: revision }),
+			...(commit && { revKey: "commit" as const }),
 			...(directory && { directory })
 		};
 	}
@@ -162,8 +169,8 @@ export function formatDependencies(dependencies: Dependency[], dir: string): obj
 
 			value[name] = { path };
 		} else {
-			const { name, ...details } = dependency;
-			value[name] = details;
+			const { name, rev, revKey = "rev", ...details } = dependency;
+			value[name] = { ...details, ...(rev && { [revKey]: rev }) };
 		}
 	});
 

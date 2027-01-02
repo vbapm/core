@@ -22,6 +22,23 @@ test("keeps git dependencies as they are in the manifest", () => {
 	}
 });
 
+test("accepts commit as another name of rev", () => {
+	const value = { git: URL, commit: "a1b2c3d" };
+	const dependency = parse({ commit: "a1b2c3d" }) as GitDependency;
+	expect(dependency.rev).toBe("a1b2c3d");
+	// The name in the manifest does not change when vbapm writes it
+	expect(formatDependencies([dependency], "/project")).toEqual({ a: value });
+
+	const rev = "a1b2c3d4e8086a7a761f00bead7460852d6b6020";
+	expect(isSameGitDependency(dependency, { name: "a", git: URL, rev })).toBe(true);
+
+	expect(() => parse({ commit: "main" })).toThrow(/commit must be/);
+	expect(() => parse({ commit: 1234567 })).toThrow(/commit must be text/);
+	for (const other of [{ rev: "a1b2c3d" }, { tag: "v1" }, { branch: "next" }]) {
+		expect(() => parse({ commit: "a1b2c3d", ...other })).toThrow(/only one of/);
+	}
+});
+
 test("throws for invalid git dependencies", () => {
 	expect(() => parse({ tag: "v1", branch: "next" })).toThrow(/only one of/);
 	expect(() => parse({ rev: "main" })).toThrow(/rev/);

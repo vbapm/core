@@ -696,7 +696,7 @@ The dependencies section lists the packages that your project depends on. Each d
 
 - `version`
 - `path`
-- `git` (and `branch`, `tag` or `rev`, and `directory`)
+- `git` (and `branch`, `tag` or `rev`, and `directory`). `commit` is another name for `rev`
 
 ```toml
 [dependencies]
