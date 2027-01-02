@@ -199,8 +199,8 @@ scripting-declarations = { path = "../scripting-declarations" }
 ```
 
 This reuses what exists for dependencies. Only `path` can be used for now: `git` dependencies are not
-implemented, and vbapm has no registry of its own yet. See the [plan](PLAN-shared-declarations.md) to share
-the files of common libraries without a package.
+implemented, and vbapm has no registry of its own yet. The [plan](PLAN-shared-declarations.md) to share
+the files of common libraries adds dependencies from GitHub.
 
 A package can also provide the declarations of a library that its own code references, so its users have
 nothing to add.
