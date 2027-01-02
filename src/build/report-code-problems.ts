@@ -15,7 +15,7 @@ import {
 } from "../vba/check-project";
 import { BuildGraph } from "./build-graph";
 import { Component } from "./component";
-import { SelectedLibraries, selectLibraries } from "./select-libraries";
+import { selectLibraries } from "./select-libraries";
 
 const debug = env.debug("vbapm:check");
 
@@ -64,10 +64,12 @@ export async function reportCodeProblems(
 		const documents = target && (await readDocumentModules(target));
 		const files = toFiles(components, documents);
 		try {
-			// The libraries of Office are not the same on a Mac
-			const { libraries, unreadable }: SelectedLibraries = isMac
-				? { libraries: [{ name: "Office" }], unreadable: [] }
-				: await selectLibraries(graph, project.manifest, dependencies);
+			const { libraries, unreadable } = await selectLibraries(
+				graph,
+				project.manifest,
+				dependencies,
+				isMac
+			);
 			for (const { path, dependency } of unreadable) {
 				const { file, owner } = describe(path, dependency);
 				wrongDeclarations.push(`  ${file}${owner}: The file cannot be read`);
@@ -84,7 +86,7 @@ export async function reportCodeProblems(
 				if (path) wrongDeclarations.push(...list(path, dependency, result.libraries[index]));
 			});
 			const missing = libraries.filter(({ code }) => !code).map(({ name }) => name);
-			if (documents && !isMac && missing.length > 0) noteMissing(missing);
+			if (documents && missing.length > 0) noteMissing(missing, isMac);
 		} catch (error) {
 			debug("failed to check the project", error);
 			found = files.map(file => checkAlone(file, check, isMac));
@@ -182,12 +184,12 @@ function checkAlone(
 	}
 }
 
-function noteMissing(libraries: string[]): void {
+function noteMissing(libraries: string[], isMac: boolean): void {
 	env.reporter.log(
 		Message.DeclarationsMissing,
 		`Undeclared names are not checked, because vbapm does not know what these libraries contain: ` +
 			`${libraries.join(", ")}.\n` +
-			`Run "vbapm declare" to describe them, or see ${DECLARATIONS_URL}\n`
+			`Run "vbapm declare"${isMac ? " on Windows" : ""} to describe them, or see ${DECLARATIONS_URL}\n`
 	);
 }
 

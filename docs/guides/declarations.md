@@ -71,7 +71,7 @@ not needed in a release, the package can be a development dependency:
 
 ```toml
 [dev-dependencies]
-scripting-declarations = "^1"
+scripting-declarations = { path = "../scripting-declarations" }
 ```
 
 ## Which file is used
@@ -88,4 +88,11 @@ reference, and must not have a GUID either.
 - A library is not known, or its file has a mistake, which the build shows.
 - The names of all the sheets are not known. They come from the files of the target, so this is the case
   for a new workbook (`vba build --target xlsm` without a target in `vbaproject.toml`).
-- On a Mac, where the libraries differ from the ones that vbapm describes.
+
+## On a Mac
+
+vbapm uses the same files on a Mac, with the 2 functions that only exist there: `AppleScriptTask` and
+`GrantAccessToMultipleFiles`. The code in `#If Mac Then` is checked instead of the code for Windows.
+
+The files describe Excel for Windows, so code that uses something that is missing in Excel for Mac has no
+warning. `vba declare` needs Windows, but the files that it writes can be used on a Mac.

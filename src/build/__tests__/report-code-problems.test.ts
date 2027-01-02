@@ -84,13 +84,50 @@ test("limits the number of listed problems", async () => {
 test("reports no missing name if something is not known", async () => {
 	// A new workbook has sheets whose name depends on the language of Office
 	await report(graphOf(module("A", ...MISSING)));
-	await report(graphOf(module("A", ...MISSING)), workbook, { isMac: true });
 	expect(logged()).toEqual([]);
 
 	const graph = graphOf(module("A", ...MISSING));
 	graph.references.push(scripting);
 	await report(graph, workbook);
 	expect(logged()).toEqual([["declarations-missing", expect.stringContaining(": Scripting.\n")]]);
+});
+
+test("uses the same libraries on a Mac, with the functions that only exist there", async () => {
+	const lines = [
+		"Option Explicit",
+		"Sub A()",
+		"Dim x As String",
+		"#If MAC_OFFICE_VERSION >= 15 Then",
+		'x = AppleScriptTask("a.scpt", "b", "c")',
+		'AppleScriptTask "a.scpt", "b", x',
+		'If VBA.GrantAccessToMultipleFiles(Array(x)) Then x = MacScript("d")',
+		"#End If",
+		"Range(x).Clear",
+		"End Sub"
+	];
+	const graph = graphOf(module("A", ...lines));
+	await report(graph, workbook, { isMac: true });
+	expect(logged()).toEqual([]);
+
+	// Without `#If`, they are not declared on Windows
+	const code = lines.filter(line => !line.startsWith("#"));
+	await report(graphOf(module("A", ...code)), workbook);
+	expect(logged()[0][1]).toContain("no procedure or array named `AppleScriptTask`");
+
+	log.mockClear();
+	await report(graphOf(module("A", ...MISSING)), workbook, { isMac: true });
+	expect(logged()).toEqual([
+		["code-problems", expect.stringContaining("`Missing` is not declared")]
+	]);
+});
+
+test("says on a Mac that the files are written on Windows", async () => {
+	const graph = graphOf(module("A", ...MISSING));
+	graph.references.push(scripting);
+	await report(graph, workbook, { isMac: true });
+	expect(logged()).toEqual([
+		["declarations-missing", expect.stringContaining('Run "vbapm declare" on Windows')]
+	]);
 });
 
 test("uses the declaration files of the project and of its dependencies", async () => {

@@ -7,6 +7,7 @@ import {
 	INCLUDED_LIBRARIES,
 	LibraryFile,
 	loadLibrary,
+	MAC_FUNCTIONS,
 	parseLibrary
 } from "../vba/libraries";
 import { BuildGraph } from "./build-graph";
@@ -40,12 +41,14 @@ export interface SelectedLibraries {
  * Find the declaration files of the libraries that the built project references, in the order of the
  * references. A file of the project comes before the ones of its dependencies and of vbapm.
  *
- * Excel adds some libraries by itself, so they are not in the manifest.
+ * Excel adds some libraries by itself, so they are not in the manifest. On a Mac, the files for Windows
+ * are used too, since there are no others.
  */
 export async function selectLibraries(
 	graph: BuildGraph,
 	project: Manifest,
-	dependencies: Manifest[]
+	dependencies: Manifest[],
+	isMac = false
 ): Promise<SelectedLibraries> {
 	const own = await readCandidates(project);
 	const others = await Promise.all(
@@ -61,7 +64,9 @@ export async function selectLibraries(
 		const included = INCLUDED_LIBRARIES.find(other =>
 			describes(loadLibrary(other), other, reference)
 		);
-		return { name, code: included && loadLibrary(included).code };
+		if (!included) return { name };
+		const { code } = loadLibrary(included);
+		return { name, code: isMac && included === "VBA" ? code + MAC_FUNCTIONS : code };
 	};
 
 	const references = EXCEL_LIBRARIES.map(toReference);

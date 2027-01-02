@@ -20,6 +20,18 @@ export const EXCEL_LIBRARIES: LibraryName[] = ["VBA", "Excel", "stdole", "Office
 /** What Excel adds to a project with its first form. */
 export const FORMS_LIBRARY: LibraryName = "MSForms";
 
+/**
+ * The functions of `VBA` that only exist on a Mac, to add to its file. The names of the parameters of
+ * `AppleScriptTask` are not documented, so its flag turns off the checks of its arguments.
+ */
+export const MAC_FUNCTIONS = `
+Module [_MacFunctions]
+	Function AppleScriptTask(ScriptFile As String, Handler As String, Parameter As String) As String
+	Attribute AppleScriptTask.VB_MemberFlags = "1"
+	Function GrantAccessToMultipleFiles(fileArray) As Boolean
+End Module
+`;
+
 /** A declaration file (`.d.vba`), see docs/design/library-declarations.md. */
 export interface LibraryFile {
 	code: string;
