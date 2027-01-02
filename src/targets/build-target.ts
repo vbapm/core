@@ -91,9 +91,9 @@ export async function buildTarget(target: Target, info: ProjectInfo, options: Bu
 }
 
 /**
- * Create target binary
+ * Make sure that the files of a target exist and are valid
  */
-export async function createTarget(project: Project, target: Target): Promise<string> {
+export async function requireTarget(target: Target): Promise<void> {
 	if (!(await pathExists(target.path))) {
 		throw new CliError(
 			ErrorCode.TargetNotFound,
@@ -102,6 +102,13 @@ export async function createTarget(project: Project, target: Target): Promise<st
 	}
 
 	await validateTarget(target, target.path);
+}
+
+/**
+ * Create target binary
+ */
+export async function createTarget(project: Project, target: Target): Promise<string> {
+	await requireTarget(target);
 
 	const file = join(project.paths.staging, target.filename);
 

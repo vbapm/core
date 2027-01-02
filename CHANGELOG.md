@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `vba build` now shows a warning with the file, line and column of the code that VBA cannot compile, such as syntax errors, undeclared names and wrong arguments. It does not stop the build. ([#192])
+- `vba build --check` runs these checks without building the workbook or opening Excel. It fails if it finds a problem, so it can be used in CI. ([#198])
 - A `[declarations]` section in `vbaproject.toml` lists files that describe other libraries, such as `Scripting`, for these checks. `vba declare` writes these files from the libraries installed on Windows. ([#192])
 - Dependencies from public GitHub repositories, such as `dictionary = { git = "https://github.com/owner/dictionary", tag = "v1.0.0" }`. `branch` or `rev` (or `commit`) can be used instead of `tag`, and `directory` selects a package in a folder of the repository. The commit is kept in `vbaproject.lock`. ([#197])
 
@@ -197,3 +198,4 @@ Note: The online registry remains the vba-blocks.com registry.
 [#176]: https://github.com/vbapm/core/pull/176
 [#192]: https://github.com/vbapm/core/pull/192
 [#197]: https://github.com/vbapm/core/pull/197
+[#198]: https://github.com/vbapm/core/pull/198

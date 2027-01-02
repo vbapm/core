@@ -1,8 +1,9 @@
 import dedent from "@timhall/dedent";
 import { CliError, ErrorCode } from "../errors";
-import { Target, TargetType } from "../manifest/target";
+import { isSupportedTargetType, Target, TARGET_TYPES } from "../manifest/target";
 import { Project } from "../project";
 import { sanitize } from "../utils/path";
+import { joinCommas } from "../utils/text";
 
 export interface TargetInfo {
 	target: Target;
@@ -20,7 +21,13 @@ export function getTarget(project: Project, targetType: string | undefined): Tar
 			}
 		} else {
 			// Create blank target for --target TYPE
-			const type = <TargetType>targetType;
+			if (!isSupportedTargetType(targetType)) {
+				throw new CliError(
+					ErrorCode.AddinUnsupportedType,
+					`The target type "${targetType}" is not supported. The supported types are ${joinCommas(TARGET_TYPES)}.`
+				);
+			}
+			const type = targetType;
 			const name = project.manifest.name;
 
 			target = {

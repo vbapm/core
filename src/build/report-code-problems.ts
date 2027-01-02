@@ -28,6 +28,13 @@ export interface CheckOptions {
 	isMac?: boolean;
 }
 
+export interface CheckResult {
+	/** Whether all the files could be checked and have no problem. */
+	isValid: boolean;
+	/** Whether the files could be checked together. Otherwise, some problems may not be found. */
+	isComplete: boolean;
+}
+
 /**
  * Show a warning for the code that VBA cannot compile. It never stops the build, and neither does a
  * failure of the check itself.
@@ -42,7 +49,7 @@ export async function reportCodeProblems(
 	graph: BuildGraph,
 	target: Target | undefined,
 	options: CheckOptions = {}
-): Promise<void> {
+): Promise<CheckResult> {
 	const { check = checkProject, isMac = process.platform === "darwin" } = options;
 	const start = performance.now();
 	const { components } = graph;
@@ -59,6 +66,7 @@ export async function reportCodeProblems(
 	};
 
 	let found: (CodeProblem[] | undefined)[];
+	let isComplete = true;
 	const wrongDeclarations: string[] = [];
 	try {
 		const documents = target && (await readDocumentModules(target));
@@ -89,10 +97,12 @@ export async function reportCodeProblems(
 			if (documents && missing.length > 0) noteMissing(missing, isMac);
 		} catch (error) {
 			debug("failed to check the project", error);
+			isComplete = false;
 			found = files.map(file => checkAlone(file, check, isMac));
 		}
 	} catch (error) {
 		debug("failed to prepare the check", error);
+		isComplete = false;
 		found = components.map(() => undefined);
 	}
 	debug(`${components.length} components in ${(performance.now() - start).toFixed(1)} ms`);
@@ -119,6 +129,8 @@ export async function reportCodeProblems(
 	if (unchecked.length > 0) {
 		warn(Message.CodeUnchecked, "The code of these files could not be checked:", unchecked);
 	}
+	const isValid = wrongDeclarations.length + problems.length + unchecked.length === 0;
+	return { isValid, isComplete };
 }
 
 /** The names of modules ignore case. */

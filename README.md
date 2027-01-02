@@ -300,6 +300,14 @@ Build a project, excluding any development src, dependencies, or references:
 vba build --release
 ```
 
+Check the VBA code without building the workbook or opening Excel:
+
+```txt
+vba build --check
+```
+
+It shows the same warnings as `vba build` for the code that VBA cannot compile. The command fails if it finds a problem or cannot check a file, so it can be used in CI. Combine it with `--target` or `--release` to check what these builds would use.
+
 Update only the VBA source in an existing built target, without rebuilding the workbook:
 
 ```txt
