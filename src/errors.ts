@@ -43,6 +43,8 @@ export enum ErrorCode {
 	DependencyPathNotFound = "dependency-path-not-found",
 	DependencyUnknownSource = "dependency-unknown-source",
 	BuildInvalid = "build-invalid",
+	BuildCheckFailed = "build-check-failed",
+	BuildOptionsConflict = "build-options-conflict",
 	LockfileWriteFailed = "lockfile-write-failed",
 	TargetNoMatching = "target-no-matching",
 	TargetNoDefault = "target-no-default",
