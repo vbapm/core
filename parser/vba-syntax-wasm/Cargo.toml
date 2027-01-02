@@ -1,0 +1,17 @@
+[package]
+name = "vba-syntax-wasm"
+version = "0.0.0"
+description = "Checks for VBA code, for programs in JavaScript"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vba-check = { path = "../vba-check" }
+vba-syntax = { path = "../vba-syntax" }
+
+[lints.rust]
+missing_docs = "warn"

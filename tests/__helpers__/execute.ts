@@ -480,6 +480,9 @@ async function dispatchCommand(cmdName: string, args: any): Promise<void> {
 		case "build":
 			command = (await import("../../src/bin/vbapm-build")).default;
 			break;
+		case "declare":
+			command = (await import("../../src/bin/vbapm-declare")).default;
+			break;
 		case "new":
 			command = (await import("../../src/bin/vbapm-new")).default;
 			break;

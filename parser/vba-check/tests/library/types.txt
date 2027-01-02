@@ -1,0 +1,1582 @@
+# Each kind of argument, for each type of parameter
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Date)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Public ml As Long\nSub g(ByVal p As Object)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Double)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nEnum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nPublic ml As Long\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As String)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no! S|Public ml As Long\nSub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no! S|Public ml As Long\nSub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Object)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As Date)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As String)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As String)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Long)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nPublic ml As Long\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As Double)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Const k = 1\nSub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As Date)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As Long)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Public ml As Long\nSub g(ByVal p As Object)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As String)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nDim mv\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As String)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nPublic ml As Long\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nEnum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As Range)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByVal p As LongLong)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Double)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Double)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByVal p As Boolean)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As Long)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nConst k = 1\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As Double)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Const k = 1\nSub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Const k = 1\nSub g(ByRef p As Range)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Range)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nConst k = 1\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Public ml As Long\nSub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As String)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Range)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As String)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no! S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As Double)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Dim mv\nSub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Date)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nPublic ml As Long\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As String)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As Double)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Public ml As Long\nSub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nDim mv\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no! S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Public ml As Long\nSub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nEnum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no! S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Sub g(ByVal p As LongPtr)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no! S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Const k = 1\nSub g(ByVal p As Range)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As String)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Const k = 1\nSub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As String)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Date)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As Range)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no! S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByVal p As Boolean)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nDim mv\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no! S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As Object)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Double)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nPublic ml As Long\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As String)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Public ml As Long\nSub g(ByVal p As Range)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As Date)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Sub g(ByVal p As LongLong)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As String)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nEnum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As String)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nPublic ml As Long\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Range)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nEnum Q\nm1\nEnd Enum\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nEnum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no! S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no! S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no! S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As Date)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As String)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no! S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Date)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no! S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nEnum Q\nm1\nEnd Enum\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Object)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Const k = 1\nSub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As Long)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Public ml As Long\nSub g(ByRef p As Long)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Long)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As String)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no! S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no! S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no! S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Const k = 1\nSub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no! S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Range)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As Object)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nEnum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Public ml As Long\nSub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Object)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Public ml As Long\nSub g(ByRef p As Long)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As Long)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Const k = 1\nSub g(ByRef p As Object)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Double)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Public ml As Long\nSub g(ByVal p As Range)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByVal p As Double)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Date)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Date)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Object)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no! S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no! S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Long)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByVal p As String)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+no  S|Public ml As Long\nSub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no! S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Long)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As String)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim lp As LongPtr\ng lp\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByRef p() As Long)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim rg As Range\ng rg\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As String)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p As Boolean)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no! S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim s As String\ng s\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no! S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As LongLong)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+yes S|Public ml As Long\nSub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Sub g(ByVal p As Object)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As String)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByVal p As Date)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByVal p As XlDirection)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no! S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Sub g(ByVal p As Double)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByVal p As Date)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+no  S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+no  S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim als() As String\ng als\nEnd Sub
+yes S|Sub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Sub g(ByRef p As LongPtr)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim dt As Date\ng dt\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim y As Byte\ng y\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+no  S|Sub g(ByVal p As String)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no! S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim xe As XlDirection\ng xe\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Boolean)\nEnd Sub\nSub P()\ng m1\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByVal p As LongPtr)\nEnd Sub\nSub P()\nDim av() As Variant\ng av\nEnd Sub
+no  S|Public ml As Long\nSub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng ml\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no  S|Dim mv\nSub g(ByRef p() As Long)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nFunction fa() As Long()\nEnd Function\nSub P()\ng fa()\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim r As R\ng r\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+yes S|Dim mv\nSub g(ByVal p As Variant)\nEnd Sub\nSub P()\ng mv\nEnd Sub
+no  S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim af(2) As Long\ng af\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+no  S|Sub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Boolean)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByVal p As Integer)\nEnd Sub\nSub P()\nDim fs As String * 5\ng fs\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As R)\nEnd Sub\nSub P()\nDim al() As Long\ng al(1)\nEnd Sub
+yes S|Const k = 1\nSub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Sub g(ByVal p As LongLong)\nEnd Sub\nFunction fo() As Object\nEnd Function\nSub P()\ng fo()\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng 1.5\nEnd Sub
+no  S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Row\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Sub g(ByRef p As Date)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim o As Object\ng o\nEnd Sub
+yes S|Sub g(ByVal p As XlDirection)\nEnd Sub\nFunction fv()\nEnd Function\nSub P()\ng fv()\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\nDim d As Double\ng d\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\ng Nothing\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByVal p As Long)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\ng "a"\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Integer)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nConst k = 1\nSub g(ByRef p As Q)\nEnd Sub\nSub P()\ng k\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As LongLong)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Sub g(ByRef p As Collection)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+no  S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim al() As Long\ng al\nEnd Sub
+no  S|Sub g(ByVal p As Collection)\nEnd Sub\nSub P()\nDim i As Integer\ng i\nEnd Sub
+yes S|Sub g(ByVal p As Variant)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByRef p As LongPtr)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\ng xlUp\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim l As Long\ng l\nEnd Sub
+no  S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\nDim rg As Range\ng rg.Value\nEnd Sub
+no  S|Const k = 1\nSub g(ByVal p As Object)\nEnd Sub\nSub P()\ng k\nEnd Sub
+no  S|Sub g(ByVal p As LongPtr)\nEnd Sub\nFunction fc() As Collection\nEnd Function\nSub P()\ng fc()\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim ll As LongLong\ng ll\nEnd Sub
+no! S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+no  S|Sub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Sub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim sg As Single\ng sg\nEnd Sub
+no  S|Sub g(ByRef p As String)\nEnd Sub\nSub P()\ng New Collection\nEnd Sub
+yes S|Sub g(ByVal p As String)\nEnd Sub\nSub P()\ng 1\nEnd Sub
+yes S|Sub g(ByRef p As LongLong)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByVal p As Boolean)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+yes S|Sub g(ByRef p As Long)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Public ml As Long\nSub g(ByVal p As Double)\nEnd Sub\nSub P()\ng T.ml\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByRef p As XlDirection)\nEnd Sub\nSub P()\nDim e As Q\ng e\nEnd Sub
+no  S|Sub g(ByRef p As LongLong)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p As Date)\nEnd Sub\nSub P()\nDim r As R\ng r.o\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim ws As Worksheet\ng ws\nEnd Sub
+no! S|Sub g(ByRef p() As Variant)\nEnd Sub\nSub P()\ng Null\nEnd Sub
+no  S|Sub g(ByRef p As Range)\nEnd Sub\nSub P()\nDim v\ng v\nEnd Sub
+yes S|Sub g(ByRef p As Variant)\nEnd Sub\nSub P()\nDim l As Long\nCall g((l))\nEnd Sub
+no  S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim b As Boolean\ng b\nEnd Sub
+yes S|Sub g(ByVal p As Double)\nEnd Sub\nSub P()\nDim als() As String\ng als(1)\nEnd Sub
+yes S|Sub g(ByRef p As Double)\nEnd Sub\nSub P()\nDim l As Long\ng l + 1\nEnd Sub
+yes S|Sub g(ByVal p As Boolean)\nEnd Sub\nFunction fl() As Long\nEnd Function\nSub P()\ng fl()\nEnd Sub
+yes S|Sub g(ByVal p As Range)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByVal p As Date)\nEnd Sub\nSub P()\ng uu\nEnd Sub
+yes S|Enum Q\nm1\nEnd Enum\nSub g(ByVal p As Q)\nEnd Sub\nSub P()\nDim cu As Currency\ng cu\nEnd Sub
+no  S|Type R\nx As Long\no As Object\nEnd Type\nSub g(ByRef p() As Long)\nEnd Sub\nSub P()\nDim r As R\ng r.x\nEnd Sub
+no  S|Sub g(ByRef p As Integer)\nEnd Sub\nSub P()\nDim v\ng v(1)\nEnd Sub
+yes S|Sub g(ByRef p As Object)\nEnd Sub\nSub P()\nDim c As Collection\ng c\nEnd Sub

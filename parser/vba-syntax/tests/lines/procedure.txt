@@ -1,0 +1,1343 @@
+yes x=new collection
+no  x=(new collection).count
+yes x=a is nothing is nothing
+yes x=typeof a is range and b
+yes x=typeof a.b(1) is range
+no  x=typeof(a) is range
+no  x=typeof not a is range
+yes x=not not a
+yes x=a+not b
+yes x=a=not b
+yes x=- -a
+yes x=+a
+yes x=a*-b
+yes x=a mod not b
+no  x=1(2)
+no  x="a"(1)
+no  x=(a)(1)
+no  x=(a).b
+no  x="a".b
+yes x=a!b!c
+yes x=.a!b
+yes x=!a
+no  x=a !b
+yes x=a. b
+no  x=a .b
+yes x=me
+yes x=me!a
+yes x=date
+yes x=date$
+yes x=error$(1)
+yes x=error
+yes x=input(1,#2)
+yes x=input$(1,2)
+no  x=input
+yes x=seek(1)
+yes x=string(1,"a")
+no  x=string
+no  x=len
+yes x=len(a)
+no  x=abs
+yes x=abs(1)
+yes x=array(1,2)
+no  x=array
+yes x=lbound(a)
+no  x=lbound
+no  x=circle
+no  x=circle(1)
+no  x=scale
+no  x=pset
+no  x=tab(1)
+no  x=spc(1)
+yes x=mid(a,1)
+yes x=line
+yes x=name
+no  x=name&a
+no  x=get(1)
+no  x=type
+yes x=property
+no  x=open
+no  x=close
+no  x=print
+no  x=next
+no  x=then
+no  x=any
+no  x=as
+no  x=byref
+no  x=optional
+no  x=shared
+no  x=until
+no  x=each
+no  x=in
+no  x=to
+yes x=step
+no  x=write
+no  x=write(1)
+yes x=lib
+no  x=attribute
+no  x=global
+no  x=static
+no  x=cdecl
+yes x=object
+no  x=long
+no  x=variant
+no  x=integer(1)
+no  x=event
+no  x=enum
+no  x=preserve
+no  x=withevents
+yes x=ptrsafe
+yes x=output
+no  x=debug
+no  x=debug.foo
+yes x=doevents
+yes x=doevents()
+no  x=typeof
+no  x=cint
+yes x=cint(1)
+yes x=lenb(1)
+no  x=sgn
+no  x=fix
+no  x=int
+yes x=nothing
+no  x=nothing.a
+yes x=true
+no  x=true(1)
+yes x=null
+yes x=empty
+no  x=is
+no  x=like
+no  x=call
+no  x=select
+no  x=with
+no  x=on
+no  x=let
+no  x=a;
+no  x=a b
+yes x=a()
+no  x=a(,)
+no  x=a(b,)
+no  x=a(b,,)
+yes x=a(byval b)
+yes x=a(b:=1)
+no  x=a(b:=1,2)
+no  x=a(b:=)
+no  x=a(#1)
+yes x=a.b$(1)
+yes x=a.b$
+yes x=a!b$
+no  x=[a]$
+no  x=a.1
+yes x=a.[b c]
+no  x=a.b c
+no  x=a!1
+no  x=addressof b
+no  x=addressof(b)
+no  x=(addressof b)
+no  x=addressof b.c+1
+yes x=a(addressof b)
+yes x=#1/2/2026#+1
+yes x=a=>b
+yes x=a=b=c
+no  x=&h
+no  x=&hg
+no  x=1.a
+no  x=1 2
+no  x=(a,b)
+no  x=()
+no  x=a+
+no  x=a and
+no  x=a..b
+no  x=a.!b
+yes x=a:b
+yes x=a like b like c
+no  x=not
+yes x=a is b
+yes x=a is not b
+yes x=a is not nothing
+yes x=a imp b eqv c
+no  x=a&b
+yes x=a &b
+no  x=a& b
+no  x=1e
+no  x=1e+
+no  x="a" "b"
+no  x="a"b
+no  x=a"b"
+no  x=$a
+no  x=a$b
+no  x=\
+no  x=a%%
+no  x=a?b
+no  x={a}
+yes x=a@
+no  x=`a
+yes x=new a.b
+yes x=new a.b.c
+no  x=new a(1)
+no  x=new a()
+no  x=new
+no  x=new "a"
+yes x=new [a b]
+yes x=-new a
+no  x=a new b
+no  x=(a)b
+no  x=a(1)b
+no  x=a(1)2
+yes x=me()
+yes x=me(1)
+yes x=a.me
+yes x=me.me
+no  x=currency
+no  x=single
+no  x=byte
+no  x=boolean
+no  x=longlong
+no  x=longptr
+no  x=resume
+no  x=return
+no  x=stop
+no  x=loop
+no  x=wend
+no  x=goto
+no  x=exit
+no  x=implements
+no  x=private
+no  x=public
+no  x=friend
+no  x=function
+no  x=sub
+yes x=module
+yes x=base
+yes x=compare
+yes x=explicit
+yes x=text
+yes x=binary
+yes x=random
+yes x=append
+yes x=access
+yes x=read
+yes x=alias
+yes x=mid
+yes x=reset
+yes x=width
+yes x=go
+no  x=local
+yes x=unload
+yes x=load
+yes x=beep
+no  x=endif
+no  x=elseif
+no  x=else
+no  x=case
+no  x=for
+no  x=do
+no  x=while
+no  x=if
+no  x=dim
+no  x=redim
+no  x=erase
+no  x=const
+no  x=declare
+no  x=defint
+no  x=lset
+no  x=rset
+no  x=put
+no  x=lock
+no  x=unlock
+no  x=raiseevent
+no  x=set
+no  x=paramarray
+no  x=option
+no  x=byval
+no  x=rem
+yes foo (1),2
+yes foo(1),2
+no  foo(1)(2)
+yes foo (1)+2
+yes foo (1).a
+yes foo -1
+yes foo +1
+yes foo - 1
+yes foo&1
+no  foo & 1
+no  foo*1
+yes foo=1=2
+no  foo a,
+yes foo ,a
+no  foo ,
+no  foo ,,
+no  foo(,)
+no  foo()
+no  foo a:=1,2
+yes foo byval a
+yes call foo(byval a)
+yes foo byval(a),1
+no  foo a:=
+no  foo a b
+no  call foo 1
+yes call a.b
+no  call (a)
+no  call a.b=1
+yes call foo(1).bar
+yes call foo(1).bar(2)
+yes call .a
+yes call [a]
+no  call
+no  call 1
+no  call foo(1) 2
+no  call foo,1
+no  foo #1
+no  foo(#1)
+no  (a)=1
+no  (a).b
+no  (a)
+no  1+1
+no  "a"
+no  "a".b
+yes .a
+yes .a=1
+yes !a=1
+no  !a
+yes [a1]
+yes [a1]=1
+yes [a1].select
+no  new collection
+no  new foo.bar
+no  a!b 1
+yes a%=1
+yes a$ 1
+yes a.b()=1
+yes a()=1
+no  -a
+no  not a
+no  @a
+no  a:=1
+no  a;
+no  a.
+no  a..b
+no  a.=1
+no  a.b.
+yes me=1
+no  me
+yes me.a 1
+no  me 1
+yes date=x
+yes date$="a"
+yes date
+yes date 1
+yes time=x
+yes time$="a"
+no  nothing
+no  true=1
+no  debug
+yes debug.print
+no  debug.foo
+no  debug.foo 1
+no  debug=1
+no  string=1
+no  string(1)=2
+no  array=1
+no  abs=1
+no  len=1
+no  len 1
+no  int 1
+no  cint 1
+no  long=1
+no  abs(1)
+no  lbound a
+yes a:
+yes a: beep
+yes 10
+yes 10:
+yes 10 beep
+yes 10a
+yes 10 a:
+yes 10: a: beep
+yes 10:a:
+yes a:b:beep
+yes a : beep
+yes a :beep
+yes x=1:a:beep
+no  -1 beep
+yes &h1 beep
+no  10.5 beep
+yes 10% beep
+yes 10& beep
+yes beep:
+yes beep: beep
+yes next:
+yes date:
+yes name:
+yes [a]:
+yes [a]: beep
+yes a%:beep
+yes stop:
+yes error:
+yes error: beep
+yes print:beep
+yes object: beep
+yes binary: beep
+no  on: beep
+no  true: beep
+no  string: beep
+no  sub: beep
+yes if a then b1:
+yes if a then 10
+yes if a then 10:b=1
+yes if a then 10 else 20
+yes if a then goto 10 else b
+yes if a goto 10
+yes if a then else b
+yes if a then b else
+yes if a then else
+yes if a then:b
+yes if a then:b=1\nend if
+yes if a then b:
+yes if a then b:else c
+yes if a then b:else:c
+yes if a then b else:c
+yes if a then:else:c
+yes if a then if b then c else d else e
+yes if a then if b then c else d:else e
+yes if a then for i=1 to 2:next
+yes if a then for i=1 to 2:b\nnext
+yes if a then do:loop
+no  if a then b end if
+yes if a then b:end if
+yes if a then b:c:end if
+yes if a then select case b:case 1:end select
+yes if a then with b:c:end with
+no  else if a then
+no  elseif
+no  elseif a
+yes elseif a then
+yes elseif a then b
+yes elseif a then:b
+yes else b
+yes else:b
+yes else b:c
+yes else
+yes endif
+yes end if:b
+no  end if b
+yes if a then 'x
+yes if a then rem x
+no  if a then dim b
+yes if a then const b=1
+no  if a
+no  if
+no  if then
+yes if a then b,c
+no  if a then b=1 c=2
+yes if a then exit sub:beep
+yes if a then end
+yes if a then:
+yes if (a)then b
+yes if a then _\nb else _\nc
+yes if a then b=1 else if c then d=1
+no  if a then b=1 elseif c then d=1
+yes if a then b=1 else if c then d=1 else e=1
+yes for i=1to 2
+no  for i=1 to 2 step
+no  for i=1 to 2 step 2 beep
+yes for a.b=1 to 2
+yes for a(1)=1 to 2
+yes for each a in b
+yes for each a.b in c
+yes for each a(1) in c
+yes for i%=1 to 2
+no  for i=1
+no  for i
+no  for
+no  for i=1 to
+no  for each a
+no  for each
+no  for each a in
+no  for each a in b,c
+no  for each in b
+no  next i j
+yes next i,j
+yes next i%
+yes next a.b
+no  next i,
+no  next ,i
+yes next
+no  next 1
+yes next i:beep
+yes for i=1 to 2:next i:b
+no  for each a as b in c
+no  for i as long=1 to 2
+yes for .a=1 to 2
+no  for i=1 to 2 beep
+yes do while a
+yes do until a
+no  do a
+yes do
+yes loop
+yes loop while a
+yes loop until a
+no  loop a
+yes do while a:loop
+no  do while
+no  loop until
+yes while a
+no  while
+yes wend
+no  wend a
+no  while a beep
+no  do while a beep
+yes select case a
+no  select a
+no  select case
+no  select case a b
+no  case
+yes case 1
+yes case is=1
+no  case is 1
+yes case>1
+yes case is>1,2
+yes case 1 to 2
+no  case 1 to
+no  case to 1
+yes case else
+no  case else b
+yes case else:b
+no  case else,1
+no  case 1 b
+yes case 1:b
+no  case 1,
+no  case ,1
+no  case is nothing
+yes case not 1
+yes case <1
+yes case =1
+no  case is >1 to 2
+yes case 1 to 2,is<3
+no  case is
+no  case 1 to 2 to 3
+no  end select b
+yes end select
+yes with a
+yes with new a
+yes with a:b:end with
+no  with
+yes with (a)
+no  with a b
+yes with .a
+yes with a(1)
+no  end with b
+yes end with
+no  exit
+no  exit sub b
+yes exit sub
+yes exit function
+yes exit property
+no  exit while
+no  exit select
+yes exit do
+yes exit for
+no  exit with
+no  exit if
+yes goto a
+yes goto 10
+no  goto a b
+no  goto
+yes goto &h1
+no  goto 1.5
+no  goto -1
+no  goto next
+yes goto name
+yes go to a
+yes go sub a
+yes goto a:beep
+yes on a goto b,c
+yes on a goto b
+no  on a goto
+no  on a goto ,b
+no  on a goto b,
+no  on a
+no  on
+yes on a gosub b,1
+yes on error goto a
+yes on error goto -1
+no  on error goto -2
+yes on error goto 0
+yes on error goto 1
+no  on error resume
+yes on error resume next
+no  on error resume a
+no  on error
+no  on error goto
+no  on error stop
+yes on local error goto a
+yes on local error resume next
+no  on error gosub a
+no  on error goto a b
+yes resume
+yes resume next
+yes resume 0
+yes resume a
+yes resume 10
+no  resume a b
+yes error 5
+yes error(5)
+no  error 5,6
+yes error=1
+yes error
+yes return
+no  return a
+yes raiseevent a
+yes raiseevent a()
+yes raiseevent a(1)
+no  raiseevent a 1
+yes raiseevent a.b
+no  raiseevent
+no  gosub
+yes gosub a
+no  gosub a b
+no  dim
+yes dim a
+no  dim a,
+no  dim ,a
+no  dim a as
+no  dim a as new
+yes dim a as new b
+yes dim a as new b.c
+yes dim a as b.c.d
+yes dim a as string*5
+yes dim a as string*b
+no  dim a as string*(b)
+no  dim a as string*b.c
+no  dim a as string*1+1
+no  dim a as string*
+no  dim a as long*5
+no  dim a$*5
+yes dim a as [b c]
+yes dim a() as long
+yes dim a(1) as long
+yes dim a(1 to 2,3)
+no  dim a(1 to)
+no  dim a(,)
+no  dim a(1,)
+yes dim a (1)
+yes dim a%()
+no  dim a()%
+no  dim a% as long
+no  dim a=1
+no  dim a as long=1
+yes dim shared a
+no  dim withevents a as b
+no  dim a as any
+yes dim a as object
+yes dim a as date
+no  dim a as variant()
+no  dim date as date
+yes dim name as string
+no  dim type as long
+no  dim a.b as long
+no  dim a b
+no  dim a as b c
+no  dim string as string
+no  dim abs as long
+no  dim len as long
+yes dim step as long
+yes dim property as long
+yes dim output as long
+yes dim access as long
+yes dim base as long
+yes dim line as long
+yes dim error as long
+yes dim object as long
+no  dim array as long
+no  dim next as long
+no  dim any as long
+no  dim to as long
+no  dim debug as long
+no  dim me as long
+no  dim true as long
+no  dim input as long
+no  dim tab as long
+yes dim lib as long
+no  dim optional as long
+no  dim print as long
+no  dim attribute as long
+no  dim circle as long
+no  dim scale as long
+no  dim cint as long
+no  dim doevents as long
+no  dim decimal as long
+no  dim cdecl as long
+yes dim binary as long
+yes dim reset as long
+yes dim append as long
+yes dim ptrsafe as long
+no  dim shared as long
+no  dim each as long
+no  dim in as long
+no  dim until as long
+yes dim go as long
+no  dim local as long
+yes dim load as long
+yes dim mid as long
+yes dim alias as long
+yes dim text as long
+yes dim width as long
+yes dim explicit as long
+yes dim compare as long
+yes dim random as long
+yes dim read as long
+no  dim write as long
+no  dim event as long
+no  dim enum as long
+no  dim preserve as long
+no  dim withevents as long
+no  dim friend as long
+no  dim global as long
+no  dim implements as long
+no  dim raiseevent as long
+no  dim endif as long
+no  dim byval as long
+no  dim lbound as long
+no  dim lenb as long
+no  dim inputb as long
+no  dim pset as long
+no  dim longlong as long
+no  dim longptr as long
+no  dim currency as long
+no  dim 1 as long
+no  dim a 1
+no  dim a;b
+yes static a
+yes static a as new b
+yes static a() as long
+yes private a
+yes public a as long
+no  private dim a
+yes const a=1
+no  const a
+yes const a as long=1,b$="a"
+no  const a()=1
+yes const a as string*5="a"
+no  const a as b=1
+yes const a as string="b" & c
+no  const
+no  const a=
+no  const a=1 b=2
+no  const a:=1
+yes private const a=1
+no  static const a=1
+no  const a as=1
+yes redim a(1)
+no  redim a
+no  redim a()
+yes redim a(1) as long
+yes redim preserve a(1),b(2)
+no  redim preserve
+no  redim
+yes redim a.b(1)
+yes redim a(1).b(2)
+no  redim a(1)(2)
+yes redim .a(1)
+yes redim a%(1)
+no  redim a!b(1)
+yes redim a(1) as string*5
+yes redim a(1) as new b
+yes redim a(1) as b.c
+no  redim a(1),
+yes redim [a](1)
+yes redim me.a(1)
+yes redim a(1 to 2,3 to 4)
+no  redim a(1)=2
+no  redim (a)(1)
+yes redim a().b(1)
+yes erase a
+yes erase a,b
+yes erase a.b
+yes erase a(1)
+no  erase
+yes erase a()
+no  erase a,
+no  erase (a)
+no  erase a b
+yes type a
+yes sub b()
+yes option explicit
+no  declare sub a lib "b"()
+no  event a()
+no  implements a
+yes defint a
+yes set a=b
+no  set a
+no  set a=
+yes set a=new b
+yes set a.b=c
+yes set .a=b
+yes set a(1)=b
+no  set
+yes set a=b=c
+no  set a=b c
+no  set a b
+no  set (a)=b
+yes set [a]=b
+yes set me=a
+no  set a:=b
+yes let a=b
+no  let a
+no  let a b
+yes let a.b=c
+yes let mid(a,1)=b
+no  let (a)=1
+no  let
+no  x=1 y=2
+no  x==1
+no  x=
+no  x+=1
+no  x=1,2
+no  x=y=
+no  =1
+no  x=(1
+no  x=1)
+no  x=(1))
+no  x.y=
+no  x.y 1 2
+yes lset a=b
+yes lset a.b=c
+yes rset a=b
+no  rset a
+no  lset
+yes mid(a,1)=b
+yes mid$(a,1,2)=b
+yes midb(a,1)=b
+yes midb$(a,1)=b
+no  mid a,1
+no  mid(a)=b
+no  mid a
+yes mid=1
+no  mid(a,1,2,3)=b
+no  mid()=b
+no  mid(a,1)
+yes mid(a.b(1),1)=b
+yes mid (a,1)=b
+no  mid(a:=1,2)=b
+yes open a for input as 1
+yes open a as 1
+yes open a as #1
+yes open a for input as#1
+yes open a for input access read as 1
+yes open a for random access read write lock read write as 1 len=5
+yes open a for input shared as 1
+no  open a for input
+no  open a for b as 1
+yes open a for output lock write as #1
+yes open a access read write as 1
+no  open a access write read as 1
+no  open a for input as 1 len 5
+no  open a for input as 1 len=
+no  open
+no  open a
+yes open(a)for input as 1
+yes open a shared as 1
+yes open a lock read as 1
+no  open a lock as 1
+no  open a for as 1
+no  open a for input as
+no  open a for input as 1 2
+no  open a for input lock read access read as 1
+yes open a for binary as#f
+yes open a for binary shared as (1)
+yes open a & b for append as freefile()
+no  open a,b
+no  open=1
+yes close
+yes close 1,#2
+no  close 1,
+yes close#1
+no  close 1 2
+yes close a:beep
+yes close(1)
+yes print a
+no  print #1
+yes print #1,
+yes print #1,a
+yes print 1,a
+no  print #1 a
+yes print
+no  print #1;a
+no  print #
+yes print #1,a b
+yes print #1,a,
+yes print #a.b,c
+yes print #(1),c
+yes print #1+1,c
+no  write #1
+yes write #1,
+yes write #1,a;b
+no  write 1,a
+no  write
+yes write #1,,
+yes write #1,a b
+yes write #1,spc(1)
+yes input #1,a
+no  input #1
+no  input 1,a
+no  input #1,
+no  input #1,a b
+no  input #1,1
+yes input #1,a.b,c(1)
+no  input a
+yes line input #1,a
+no  line input 1,a
+no  line input #1,a,b
+no  line input #1
+no  line input
+no  line a
+yes line=1
+yes line
+yes width #1,5
+no  width 1,5
+no  width #1
+yes width
+yes width=1
+no  width a
+yes get #1,,a
+yes get 1,2,a
+no  get #1,a
+no  get #1
+no  get #1,,
+no  get #1,,a,b
+yes get #1,,a(1)
+yes get #1,,1+1
+no  get
+no  get=1
+yes put #1,,a
+yes put 1,2,a
+yes put #1,,a+1
+yes put #1,,"a"
+no  put #1,a
+yes seek #1,2
+yes seek 1,2
+no  seek #1
+yes seek(1),2
+no  seek 1
+no  seek
+no  seek=1
+yes lock #1
+yes lock 1,2
+yes lock #1,1 to 2
+yes lock #1,to 2
+no  lock #1,1 to
+no  lock
+yes unlock #1,1 to 2
+yes unlock 1
+yes name a as b
+no  name a
+yes name=a
+yes name.b=1
+yes name (a) as b
+no  name(a)=b
+yes name "a" as "b"
+no  name a as
+yes name
+no  name a,b
+yes name a.b as c
+no  name a.b
+no  name "a"
+yes reset
+yes reset a
+yes reset=1
+yes reset 1
+no  reset()
+yes debug.print a;b
+yes debug.print a b
+yes debug.print a,,b
+yes debug.print a;;b
+yes debug.print ;
+yes debug.print ,a
+yes debug.print a;
+yes debug.print spc(1);a
+yes debug.print tab;a
+yes debug.print tab
+no  debug.print spc;a
+yes debug.print spc(1)a
+yes debug.print tab(1)a
+yes debug.print "a"b
+yes debug.print a"b"
+yes debug.print(1);2
+yes debug.print(1)2
+yes debug.print a;,b
+no  debug.assert
+no  debug.assert a,b
+yes debug.assert a
+yes debug.assert(a)
+no  debug.assert a;b
+no  debug . print a
+yes debug.? a
+no  debug.print a:=1
+no  debug.print byval a
+yes debug.print a=1
+yes debug.print -1;-2
+yes debug.print a -1
+yes debug.print a(1)"b"
+yes debug.print spc(1)+1
+no  x=debug.print
+yes x.print a;b
+yes x.print a b
+yes x.print spc(1);a
+yes x.y.print a;b
+yes x.y.print a,b
+yes me.print a;b
+yes x.print
+no  x.foo a;b
+no  x.foo spc(1)
+yes print a;b
+yes ? a;b
+yes ?
+yes ?a
+yes ? #1,a
+yes x.? a
+no  stop a
+yes stop
+yes stop:beep
+no  end a
+yes end
+yes end:beep
+no  end sub b
+yes end type
+yes end enum
+no  end foo
+yes doevents
+no  doevents()
+yes doevents 1
+yes load a
+yes unload me
+yes unload
+yes a.b.c 1
+yes a.b .c
+yes a.b.c=.d
+yes a.b .c=1
+yes circle (1,2),3
+yes x.circle (1,2),3
+yes x.line (1,2)-(3,4)
+yes x.line (1,2)-(3,4),5,bf
+yes x.line -(3,4)
+yes x.line step(1,2)-step(3,4)
+yes x.pset (1,2)
+yes x.pset step(1,2),3
+yes x.scale (1,2)-(3,4)
+yes scale (1,2)-(3,4)
+yes line (1,2)-(3,4)
+yes pset (1,2)
+yes x.scale
+yes x.circle step(1,2),3
+no  x.foo (1,2)
+no  x.foo (1,2)-(3,4)
+yes x.line=1
+yes :beep
+yes ::beep
+yes x=1::y=2
+yes x=1:
+no  x.y=z.w 1
+yes call x.print(1)
+yes beep 1
+yes chdir "a"
+yes chdir("a")
+yes x.next
+yes x.sub 1
+yes x.1
+yes x!y=1
+yes x!y.z 1
+yes x!y(1)=2
+no  x.y!z 1
+yes x.[a b] 1
+yes x . y
+yes x (1) = 2
+no  x(1) 2
+yes x(1).y 2
+no  x (1) . y
+no  x(1)!y 2
+yes x(1), 2
+yes x (1), 2
+no  x (1) (2)
+no  x(1)&2
+yes x (a) and b
+yes x (a) = b
+yes x.y (a) & b
+yes x.y (a) + b, c
+no  x a(1) b
+yes x=foo _\n .bar
+yes x=foo _\n (1)
+yes foo _\n .bar 1
+yes foo _\n (1), 2
+yes x=a.b _\n .c(1) _\n .d
+yes foo.bar _\n .baz
+yes foo.bar _\n .baz=1
+yes set a=b _\n .c
+yes with a _\n .b
+yes x=a _\n !b
+yes x=a. _\n b
+no  x=a(1) .b
+no  a(1) .b=1
+no  a(1) .b 1
+yes a .b=1
+no  a .b 1
+yes a .b
+yes a .b(1)=2
+yes a.b (1).c=2
+yes a.b (1).c 2
+yes a.b (1).c
+no  a.b(1) .c
+no  a.b (1) .c
+yes x=a.b (1)
+yes x=a (1).b
+yes x=a( _\n 1)
+yes a !b=1
+no  x=a [b]
+yes foo [b]
+yes foo[b]
+yes foo.bar.baz a,b
+yes foo.bar(1).baz a,b
+yes foo "a"
+yes foo"a"
+yes foo a:=1,b:=2
+yes foo 1,b:=2
+yes foo 1,,b:=2
+yes foo a,,b
+yes foo ,,b
+yes foo.bar ,b
+yes foo new collection
+yes foo not a
+yes foo typeof a is b
+yes foo addressof b
+yes foo addressof b.c,1
+no  foo (addressof b)
+yes x=foo(b,addressof c)
+yes foo #1/2/2026#
+yes foo true
+yes foo nothing
+yes foo me
+yes foo .a
+yes foo !a
+yes foo a=b
+yes foo a.b=1
+yes foo &hff
+yes foo - a
+yes foo -a,b
+yes foo-a
+yes foo.bar-1
+yes foo.bar - 1
+yes foo.bar -1
+yes foo(1)-1
+yes foo(1)+1,2
+yes foo(1) and 2
+yes foo(1)&"a"
+yes foo(1).a&"a"
+no  foo is a
+no  foo and a
+no  foo like a
+no  foo mod 2
+no  foo ^2
+no  foo/2
+no  foo\2
+no  foo<2
+yes foo&"a"
+no  foo & "a"
+yes foo.bar&"a"
+no  foo.bar & "a"
+yes foo(1)(2)=3
+yes foo(1)(2).a
+yes foo(1)(2).a 3
+no  foo(1)(2) 3
+yes foo(a:=1).b=2
+yes foo(,1)=2
+yes x=foo(,1)
+no  x=foo(,)
+no  x=foo(1,)
+yes x=foo(,,1)
+yes x=foo(1,,2)
+yes x=foo(1,,b:=2)
+yes x=foo(a:=1,b:=2)
+yes x=foo(byval a,1)
+no  x=foo(b c)
+yes debug.print a;tab(3);b;
+yes debug.print (a);(b)
+yes debug.print "a";
+yes debug.print "a",
+yes debug.print x.y (1)
+yes debug.print .a;.b
+yes debug.print not a
+yes debug.print a not b
+yes x.print "a";
+yes print #1,tab;a
+yes print #1,;a
+yes print #1, ,a
+yes print #f(1),a
+yes if a then b=1 else
+yes if a then b=1 :else c=1
+yes if a then b=1 else c=1:d=1
+yes if a then 10 else b
+yes if a then b else 10
+yes if a then _\n b=1
+yes if a then set b=c
+yes if a then b 1,2 else c 3,4
+yes if a then b.c else b.d
+yes if a then debug.print b; else c
+yes if a then debug.print b, else c
+yes if a then print #1,b else c
+yes if a then return else resume next
+yes if a then resume else resume 0
+yes if a then erase b else erase c
+yes if a then b (1) else c
+yes if a then open b for input as 1 else close
+yes if a then on error goto 0 else end
+yes if a then on b goto 1,2 else c
+yes if a then if b then c
+no  if a then if b then
+yes if not a then b
+no  if a then b elseif c then d
+yes if a then else if b then c
+yes if a then b: else c
+yes if a then lbl: b
+yes if a then 10: b
+no  if a then 10 b
+no  if a then goto 10 b
+no  if a then b else c else d
+no  if a then dim b as long
+yes if a then static b
+yes if a then redim b(1)
+yes if a then loop
+yes if a then next
+yes if a then wend
+yes if a then end with
+yes if a then exit for else exit do
+yes if a then case 1
+no  if a then end sub
+no  raiseevent a(1,b:=2)
+no  raiseevent a(1),2
+yes x=a(1)(2)
+yes x=.a
+yes x=a.print
+yes x=a.print(1)
+yes x=a.b.c(1)!d
+yes x=a!b(1)(2).c
+no  a!b
+yes a!b.c
+yes a.b.c
+yes me!a=1
+yes .a 1,2
+yes .a.b 1
+yes .a(1).b 1
+no  .a(1) 2
+yes .a (1),2
+yes !a.b 1
+yes [a1](1)=2
+yes [a1] 1
+yes a.[b]
+yes a.[b]=1
+yes date(1)=2
+yes x=true and false
+yes x=a.date
+yes x=string$(1,"a")
+yes x=chr$(1)&b
+yes x=left$(a,1)&b
+no  x=a &hff
+no  x=a& hff
+yes x=a+&hff
+yes x=inputb(1,2)
+yes x=inputb$(1,2)
+yes x=me.a(1)
+yes x=a is me
+yes x=nothing is a
+yes x=typeof me is b.c
+yes x=typeof a is b is c
+yes x=typeof a is [b]
+yes x=not typeof a is b or c
+yes x=typeof .a is b
+yes x=typeof a!b is c
+no  x=typeof a+1 is b
+no  x=typeof 1 is b
+yes x=typeof a is object
+no  x=typeof a is long
+yes x=new a+1
+yes x=a.b$&c
+yes x=a^-b
+yes x=a^-b+c
+yes x=a^-b*c
+yes x=a^+b
+yes x=a>-b
+yes x=a&-b
+yes x=a and not b
+yes x=+ +a
+yes x=a + +b
+yes x=a is not b and c
+yes x=not a is b
+yes x=a=not b=c
+yes x=2^--a
+yes x=2*not a
+yes x=(a)&(b)
+yes x=a mod-b
+yes x=not(a)
+yes x=-(a)
+yes x=(typeof a is b)
+yes foo _\n
+no  dim a, _\n 'x
+yes select case a:case 1 to 2
+yes const a=1, _\n b=2
+yes dim a as new b, c as d
+yes case "a" to "b", "c"
+yes a.b.c(1)=2
+no  x=a.b:=1
+yes set x=a.b(1)(2)
+yes x=a(b)(c)!d.e
+yes x.y z:=1
+yes x.y 1,z:=2
+no  x.y z:=1,2
+yes x=error(1)
+yes x=[a](1)
+yes x=[a].b
+yes x=[a]!b
+yes x=[a!b].c
+yes x="a"&[b]
+yes erase a.b(1).c
+yes erase .a
+yes line input#1,a
+yes print#1,a
+yes write#1,a
+yes input#1,a
+yes get#1,,a
+yes put#1,,a
+yes seek#1,2
+yes lock#1
+yes unlock#1
+yes open"a"for input as#1
+yes close#1,#2
+yes x=a!
+yes x=a!+1
+yes x=a#+1
+yes x=1!+1
+# KNOWN DIFFERENCES
+# `^` directly after a name is a type with 64 bits, but the operator with 32 bits
+no! x=2^-a^2
+no! x=a^b^c
+no! x=-a^2
+no! x=a*-b^c
+no! x=a^2^-b^2
+# The editor drops the first value: this becomes `x = Not b`
+yes! x=a not b
+yes! x=a^not b
+# Rare, and the name or the number is the mistake
+yes! x=decimal
+no! 99999999999 beep
+no! dim [a b] as long
+no! let date=a
+no! x=date(1)
+# Rare calls
+no! call foo()()
+no! mid(a,1).b=c
+no! .print a;b
+no! x.line 1
+no! a!b(1)
+# Reported on the next line, as the missing end of the procedure
+no! if a then sub b()
+# Not understood. The editor accepts `width #1, 2` with a space
+no! width#1,2

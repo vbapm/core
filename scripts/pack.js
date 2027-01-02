@@ -83,6 +83,7 @@ async function main() {
 	const src_files = Object.values(manifest.src).map(src => {
 		return join(dir, typeof src === "string" ? src : src.path);
 	});
+	const declaration_files = Object.values(manifest.declarations ?? {}).map(path => join(dir, path));
 
 	const files = ls(dir)
 		.filter(file => {
@@ -92,7 +93,8 @@ async function main() {
 				IS_CHANGELOG.test(file) ||
 				IS_LICENSE.test(file) ||
 				IS_NOTICE.test(file) ||
-				src_files.includes(file)
+				src_files.includes(file) ||
+				declaration_files.includes(file)
 			);
 		})
 		.reduce((memo, file) => {

@@ -1,0 +1,90 @@
+# The arguments of procedures, properties and events, and the members of `Me`.
+no  S|Sub Q(a)\nEnd Sub\nSub P()\nQ\nEnd Sub
+yes S|Sub Q(a)\nEnd Sub\nSub P()\nQ 1\nEnd Sub
+no  S|Sub Q(a)\nEnd Sub\nSub P()\nCall Q\nEnd Sub
+no  S|Sub Q(a)\nEnd Sub\nSub P()\nQ 1, 2\nEnd Sub
+no  S|Sub Q()\nEnd Sub\nSub P()\nQ 1\nEnd Sub
+no  S|Sub Q()\nEnd Sub\nSub P()\nQ (1)\nEnd Sub
+yes S|Sub Q(Optional a)\nEnd Sub\nSub P()\nQ\nEnd Sub
+no  S|Sub Q(Optional a)\nEnd Sub\nSub P()\nQ 1, 2\nEnd Sub
+no  S|Sub Q(a, b)\nEnd Sub\nSub P()\nQ , 2\nEnd Sub
+yes S|Sub Q(Optional a, Optional b)\nEnd Sub\nSub P()\nQ , 2\nEnd Sub
+no  S|Sub Q(a, Optional b)\nEnd Sub\nSub P()\nQ 1,\nEnd Sub
+no  S|Sub Q(a)\nEnd Sub\nSub P()\nQ 1,\nEnd Sub
+yes S|Sub Q(a, ParamArray b())\nEnd Sub\nSub P()\nQ 1, , 2\nEnd Sub
+no  S|Sub Q(a, ParamArray b())\nEnd Sub\nSub P()\nQ\nEnd Sub
+yes S|Sub Q(a, b)\nEnd Sub\nSub P()\nQ b:=1, a:=2\nEnd Sub
+yes S|Sub Q(a, b)\nEnd Sub\nSub P()\nQ A:=1, B:=2\nEnd Sub
+no  S|Sub Q(a, b)\nEnd Sub\nSub P()\nQ 1, a:=2\nEnd Sub
+no  S|Sub Q(a, b)\nEnd Sub\nSub P()\nQ 1, c:=2\nEnd Sub
+no  S|Sub Q(a, b)\nEnd Sub\nSub P()\nQ a:=1, a:=2\nEnd Sub
+no  S|Sub Q(a, b)\nEnd Sub\nSub P()\nQ a:=1\nEnd Sub
+yes S|Sub Q(a, Optional b)\nEnd Sub\nSub P()\nQ a:=1\nEnd Sub
+no! S|Sub Q(a, ParamArray b())\nEnd Sub\nSub P()\nQ a:=1\nEnd Sub
+no  S|Sub Q(a, ParamArray b())\nEnd Sub\nSub P()\nQ 1, b:=2\nEnd Sub
+no  S|Function Q(a)\nEnd Function\nSub P()\nDebug.Print Q\nEnd Sub
+no  S|Function Q(a)\nEnd Function\nSub P()\nDebug.Print Q()\nEnd Sub
+yes S|Function Q(a)\nEnd Function\nSub P()\nDebug.Print Q(1)(2)\nEnd Sub
+yes S|Function Q()\nEnd Function\nSub P()\nDebug.Print Q(1)\nEnd Sub
+no  S|Function Q() As Long\nEnd Function\nSub P()\nDebug.Print Q(1)\nEnd Sub
+no  S|Function Q() As String\nEnd Function\nSub P()\nDebug.Print Q(1)\nEnd Sub
+yes S|Function Q() As Object\nEnd Function\nSub P()\nDebug.Print Q(1)\nEnd Sub
+no  S|Function Q() As Long()\nEnd Function\nSub P()\nDebug.Print Q(1)\nEnd Sub
+yes S|Function Q() As Collection\nEnd Function\nSub P()\nDebug.Print Q(1)\nEnd Sub
+yes S|Function Q()\nEnd Function\nSub P()\nQ 1\nEnd Sub
+yes S|Function Q()\nEnd Function\nSub P()\nDebug.Print Q(1, 2)\nEnd Sub
+yes S|Function Q()\nEnd Function\nSub P()\nDebug.Print Q()(1)\nEnd Sub
+no  S|Function Q(a)\nEnd Function\nSub P()\nDebug.Print Q(1, 2)\nEnd Sub
+no  S|Function Q(a) As Object\nEnd Function\nSub P()\nDebug.Print Q(1, 2)\nEnd Sub
+yes S|Function Q(Optional a)\nEnd Function\nSub P()\nDebug.Print Q.x\nEnd Sub
+no  S|Function Q(a) As Object\nEnd Function\nSub P()\nDebug.Print Q.x\nEnd Sub
+yes S|Function Q(a)\nx = Q\nEnd Function
+no  S|Function Q(a)\nx = Q()\nEnd Function
+no  S|Function Q(a)\nx = Q(1, 2)\nEnd Function
+yes S|Function Q(a)\nQ(1) = 2\nEnd Function
+yes S|Function Q()\nQ(1) = 2\nEnd Function
+no  S|Function Q() As Long\nQ(1) = 2\nEnd Function
+no  S|Function Q(a) As Long\nQ(1) = 2\nEnd Function
+no  S|Function Q() As Long()\nQ(1) = 2\nEnd Function
+no  S|Function Q(a) As Long()\nQ(1) = 2\nEnd Function
+no  S|Function Q(a, b)\nQ(1) = 2\nEnd Function
+no  S|Function Q(a, b)\nx = Q(1)\nEnd Function
+yes S|Function Q(a)\nWith Q\nEnd With\nEnd Function
+no  S|Function Q(a)\nQ\nEnd Function
+yes S|Function Q(a)\nQ 1\nEnd Function
+no  S|Sub Q()\nEnd Sub\nSub P()\nx = Q\nEnd Sub
+no  S|Sub Q()\nEnd Sub\nSub P()\nx = Q()\nEnd Sub
+no  S|Sub Q(a)\nEnd Sub\nSub P()\nx = Q(1)\nEnd Sub
+no  S|Sub Q(a)\nEnd Sub\nSub P()\nx = AddressOf Q\nEnd Sub
+no  S|Sub Q(a)\nEnd Sub\nSub P()\nDim Q(1)\nx = Q(1, 2, 3)\nEnd Sub
+no  S|Property Get Q(a)\nEnd Property\nSub P()\nx = Q\nEnd Sub
+yes S|Property Get Q(a)\nEnd Property\nSub P()\nx = Q(1)\nEnd Sub
+no  S|Property Get Q(a)\nEnd Property\nSub P()\nx = Q(1, 2)\nEnd Sub
+yes S|Property Let Q(a, v)\nEnd Property\nSub P()\nQ(1) = 2\nEnd Sub
+no  S|Property Let Q(a, v)\nEnd Property\nSub P()\nQ = 2\nEnd Sub
+no  S|Property Let Q(v)\nEnd Property\nSub P()\nQ(1) = 2\nEnd Sub
+yes S|Property Get Q()\nEnd Property\nSub P()\nQ(1) = 2\nEnd Sub
+no  S|Property Get Q()\nEnd Property\nSub P()\nQ\nEnd Sub
+no  S|Private Declare PtrSafe Function Q Lib "kernel32" (ByVal a As Long) As Long\nSub P()\nx = Q\nEnd Sub
+no  S|Private Declare PtrSafe Function Q Lib "kernel32" (ByVal a As Long) As Long\nSub P()\nx = Q(1, 2)\nEnd Sub
+no  S|Private Declare PtrSafe Function Q Lib "kernel32" (ByVal a As Long) As Long\nSub P()\nQ 1, 2\nEnd Sub
+no  S|Private Declare PtrSafe Sub Q Lib "kernel32" Alias "Sleep" (ByVal a As Long)\nSub P()\nQ\nEnd Sub
+yes C|Event E(a)\nSub P()\nRaiseEvent E(1)\nEnd Sub
+no  C|Event E(a)\nSub P()\nRaiseEvent E\nEnd Sub
+no  C|Event E(a)\nSub P()\nRaiseEvent E()\nEnd Sub
+no  C|Event E(a)\nSub P()\nRaiseEvent E(1, 2)\nEnd Sub
+yes C|Event E()\nSub P()\nRaiseEvent E()\nEnd Sub
+yes C|Event E(a)\nSub P()\nRaiseEvent e(1)\nEnd Sub
+no  C|Event E(a)\nSub P()\nRaiseEvent E(a:=1)\nEnd Sub
+no  C|Event E(a)\nSub P()\nRaiseEvent F(1)\nEnd Sub
+no! C|Event E(a)\nSub P()\nE 1\nEnd Sub
+no  C|Event E(a)\nSub P()\nMe.Q\nEnd Sub\nSub Q(a)\nEnd Sub
+no  C|Sub P()\nMe.Q\nEnd Sub
+no  C|Sub P()\nMe.Q 1, 2\nEnd Sub\nSub Q(a)\nEnd Sub
+no  C|Sub P()\nMe.Q 1\nEnd Sub\nPrivate Sub Q(a)\nEnd Sub
+no! S|Sub Q(a)\nEnd Sub\nSub P()\nT.Q\nEnd Sub
+no! S|Sub Q(a)\nEnd Sub\nSub P()\nT.Q 1, 2\nEnd Sub
+no! S|Sub Q(a)\nEnd Sub\nSub P()\nT.R 1\nEnd Sub
+no! S|Sub Q(a As Long)\nEnd Sub\nSub P()\nQ ByVal 1\nEnd Sub
+yes S|Sub Q(ByVal a As Long, ByVal b As Long)\nEnd Sub\nSub P()\nQ (1), (2)\nEnd Sub
+no  S|Sub Q(a() As Long)\nEnd Sub\nSub P()\nDim n As Long\nQ n\nEnd Sub

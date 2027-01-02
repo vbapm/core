@@ -57,6 +57,7 @@
         "build": "node scripts/ensure-fresh-build.ts",
         "build:js": "rimraf lib && rolldown -c rolldown.config.mjs",
         "build:check": "node scripts/ensure-fresh-build.ts",
+        "build:wasm": "node parser/build-wasm.mjs src/vba/vba_syntax.wasm",
         "build:lib": "run-s build:js && tsc -p tsconfig.build.json",
         "build:cli": "cross-env VBAPM_STANDALONE=1 run-s build:js && node scripts/build-mode.ts production && node scripts/ensure-vendor",
         "build:dev": "pnpm run build:dev:bundle && node scripts/build-mode.ts development",

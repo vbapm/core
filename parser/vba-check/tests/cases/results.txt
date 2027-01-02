@@ -1,0 +1,45 @@
+# The name of a function in its own code: its result, or a call if arguments follow.
+no  S|Function f() As String()\nReDim f(0)\nf(0) = "a"\nEnd Function
+no  S|Function f() As String()\nf(0) = "a"\nEnd Function
+no  S|Function f(a) As String()\nReDim f(0)\nf(0) = "a"\nEnd Function
+no  S|Function f(a, b) As String()\nReDim f(0)\nf(0) = "a"\nEnd Function
+no  S|Function f(a) As String()\nReDim f(0)\nf(0, 1) = "a"\nEnd Function
+no  S|Function f(Optional a) As Long()\nf(0) = 1\nEnd Function
+no  S|Property Get f() As String()\nReDim f(0)\nf(0) = "a"\nEnd Property
+no  S|Function f() As String()\nReDim f(0)\nDebug.Print f(0)\nEnd Function
+no  S|Function f() As String()\nReDim f(0)\nDim x\nx = f(0)\nEnd Function
+no  S|Function f() As String()\nReDim Preserve f(0)\nMid(f(0), 1, 1) = "a"\nEnd Function
+no  S|Function f() As String()\nReDim f(0)\nInput #1, f(0)\nEnd Function
+no  S|Function f() As String()\nReDim f(0)\nLSet f(0) = "a"\nEnd Function
+no  S|Function f() As Collection()\nReDim f(0)\nSet f(0) = New Collection\nEnd Function
+no  S|Function f() As Variant()\nReDim f(0)\nf(0) = 1\nEnd Function
+no  S|Function f() As Long\nf(0) = 1\nEnd Function
+no  S|Function f(a) As Long\nf(0) = 1\nEnd Function
+yes S|Function f(a)\nf(0) = 1\nEnd Function
+no  S|Function f(a, b)\nf(0) = 1\nEnd Function
+no  S|Function f(a, b)\nReDim f(0)\nf(0) = 1\nEnd Function
+no  S|Function f(a, b) As Object\nf(0) = 1\nEnd Function
+no  S|Type u\nx As Long\nEnd Type\nFunction f() As u()\nReDim f(0)\nf(0).x = 1\nEnd Function
+no  S|Type u\nx As Long\nEnd Type\nFunction f(a, b) As u()\nReDim f(0)\nf(0).x = 1\nEnd Function
+yes S|Type u\nx As Long\nEnd Type\nFunction f() As u\nf.x = 1\nEnd Function
+yes S|Function f() As String()\nReDim f(0)\nDebug.Print UBound(f)\nEnd Function
+yes S|Function f(a) As String()\nReDim f(0)\nDebug.Print UBound(f)\nEnd Function
+yes S|Function f() As String()\nReDim f(0)\nErase f\nEnd Function
+yes S|Function f() As String()\nReDim f(0)\nDim i\nFor Each i In f\nNext\nEnd Function
+no  S|Function f() As String()\nReDim f(0)\nFor f(0) = 1 To 2\nNext\nEnd Function
+no  S|Function f() As Long()\nReDim f(0)\nFor f(0) = 1 To 2\nNext\nEnd Function
+no  S|Function g() As String()\nEnd Function\nFunction f()\ng(0) = "a"\nEnd Function
+no  S|Function f() As String()\nReDim f(0)\nf(0)\nEnd Function
+no  S|Function f() As String()\nReDim f(0)\nIf f(0) = "a" Then f(0) = "b"\nEnd Function
+no  C|Event E()\nSub P()\nRaiseEvent E(1)\nEnd Sub
+no  C|Enum e\nx\nEnd Enum\nEnum e\ny\nEnd Enum
+no  S|Function f(a, b) As Collection\nSet f = New Collection\nf(1, 2)\nEnd Function
+no  S|Function f(a, b) As Collection\nSet f = New Collection\nf.Add 1\nDebug.Print f(1)\nEnd Function
+yes S|Function f(a, b) As Collection\nSet f = New Collection\nDebug.Print f(1, 2)\nEnd Function
+yes S|Function f() As Collection\nSet f = New Collection\nDebug.Print f(1)\nEnd Function
+yes S|Const S = 1\nSub P()\nConst S = 2\nEnd Sub
+no  C|Private Const S = 1\nConst S = 2
+no  S|Sub P()\nPrint Me.x\nEnd Sub
+no  S|Sub P(Optional a, Optional b As Long = 1)\nP , 2\nP 1,\nEnd Sub
+no  S|Sub Q(a, b)\nEnd Sub\nSub P()\nQ 1,\nEnd Sub
+no  S|Sub Q(a, b As Long)\nEnd Sub\nSub P()\nQ , 1\nEnd Sub

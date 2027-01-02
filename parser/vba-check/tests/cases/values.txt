@@ -1,0 +1,100 @@
+# What can be done with each type of value: loops, members, indexes, `With` and `Set`.
+no  S|Sub P()\nDim n As Long\nDim i\nFor Each i In n\nNext\nEnd Sub
+no  S|Sub P()\nDim n As String\nDim i\nFor Each i In n\nNext\nEnd Sub
+yes S|Sub P()\nDim n\nDim i\nFor Each i In n\nNext\nEnd Sub
+yes S|Sub P()\nDim n As Object\nDim i\nFor Each i In n\nNext\nEnd Sub
+yes S|Sub P()\nDim n(1) As Long\nDim i\nFor Each i In n\nNext\nEnd Sub
+no  S|Sub P()\nDim n(1) As Long\nDim i As Long\nFor Each i In n\nNext\nEnd Sub
+no  S|Sub P()\nDim n As Collection\nDim i As Long\nFor Each i In n\nNext\nEnd Sub
+no  S|Sub P()\nDim n As Collection\nDim i As String\nFor Each i In n\nNext\nEnd Sub
+yes S|Sub P()\nDim n As Collection\nDim i As Object\nFor Each i In n\nNext\nEnd Sub
+no  S|Sub P()\nDim n(1) As Object\nDim i As Object\nFor Each i In n\nNext\nEnd Sub
+no  S|Sub P()\nDim n(1)\nDim i As Object\nFor Each i In n\nNext\nEnd Sub
+no  S|Sub P()\nDim n As Collection\nDim i(1)\nFor Each i In n\nNext\nEnd Sub
+no  S|Sub P()\nDim i As String\nFor i = 1 To 2\nNext\nEnd Sub
+no  S|Sub P()\nDim i As Object\nFor i = 1 To 2\nNext\nEnd Sub
+yes S|Sub P()\nDim i(1)\nFor i(0) = 1 To 2\nNext\nEnd Sub
+no  S|Sub P()\nDim n As Long\nDebug.Print LBound(n)\nEnd Sub
+no  S|Sub P()\nDim n As Long\nDebug.Print UBound(n, 1)\nEnd Sub
+yes S|Sub P()\nDim n\nDebug.Print LBound(n)\nEnd Sub
+no  S|Sub P()\nDim n As Object\nDebug.Print LBound(n)\nEnd Sub
+no  S|Sub P()\nDim n As Collection\nDebug.Print LBound(n)\nEnd Sub
+no  S|Sub P()\nDim n As String\nDebug.Print LBound(n)\nEnd Sub
+no  S|Sub P()\nDebug.Print LBound(1)\nEnd Sub
+no  S|Function LBound(a)\nEnd Function\nSub P()\nDim n As Long\nDebug.Print LBound(n)\nEnd Sub
+no! S|Sub P()\nDim n As Long\nDebug.Print VBA.LBound(n)\nEnd Sub
+no  S|Sub P()\nDim n As Long\nn(1) = 2\nEnd Sub
+no  S|Sub P()\nDim n As Long\nDebug.Print n(1)\nEnd Sub
+no  S|Sub P()\nDim n As Long\nDebug.Print n()\nEnd Sub
+no  S|Sub P()\nDim n As String\nDebug.Print n(1)\nEnd Sub
+no  S|Sub P()\nDim n As Date\nDebug.Print n(1)\nEnd Sub
+yes S|Sub P()\nDim n\nDebug.Print n(1)\nEnd Sub
+yes S|Sub P()\nDim n\nDebug.Print n()\nEnd Sub
+yes S|Sub P()\nDim n As Object\nDebug.Print n(1)\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nDebug.Print n(1)\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nSub P()\nDim n As e\nDebug.Print n(1)\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nSub P()\nDebug.Print x(1)\nEnd Sub
+no  S|Dim n As Long\nSub P()\nDebug.Print n(1)\nEnd Sub
+no  S|Sub P()\nDim n As Long\nn 1\nEnd Sub
+no  S|Sub P()\nDim n As Long\nCall n(1)\nEnd Sub
+no  S|Sub P()\nDim n As Long\nn\nEnd Sub
+no  S|Sub P()\nDim n\nn\nEnd Sub
+yes S|Sub P()\nDim n As Object\nn\nEnd Sub
+no  S|Sub P()\nDim n(1) As Long\nDebug.Print n(1, 2)\nEnd Sub
+no  S|Sub P()\nDim n(1) As Long\nn(1, 2) = 1\nEnd Sub
+no  S|Sub P()\nDim n(1, 1) As Long\nn(1) = 1\nEnd Sub
+yes S|Sub P()\nDim n() As Long\nn(1, 2) = 1\nEnd Sub
+yes S|Sub P()\nDim n(1) As Long\nn(5) = 1\nEnd Sub
+no  S|Sub P()\nDim n(1) As Long\nn = 1\nEnd Sub
+no  S|Sub P()\nDim n(1)\nn = Array(1)\nEnd Sub
+yes S|Sub P()\nDim n()\nn = Array(1)\nEnd Sub
+no! S|Sub P()\nDim n() As Long\nn = 1\nEnd Sub
+no  S|Sub P()\nDim n(1) As Object\nSet n = Nothing\nEnd Sub
+no  S|Sub P()\nDim n() As Object\nSet n = Nothing\nEnd Sub
+no  S|Sub P()\nDim n As Long\nn.x = 1\nEnd Sub
+no  S|Sub P()\nDim n As Long\nDebug.Print n.x\nEnd Sub
+no  S|Sub P()\nDim n As String\nDebug.Print n.x\nEnd Sub
+yes S|Sub P()\nDim n\nDebug.Print n.x\nEnd Sub
+no  S|Sub P()\nDim n(1) As Object\nDebug.Print n.x\nEnd Sub
+no  S|Sub P()\nDim n As Long\nDebug.Print n!x\nEnd Sub
+no  S|Sub P()\nDim n As Long\nWith n\nEnd With\nEnd Sub
+yes S|Sub P()\nDim n\nWith n\nEnd With\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nDebug.Print n.y\nEnd Sub
+yes S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nDebug.Print n.X\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n(1) As u\nDebug.Print n(1).y\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nWith n\n.y = 1\nEnd With\nEnd Sub
+no! S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nn = 1\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nSet n = Nothing\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nSub P()\nDebug.Print e.y\nEnd Sub
+no! S|Enum e\nx\nEnd Enum\nSub P()\nDebug.Print e\nEnd Sub
+no  S|Sub P()\nDim n As Long\nSet n = Nothing\nEnd Sub
+no  S|Sub P()\nDim n As String\nSet n = Nothing\nEnd Sub
+yes S|Sub P()\nDim n\nSet n = Nothing\nEnd Sub
+no  S|Sub P()\nDim n(1) As Long\nSet n(1) = Nothing\nEnd Sub
+yes S|Sub P()\nDim n(1)\nSet n(1) = Nothing\nEnd Sub
+no  S|Dim n As Long\nSub P()\nSet n = Nothing\nEnd Sub
+no  S|Sub P(n As Long)\nSet n = Nothing\nEnd Sub
+no  S|Function P() As Long\nSet P = Nothing\nEnd Function
+yes S|Function P()\nSet P = Nothing\nEnd Function
+no  S|Function P$()\nSet P = Nothing\nEnd Function
+no  S|Sub P()\nDim n As Object\nSet n = 1\nEnd Sub
+no  S|Sub P()\nDim n\nSet n = 1\nEnd Sub
+no  S|Sub P()\nDim n\nSet n = "a"\nEnd Sub
+no! S|Sub P()\nDim n\nSet n = 1 + 1\nEnd Sub
+no  S|Sub P()\nDim n, m As Long\nSet n = m\nEnd Sub
+yes S|Sub P()\nDim n, m As Object\nn = m Is Nothing\nEnd Sub
+no  S|Sub P()\nDim n As Long\nDebug.Print n Is Nothing\nEnd Sub
+yes S|Sub P()\nDim n\nDebug.Print n Is Nothing\nEnd Sub
+no  S|Sub P()\nDim n As New Long\nEnd Sub
+no  S|Sub P()\nDim n As New Object\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As New u\nEnd Sub
+yes S|Sub Q(ParamArray a())\nEnd Sub\nSub P()\nQ\nQ 1\nQ 1, 2\nEnd Sub
+yes S|Sub P()\nDim d As Object\nSet d("c") = 7\nEnd Sub
+no  S|Sub P()\nDim v(1 To 2)\nSet v(1) = 5\nEnd Sub
+yes S|Sub P()\nDim v\nSet v(1) = 5\nEnd Sub
+yes S|Sub P()\nDim v\nSet v.x = 5\nEnd Sub
+yes S|Sub P()\nDim v As New Collection\nSet v("a") = "b"\nEnd Sub
+yes S|Sub P()\nDim d As Object, n As Long\nSet d("c") = n\nEnd Sub
+yes S|Sub P()\nDim d As Object\nSet d!c = 7\nEnd Sub
+no  S|Sub P()\nDim v\nIf v Is 5 Then\nEnd If\nEnd Sub
+no  S|Sub Q(a, b)\nEnd Sub\nSub P()\nQ a:=1, a:=2, b:=3\nEnd Sub

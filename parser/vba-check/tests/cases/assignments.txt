@@ -1,0 +1,86 @@
+# New values for constants, procedures and arrays, and the bounds of arrays.
+no  S|Const c = 1\nSub P()\nc = 2\nEnd Sub
+yes S|Const c = 1\nSub P()\nDim c\nc = 2\nEnd Sub
+yes S|Const c = 1\nSub P(c)\nc = 2\nEnd Sub
+no  S|Sub P()\nConst c = 1\nc = 2\nEnd Sub
+no  S|Sub P()\nConst c = 1\nLet c = 2\nEnd Sub
+no  S|Sub P()\nConst c = 1\nSet c = Nothing\nEnd Sub
+no  S|Sub P()\nConst c = "a"\nMid(c, 1) = "b"\nEnd Sub
+no  S|Sub P()\nConst c = "a"\nLSet c = "b"\nEnd Sub
+no  S|Sub P()\nConst c = 1\nFor c = 1 To 2\nNext\nEnd Sub
+no  S|Sub P()\nConst c = 1\nFor Each c In Array(1)\nNext\nEnd Sub
+no  S|Sub P()\nConst c = 1\nInput #1, c\nEnd Sub
+no  S|Sub P()\nConst c = 1\nLine Input #1, c\nEnd Sub
+no  S|Sub P()\nConst c = 1\nGet #1, , c\nEnd Sub
+yes S|Sub P()\nConst c = 1\nPut #1, , c\nEnd Sub
+no  S|Sub P()\nConst c = 1\nReDim c(1)\nEnd Sub
+no  S|Sub P()\nConst c = 1\nErase c\nEnd Sub
+yes S|Sub P()\nConst c = 1\nQ c\nEnd Sub\nSub Q(a)\na = 2\nEnd Sub
+no  S|Sub P()\nConst c = 1\nc(1) = 2\nEnd Sub
+no  S|Sub P()\nConst c = 1\nDebug.Print c()\nEnd Sub
+no  S|Sub P()\nConst c = 1\nDebug.Print c(1)\nEnd Sub
+no  S|Sub P()\nConst c = 1\nDebug.Print c.x\nEnd Sub
+no  S|Sub P()\nConst c = 1\nc\nEnd Sub
+yes S|Sub P()\nConst c = 1\nDim a(c) As Long\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nSub P()\nx = 2\nEnd Sub
+no! S|Enum e\nx\nEnd Enum\nSub P()\ne = 2\nEnd Sub
+no  S|Enum e\nx\nEnd Enum\nSub P()\ne.x = 2\nEnd Sub
+no  S|Sub Q()\nEnd Sub\nSub P()\nQ = 2\nEnd Sub
+yes S|Function Q()\nEnd Function\nSub P()\nQ = 2\nEnd Sub
+yes S|Function Q() As Object\nEnd Function\nSub P()\nQ = 2\nEnd Sub
+yes S|Function Q()\nEnd Function\nSub P()\nSet Q = Nothing\nEnd Sub
+yes S|Function Q(a)\nEnd Function\nSub P()\nQ(1) = 2\nEnd Sub
+yes S|Function Q()\nEnd Function\nSub P()\nDim Q\nQ = 2\nEnd Sub
+no  S|Sub P()\nP = 1\nEnd Sub
+yes S|Property Get Q()\nEnd Property\nSub P()\nQ = 2\nEnd Sub
+yes S|Property Get Q() As Object\nEnd Property\nSub P()\nQ = 2\nEnd Sub
+yes S|Property Get Q()\nEnd Property\nSub P()\nSet Q = Nothing\nEnd Sub
+yes S|Property Let Q(v)\nEnd Property\nSub P()\nQ = 2\nEnd Sub
+no  S|Property Let Q(v)\nEnd Property\nSub P()\nDebug.Print Q\nEnd Sub
+no  S|Property Set Q(v)\nEnd Property\nSub P()\nQ = 2\nEnd Sub
+no  S|Property Let Q(v)\nEnd Property\nSub P()\nSet Q = Nothing\nEnd Sub
+yes S|Property Get Q()\nQ = 1\nEnd Property
+yes S|Property Let Q(v)\nQ = 1\nEnd Property
+no  S|Sub P()\nDim n As Long\nErase n\nEnd Sub
+no  S|Sub P()\nDim n As String\nErase n\nEnd Sub
+yes S|Sub P()\nDim n\nErase n\nEnd Sub
+no  S|Sub P()\nDim n As Object\nErase n\nEnd Sub
+no  S|Sub P()\nDim n As Collection\nErase n\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P()\nDim n As u\nErase n\nEnd Sub
+yes S|Sub P()\nDim n(1) As Long\nErase n\nEnd Sub
+yes S|Sub P(n() As Long)\nErase n\nEnd Sub
+no  S|Sub P(n As Long)\nErase n\nEnd Sub
+no  S|Function P() As Long\nErase P\nEnd Function
+no  S|Dim n As Long\nSub P()\nErase n\nEnd Sub
+no! S|DefInt A-Z\nSub P()\nDim n\nErase n\nEnd Sub
+no  S|Sub P()\nDim n&\nErase n\nEnd Sub
+yes S|Sub P()\nErase zz\nEnd Sub
+no  S|Sub P()\nDim n As Long\nReDim n(1)\nEnd Sub
+yes S|Sub P()\nDim n\nReDim n(1)\nEnd Sub
+yes S|Sub P(n)\nReDim n(1)\nEnd Sub
+no  S|Sub P()\nDim n(1)\nReDim n(1)\nEnd Sub
+no  S|Sub P()\nDim n(1 To 2) As Long\nReDim Preserve n(1 To 3)\nEnd Sub
+yes S|Sub P()\nDim n() As Long\nReDim n(1) As Long\nEnd Sub
+no  S|Sub P()\nDim n() As Long\nReDim n(1) As String\nEnd Sub
+yes S|Sub P()\nDim n\nReDim n(1) As String\nEnd Sub
+no  S|Sub P()\nDim n As Object\nReDim n(1)\nEnd Sub
+no  S|Sub P()\nDim n As String\nReDim n(1)\nEnd Sub
+no  S|Dim n As Long\nSub P()\nReDim n(1)\nEnd Sub
+no  S|Dim n(1) As Long\nSub P()\nReDim n(1)\nEnd Sub
+no  S|Const n = 1\nSub P()\nReDim n(1)\nEnd Sub
+yes S|Function P() As Long()\nReDim P(1)\nEnd Function
+no  S|Function P() As Long\nReDim P(1)\nEnd Function
+yes S|Function Q()\nEnd Function\nSub P()\nReDim Q(1)\nEnd Sub
+no  S|Sub P(ParamArray n())\nReDim n(1)\nEnd Sub
+yes S|Sub P()\nDim n() As Long\nReDim n(3 To 1)\nEnd Sub
+no  S|Sub P()\nDim n(3 To 1) As Long\nEnd Sub
+yes S|Sub P()\nDim n(1 To 1) As Long\nEnd Sub
+no  S|Sub P()\nDim n(-1) As Long\nEnd Sub
+yes S|Sub P()\nDim n(-2 To -1) As Long\nEnd Sub
+no  S|Sub P()\nDim n(1 To 2, 3 To 1) As Long\nEnd Sub
+no  S|Option Base 1\nSub P()\nDim n(0) As Long\nEnd Sub
+yes S|Option Base 1\nSub P()\nDim n(1) As Long\nEnd Sub
+no  S|Dim n(3 To 1) As Long
+no  S|Type u\nn(3 To 1) As Long\nEnd Type
+no! S|Const k = 3\nDim n(k To 1) As Long
+no! S|Sub P()\nDim n(&H10 To 2) As Long\nEnd Sub

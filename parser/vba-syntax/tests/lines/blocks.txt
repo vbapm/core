@@ -1,0 +1,186 @@
+no  If Not a Then For i = 1 To 2: b = i\nNext
+no  If Not a Then b = 5: End If
+no  If a Then b = 5: End If
+no  If a Then: b = 5\nEnd If
+no  If a Then\nElse\nElse\nEnd If
+no  b = = 3
+yes If a Then ' x\nb = 5\nEnd If
+yes If a Then Else
+yes If a Then If b Then c = 1: d = 1 Else b = 5
+yes If a Then: b = 5
+yes If a Then\nEndIf
+yes b = 3
+yes If a Then Select Case a: Case 0: b = 1: End Select Else b = 5
+yes If Not a Then For i = 1 To 2: b = i: Next
+yes If a Then b = 1: c = 2 Else b = 5: c = 3
+yes If a Then b = 1 Else: b = 5
+yes If a Then If b Then c = 1 Else c = 2 Else b = 5
+yes If a Then\nElseIf Not b Then b = 5\nEnd If
+yes If a Then\nElseIf Not b Then: b = 5\nEnd If
+yes If a Then\nElse b = 5\nEnd If
+no  If a Then Rem x\nb = 5\nEnd If
+yes For i = 1 To 2: For j = 1 To 2: b = b + 1: Next j, i
+yes If a Then: Else: b = 5
+yes If Not a Then With o: b = .Count + 5: End With
+yes Select Case a: Case 0: b = 5: End Select
+no  Select Case a\nb = 1\nCase 1\nEnd Select
+no  Exit For
+no  For i = 1 To 2: Exit Do: Next
+yes Do: Exit Do: Loop
+no  Do While a\nLoop While b
+no  If a Then\nElse\nElseIf b Then\nEnd If
+yes lbl: If a Then\nEnd If
+yes 10 If a Then\nb = 1\nEnd If
+no  Select Case a\nCase Else\nCase 0\nb = 5\nEnd Select
+no  Select Case a\nCase Else\nCase Else\nEnd Select
+no  While a: Loop
+yes Select Case a: End Select
+yes Select Case a\n' x\nEnd Select
+yes Do: Loop While a: b = 5
+yes If a Then Exit Function Else b = 1: b = 5
+yes If a Then b = 1: Else b = 5
+yes If a Then\nb = 1: End If
+no  If a Then\nb = 1: Else: b = 5: End If
+yes If a Then Do: Loop
+no  If a Then Dim q
+no  If a Then Dim q: b = 5
+yes If a Then Const q = 1
+no  If a Then\nFor i = 1 To 2\nEnd If\nNext
+no  With o\nFor i = 1 To 2\nEnd With\nNext
+no  For i = 1 To 2: Next j
+no  For i = 1 To 2\nFor j = 1 To 2\nNext i, j
+no  Exit Property
+no  Exit Sub
+yes Exit Function
+no  If a Then\nCase 1\nEnd If
+no  If a Then End If
+no  Else
+no  Loop
+no  Next
+no  Wend
+no  End With
+no  End Select
+no  Case 1
+yes If a Then b = 1 _\nElse b = 5
+no  If a Then b = 1\nElse b = 5
+no  If a Then: If b Then: b = 1: End If: End If
+no  Do Until Not a: b = 5: Exit Do: Loop Until a
+yes On Error Resume Next: b = 5
+yes b = 1: Dim q: b = 5
+yes lbl:\nlbl2: b = 5
+no  10: 20: b = 5
+yes 10 lbl: b = 5
+no  b = 1: If a Then\nb = 2\nEnd If\nb = 5
+no  For i = 1 To 2: If a Then\nEnd If\nNext
+no  Select Case a\nCase 0: If a Then\nEnd If\nEnd Select
+no  If a Then\nb = 1: ElseIf Not a Then\nb = 5\nEnd If
+no  If a Then\nElse If a Then\nEnd If\nEnd If
+yes b = 1: For i = 1 To 2\nNext
+yes On Error GoTo 0: If a Then b = 1 Else b = 5
+yes If a Then b = 1 Else If Not a Then b = 5
+yes lbl: b = 1: b = 5
+yes b = 5 'x\n#If True Then\n#End If
+no  Private Type T1\nx%\nEnd Type||b = 5
+no  Private Type T1\nx% : y As Long\nEnd Type||b = 5
+no  Private Type T1\nx As Long, y As Long\nEnd Type||b = 5
+no  Private Type T1\nPrivate x As Long\nEnd Type||b = 5
+yes Private Type T1\nx As New Collection\nEnd Type||b = 5
+no  Private Type T1\nEnd Type||b = 5
+yes Private Type T1\nx() As Long\nNext As Long\nEnd As Long\nSub As Long\nString As String\nEnd Type||b = 5
+no  Private Enum E1\nx\nNext\nEnd Enum||b = 5
+yes Private Enum E1\nx\nDate = 5\nEnd Enum||b = 5
+no  Private Enum E1\nx As Long\nEnd Enum||b = 5
+no  Private Enum E1\nEnd Enum||b = 5
+yes Private Enum E1\nx%\nEnd Enum||b = 5
+no  Private Type T1\nx\nEnd Type||b = 5
+yes Private Enum E1: x: y = 4: End Enum||b = y + 1
+no  Sub Q()\nEnd Sub\nPrivate Type T1\nx As Long\nEnd Type||b = 5
+no  Sub Q()\nEnd Sub\nPrivate Enum E1\nx\nEnd Enum||b = 5
+no  Sub Q()\nEnd Sub\nPrivate Const K = 1||b = 5
+no  Sub Q()\nEnd Sub\nPrivate Declare PtrSafe Function GetTickCount Lib "kernel32" () As Long||b = 5
+no  Sub Q()\nEnd Sub\nOption Base 0||b = 5
+no  Sub Q()\nEnd Sub\nPrivate z As Long||b = 5
+no  #If 0 Then\n#End If x
+no  #If 1 Then\n#End If x
+no  #If 1 Then\n#Else\n#End If x
+yes #If 0 Then\n#Else x\n#End If
+no  #If 0 Then\n#If 1 Then\n#End If x\n#End If
+no  #If 0 Then\n#If 1 Then x\n#End If\n#End If
+no  #If Len("""") = 1 Then\nx = (\n#End If
+yes #If Len("""") = 0 Then\nx = (\n#End If
+no  #If Len("""a""") = 3 Then\nx = (\n#End If
+no  #If Len("") = 0 Then\nx = (\n#End If
+yes #If 0 Then\n#End If
+yes #If 0 Then\n#End If 'x
+no  #If 0 Then\n#End If: x = 1
+yes #If Mac Then\nx = (\n#End If
+no  #If 1 Then\n#Else x\n#End If
+no  #If 1 Then\n#Else x = (\n#End If
+yes #If 0 Then\n#Else x = (\n#End If
+yes #If 0 Then\n#Else: x = 1\n#End If
+yes #If 0 Then\n#Else If 1 Then\n#End If
+yes #If 0 Then\n#ElseIf 1 Then x\n#End If
+no  #If 1 Then\n#ElseIf 1 Then x\n#End If
+no  #If 1 Then\n#ElseIf (\n#End If
+yes #If 0 Then\n#ElseIf (\n#End If
+no  #If 1 Then\n#ElseIf 1\n#End If
+yes #If 0 Then\n#If 0 Then\n#ElseIf (\n#End If\n#End If
+yes #If 0 Then\n#If 0 Then\n#Else x\n#End If\n#End If
+no  #If 0 Then\n#If (\n#End If\n#End If
+yes #If 0 Then\n#Foo\n#End If
+yes #If 0 Then\n#Const\n#End If
+yes #If 0 Then\n#End\n#End If
+no  #If 0 Then\n#If 1 Then\n#Else\n#Else\n#End If\n#End If
+yes #If 0 Then\n#EndIf
+no  #If 0 Then\n#EndIf x
+no  #If 0 Then\n#End If x = (
+yes #If 0 Then\n#Else Dim x As Long\n#End If
+no  #If 1 Then x\n#End If
+no  #If 0 Then\n#ElseIf 1 Then\n#Else x\n#End If
+yes #If 1 Then\n#ElseIf 0 Then\n#Else x\n#End If
+yes #If 1 Then\n#ElseIf 1 Then\n#Else x\n#End If
+yes #If 0 Then\n#ElseIf 1 Then x\ny = (\n#End If
+yes #If 0 Then\n#ElseIf 1\ny = (\n#End If
+yes #If 0 Then\n#ElseIf (\ny = (\n#End If
+no  #If 0 Then\n#ElseIf (\n#Else\ny = (\n#End If
+yes #If 0 Then\n#Else x\ny = (\n#End If
+no  #If 0 Then\n#Else\n#Else\n#End If
+no  #If 0 Then\n#If 0 Then\n#Else\n#ElseIf 1 Then\n#End If\n#End If
+yes #If 0 Then\n#End\ny = (\n#End If
+no  #If 1 Then\n#End\n#End If
+yes #If 0 Then\n#End Sub\n#End If
+no  #If 0 Then\n#If 0 Then x\n#End If\n#End If
+no  #If 0 Then\n#If 1\n#End If\n#End If
+no  #If 0 Then\n#If\n#End If\n#End If
+yes #If 0 Then\n#ElseIf 1 Then\ny = 1\n#End If
+# KNOWN DIFFERENCES
+# Not a label, because it is not at the start of the line. The call of a procedure that does not exist is found with the names
+no! If a Then lbl: b = 5
+no! lbl: lbl2: b = 5
+no! b = 1: lbl: b = 5
+# Rare forms of `If` on one line
+no! If a Then For i = 1 To 2: b = i: Next Else b = 7
+no! If a Then If a Then Else Else b = 5
+# `CDec` is the only conversion that can start a statement
+yes cdec v
+yes cdec (v)
+yes cdec(v)=v
+yes if v then cdec v
+yes cvdate v
+no  cdec
+no  cdec=v
+no  cdec.a
+no  x=cdec
+no  x=cdec.a
+no  set cdec=v
+no  cverr v
+no  cverr(v)=v
+no  clnglng v
+no  abs(v)=v
+no  cvar(v)=v
+yes error$
+yes error$ 1
+yes error 1
+yes error(1)=1
+no  error$=1
+no  error$(1)=1

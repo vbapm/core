@@ -4,6 +4,7 @@
 /addins/build
 /addins/**/build
 /vendor
+/parser/target
 /scripts/registry
 /worktrees
 /local

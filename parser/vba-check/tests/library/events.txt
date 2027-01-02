@@ -1,0 +1,396 @@
+# The procedures for the events of the libraries. This project also uses MSForms
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetChange(ByVal Sh As Object, ByVal Target As Range)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPublic Sub o_SheetChange(ByVal Sh As Object, ByVal Target As Excel.Range)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nSub o_SheetChange(ByVal a As Object, ByVal b As Range)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetChange(Sh As Object, Target As Range)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetChange(ByVal Sh, ByVal Target)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetChange(ByVal Sh As Object, ByVal Target As Object)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetChange(ByVal Sh As Worksheet, ByVal Target As Range)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetChange()\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Function o_SheetChange(ByVal Sh As Object, ByVal Target As Range)\nEnd Function
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetChange(ByVal Sh As Object, Optional ByVal Target As Range)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_Zzz()\nEnd Sub
+no! C|Dim WithEvents o As Excel.Application\nPrivate Property Get o_SheetChange()\nEnd Property
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookBeforeClose(ByVal Wb As Workbook, Cancel As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookBeforeClose(ByVal Wb As Workbook, ByVal Cancel As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookBeforeClose(ByVal Wb As Workbook, Cancel As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyDown(ByRef KeyCode As MSForms.ReturnInteger, ByRef Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyDown(KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyDown(ByVal KeyCode As ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyDown(ByVal KeyCode As Object, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyDown(ByVal KeyCode As Integer, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As Long, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ReturnString
+no  C|Dim WithEvents o As MSForms.ReturnInteger
+no  C|Dim WithEvents o As MSForms.ReturnBoolean
+no  C|Dim WithEvents o As MSForms.DataObject2
+no  C|Dim WithEvents o As MSForms.ReturnSingle
+no  C|Dim WithEvents o As MSForms.ReturnEffect
+no  C|Dim WithEvents o As MSForms.DataObject
+no  C|Dim WithEvents o As Excel.Global
+no  C|Dim WithEvents o As MSForms.Page
+no  C|Dim WithEvents o As MSForms.NewFont
+no  C|Dim WithEvents o As Office.CustomXMLSchemaCollection
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_BeforeRemoteChange()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Image\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetCalculate(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_BeforeXmlExport(ByVal Map As Excel.XmlMap, ByVal Url As String, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_DragOver()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_Layout()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_WindowDeactivate(ByVal Wn As Excel.Window)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_Layout()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetActivate(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_PivotTableBeforeDiscardChanges(ByVal TargetPivotTable As Excel.PivotTable, ByVal ValueChangeStart As Long, ByVal ValueChangeEnd As Long)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TabStrip\nPrivate Sub o_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Image\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_Click(ByVal Index As Long)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetBeforeDelete(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_RemoteSheetBeforeDelete(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_BeforeDelete()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.HTMLImage\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_BeforeRightClick(ByVal Target As Excel.Range, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_MouseDown(ByVal Index As Long, ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_MouseUp(ByVal Button As Long, ByVal Shift As Long, ByVal x As Long, ByVal y As Long)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Control As MSForms.Control, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.HTMLCheckbox\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_BeforeXmlImport(ByVal Map As Excel.XmlMap, ByVal Url As String, ByVal IsRefresh As Boolean, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.HTMLReset\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.HTMLHidden\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookPivotTableCloseConnection(ByVal Wb As Excel.Workbook, ByVal Target As Excel.PivotTable)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_PivotTableBeforeCommitChanges(ByVal TargetPivotTable As Excel.PivotTable, ByVal ValueChangeStart As Long, ByVal ValueChangeEnd As Long, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Image\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As Excel.QueryTable\nPrivate Sub o_BeforeRefresh(ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_RemoteWorkbookNewChart(ByVal Wb As Excel.Workbook, ByVal Ch As Excel.Chart)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_Layout(ByVal Index As Long)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_DblClick(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookSync(ByVal Wb As Excel.Workbook, ByVal SyncEventType As Office.MsoSyncEventType)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetBeforeRightClick(ByVal Sh As Object, ByVal Target As Excel.Range, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_Change()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookNewSheet(ByVal Wb As Excel.Workbook, ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TabStrip\nPrivate Sub o_Click(ByVal Index As Long)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_RowsetComplete(ByVal Description As String, ByVal Sheet As String, ByVal Success As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_Change()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetChange(ByVal Sh As Object, ByVal Target As Excel.Range)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As Excel.OLEObject\nPrivate Sub o_LostFocus()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_WindowActivate(ByVal Wn As Excel.Window)\nEnd Sub
+yes C|Dim WithEvents o As Office.SensitivityLabel\nPrivate Sub o_LabelChanged(ByVal OldLabelInfo As Office.LabelInfo, ByVal NewLabelInfo As Office.LabelInfo, ByVal HResult As Long, ByVal Context As Object)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_DblClick(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetPivotTableBeforeCommitChanges(ByVal Sh As Object, ByVal TargetPivotTable As Excel.PivotTable, ByVal ValueChangeStart As Long, ByVal ValueChangeEnd As Long, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_DblClick(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_NewChart(ByVal Ch As Excel.Chart)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookRowsetComplete(ByVal Wb As Excel.Workbook, ByVal Description As String, ByVal Sheet As String, ByVal Success As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Control As MSForms.Control, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.HTMLOption\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_DblClick(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetPivotTableBeforeAllocateChanges(ByVal Sh As Object, ByVal TargetPivotTable As Excel.PivotTable, ByVal ValueChangeStart As Long, ByVal ValueChangeEnd As Long, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_Change()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_DblClick(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WindowResize(ByVal Wb As Excel.Workbook, ByVal Wn As Excel.Window)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_AddControl(ByVal Index As Long, ByVal Control As MSForms.Control)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_TableUpdate(ByVal Target As Excel.TableObject)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_DblClick(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookAfterRemoteChange(ByVal Wb As Excel.Workbook)\nEnd Sub
+yes C|Dim WithEvents o As Office.CommandBarButton\nPrivate Sub o_Click(ByVal Ctrl As Office.CommandBarButton, ByRef CancelDefault As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_DropButtonClick()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetTableUpdate(ByVal Sh As Object, ByVal Target As Excel.TableObject)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_WindowResize(ByVal Wn As Excel.Window)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetBeforeRightClick(ByVal Sh As Object, ByVal Target As Excel.Range, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_Deactivate()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_PivotTableBeforeAllocateChanges(ByVal TargetPivotTable As Excel.PivotTable, ByVal ValueChangeStart As Long, ByVal ValueChangeEnd As Long, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_RemoveControl(ByVal Control As MSForms.Control)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_DblClick(ByVal Index As Long, ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Control\nPrivate Sub o_Enter()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_PivotTableUpdate(ByVal Target As Excel.PivotTable)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetBeforeDelete(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_NewSheet(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetLensGalleryRenderComplete(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetPivotTableAfterValueChange(ByVal Sh As Object, ByVal TargetPivotTable As Excel.PivotTable, ByVal TargetRange As Excel.Range)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_RemoteSheetPivotTableChangeSync(ByVal Sh As Object, ByVal Target As Excel.PivotTable)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_AddControl(ByVal Control As MSForms.Control)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_Sync(ByVal SyncEventType As Office.MsoSyncEventType)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TabStrip\nPrivate Sub o_BeforeDropOrPaste(ByVal Index As Long, ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As Office.CustomXMLPart\nPrivate Sub o_NodeAfterDelete(ByVal OldNode As Office.CustomXMLNode, ByVal OldParentNode As Office.CustomXMLNode, ByVal OldNextSibling As Office.CustomXMLNode, ByVal InUndoRedo As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Image\nPrivate Sub o_DblClick(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Control As MSForms.Control, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal State As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Office.CommandBars\nPrivate Sub o_OnUpdate()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookBeforePrint(ByVal Wb As Excel.Workbook, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.HTMLTextArea\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_ProtectedViewWindowOpen(ByVal Pvw As Excel.ProtectedViewWindow)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TabStrip\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_Open()\nEnd Sub
+yes C|Dim WithEvents o As Office.CustomXMLParts\nPrivate Sub o_PartBeforeDelete(ByVal OldPart As Office.CustomXMLPart)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_DblClick(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_AfterRemoteChange()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_RemoteWorkbookNewSheet(ByVal Wb As Excel.Workbook, ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_BeforeDoubleClick(ByVal Target As Excel.Range, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.HTMLSelect\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetFollowHyperlink(ByVal Sh As Object, ByVal Target As Excel.Hyperlink)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_RemotePivotTableChangeSync(ByVal Target As Excel.PivotTable)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TabStrip\nPrivate Sub o_BeforeDragOver(ByVal Index As Long, ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetBeforeDoubleClick(ByVal Sh As Object, ByVal Target As Excel.Range, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_FollowHyperlink(ByVal Target As Excel.Hyperlink)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetSelectionChange(ByVal Sh As Object, ByVal Target As Excel.Range)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_RemoteSeriesChange(ByVal SeriesIndex As Long, ByVal PointIndex As Long)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_Error(ByVal Index As Long, ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.HTMLSubmit\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookAddinUninstall(ByVal Wb As Excel.Workbook)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetChange(ByVal Sh As Object, ByVal Target As Excel.Range)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_Calculate()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_RemoteBeforeDelete()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_RemoveControl(ByVal Control As MSForms.Control)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_Change()\nEnd Sub
+yes C|Dim WithEvents o As Office.CommandBarComboBox\nPrivate Sub o_Change(ByVal Ctrl As Office.CommandBarComboBox)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_Zoom(ByVal Index As Long, ByRef Percent As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetPivotTableUpdate(ByVal Sh As Object, ByVal Target As Excel.PivotTable)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookAfterXmlExport(ByVal Wb As Excel.Workbook, ByVal Map As Excel.XmlMap, ByVal Url As String, ByVal Result As Excel.XlXmlExportResult)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_MouseMove(ByVal Button As Long, ByVal Shift As Long, ByVal x As Long, ByVal y As Long)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_Scroll(ByVal Index As Long, ByVal ActionX As MSForms.fmScrollAction, ByVal ActionY As MSForms.fmScrollAction, ByVal RequestDx As Single, ByVal RequestDy As Single, ByVal ActualDx As MSForms.ReturnSingle, ByVal ActualDy As MSForms.ReturnSingle)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetDeactivate(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_AddinUninstall()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_Change()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_AddinInstall()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_BeforeSave(ByVal SaveAsUI As Boolean, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetLensGalleryRenderComplete(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_RemoteNewSheet(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_Zoom(ByRef Percent As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Control\nPrivate Sub o_Exit(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.HTMLPassword\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookBeforeXmlImport(ByVal Wb As Excel.Workbook, ByVal Map As Excel.XmlMap, ByVal Url As String, ByVal IsRefresh As Boolean, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_BeforeClose(ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_DragPlot()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookPivotTableOpenConnection(ByVal Wb As Excel.Workbook, ByVal Target As Excel.PivotTable)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_RemoteSheetBeforeDelete(ByVal Sh As Object)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_Deactivate()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_Click()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_Calculate()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Control\nPrivate Sub o_AfterUpdate()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_ProtectedViewWindowDeactivate(ByVal Pvw As Excel.ProtectedViewWindow)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Control\nPrivate Sub o_BeforeUpdate(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookModelChange(ByVal Wb As Excel.Workbook, ByVal Changes As Excel.ModelChanges)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_Deactivate()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.TabStrip\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Office.MsoEnvelope\nPrivate Sub o_EnvelopeShow()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetSelectionChange(ByVal Sh As Object, ByVal Target As Excel.Range)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_BeforeDragOver(ByRef Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_RemoteSheetBeforeDelete(ByVal Sh As Variant)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_DblClick(ByVal zz As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal zz As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Image\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal zz As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Office.CustomXMLPart\nPrivate Sub o_NodeAfterReplace(ByVal OldNode As Office.CustomXMLNode, ByVal zz As Office.CustomXMLNode, ByVal InUndoRedo As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_KeyPress(ByVal KeyAscii As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_BeforeDropOrPaste(ByRef Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_MouseMove(ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookNewChart(ByVal Wb As Excel.Workbook, ByRef Ch As Excel.Chart)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_MouseUp(ByVal Button As Integer, ByVal Shift As Variant, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetPivotTableUpdate(ByRef Sh As Object, ByVal Target As Excel.PivotTable)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_Change(ByVal a As Long)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookBeforePrint(ByVal Wb As Variant, ByRef Cancel As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_TableUpdate()\nEnd Sub
+no  C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_DragPlot(ByVal a As Long)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_DblClick(ByVal zz As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetFollowHyperlink(ByVal Sh As Object, ByVal Target As Variant)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal zz As Single)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_PivotTableOpenConnection(ByVal Target As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByRef HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_RemoteWorkbookNewChart(ByRef Wb As Excel.Workbook, ByVal Ch As Excel.Chart)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_Error(ByVal Index As Long, ByVal Number As Integer, ByRef Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_ProtectedViewWindowResize()\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookRowsetComplete(ByVal Wb As Excel.Workbook, ByVal Description As String, ByRef Sheet As String, ByVal Success As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByRef Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_PivotTableUpdate(ByVal zz As Excel.PivotTable)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_Change(ByVal a As Long)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_ProtectedViewWindowBeforeEdit(ByRef Pvw As Excel.ProtectedViewWindow, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal zz As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_PivotTableCloseConnection(ByRef Target As Excel.PivotTable)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_KeyDown(ByRef KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_KeyDown(ByVal zz As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_RemoteNewChart(ByRef Ch As Excel.Chart)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Variant)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_RemoteWorkbookNewSheet(ByVal Wb As Excel.Workbook, ByVal Sh As Variant)\nEnd Sub
+no  C|Dim WithEvents o As Excel.QueryTable\nPrivate Sub o_BeforeRefresh()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_BeforeXmlImport(ByVal zz As Excel.XmlMap, ByVal Url As String, ByVal IsRefresh As Boolean, ByRef Cancel As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_BeforeClose()\nEnd Sub
+no  C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_MouseMove(ByVal Button As Long, ByVal Shift As Variant, ByVal x As Long, ByVal y As Long)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetBeforeDelete()\nEnd Sub
+no  C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As Variant, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_RemoteChange(ByVal zz As Excel.Range)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.HTMLTextArea\nPrivate Sub o_Click(ByVal a As Long)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_MouseMove(ByRef Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_DblClick(ByRef Cancel As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookSync(ByVal Wb As Excel.Workbook)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_Zoom(ByRef zz As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TabStrip\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetTableUpdate(ByVal Sh As Object)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_MouseDown(ByVal Button As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_BeforePrint()\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_KeyPress(ByVal KeyAscii As Variant)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_KeyPress(ByVal zz As MSForms.ReturnInteger)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_DblClick()\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookModelChange(ByVal Wb As Excel.Workbook)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As Variant, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Variant, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_BeforeDropOrPaste(ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_KeyPress()\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_AddControl(ByVal zz As MSForms.Control)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_Scroll(ByVal ActionX As MSForms.fmScrollAction, ByVal ActionY As MSForms.fmScrollAction, ByVal RequestDx As Single, ByVal RequestDy As Single, ByVal ActualDx As MSForms.ReturnSingle, ByRef ActualDy As MSForms.ReturnSingle)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.HTMLText\nPrivate Sub o_Click(ByVal a As Long)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_Scroll(ByVal a As Long)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetChange(ByRef Sh As Object, ByVal Target As Excel.Range)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_MouseMove(ByRef Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Variant)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookNewSheet(ByVal Wb As Excel.Workbook)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_RemoteSheetChange(ByVal Target As Excel.Range)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.Image\nPrivate Sub o_MouseUp(ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As Variant, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_DblClick(ByVal Cancel As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetLensGalleryRenderComplete()\nEnd Sub
+no  C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As Variant, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByRef HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_MouseUp(ByVal Button As Integer, ByVal Shift As Variant, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal zz As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WindowDeactivate(ByVal Wb As Excel.Workbook, ByVal Wn As Variant)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_SeriesChange(ByVal zz As Long, ByVal PointIndex As Long)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_RowsetComplete(ByVal Sheet As String, ByVal Success As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_RemoteSheetPivotTableUpdate(ByVal Sh As Object, ByVal zz As Excel.PivotTable)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_KeyDown(ByVal KeyCode As Variant, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.QueryTable\nPrivate Sub o_AfterRefresh(ByVal zz As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookAfterXmlExport(ByVal Wb As Excel.Workbook, ByRef Map As Excel.XmlMap, ByVal Url As String, ByVal Result As Excel.XlXmlExportResult)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.Frame\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_BeforeDragOver(ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetPivotTableBeforeAllocateChanges(ByVal zz As Object, ByVal TargetPivotTable As Excel.PivotTable, ByVal ValueChangeStart As Long, ByVal ValueChangeEnd As Long, ByRef Cancel As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByRef Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TabStrip\nPrivate Sub o_MouseMove(ByVal Index As Long, ByVal Button As Integer, ByRef Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As Office.CustomXMLParts\nPrivate Sub o_PartAfterAdd(ByVal NewPart As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.HTMLCheckbox\nPrivate Sub o_Click(ByVal a As Long)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetSelectionChange(ByVal zz As Object, ByVal Target As Excel.Range)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookAddinUninstall(ByVal Wb As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_MouseDown(ByVal Index As Long, ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_KeyPress(ByRef KeyAscii As MSForms.ReturnInteger)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As Variant, ByVal HelpContext As Long, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Variant)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_PivotTableChangeSync()\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetBeforeDoubleClick(ByVal Sh As Object, ByVal zz As Excel.Range, ByRef Cancel As Boolean)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookBeforeXmlExport(ByVal Wb As Excel.Workbook, ByVal Map As Excel.XmlMap, ByVal Url As String, ByRef zz As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As Office.CommandBarButton\nPrivate Sub o_Click(ByRef CancelDefault As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetActivate(ByVal Sh As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_BeforeDropOrPaste(ByVal Cancel As MSForms.ReturnBoolean, ByVal Action As MSForms.fmAction, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_MouseUp(ByVal Index As Long, ByVal Button As Integer, ByVal Shift As Variant, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_KeyPress()\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_Click(ByVal a As Long)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByRef X As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_ProtectedViewWindowOpen(ByVal Pvw As Variant)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_PivotTableBeforeDiscardChanges(ByVal TargetPivotTable As Excel.PivotTable, ByVal ValueChangeEnd As Long)\nEnd Sub
+no  C|Dim WithEvents o As Office.CustomXMLParts\nPrivate Sub o_PartBeforeDelete(ByRef OldPart As Office.CustomXMLPart)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.Label\nPrivate Sub o_Click(ByVal a As Long)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.CommandButton\nPrivate Sub o_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByRef Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetFollowHyperlink(ByVal Target As Excel.Hyperlink)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.ScrollBar\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger, ByVal zz As Integer)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookAfterXmlImport(ByVal Wb As Excel.Workbook, ByVal Map As Excel.XmlMap, ByVal IsRefresh As Variant, ByVal Result As Excel.XlXmlImportResult)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal zz As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByVal Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetPivotTableAfterValueChange(ByVal TargetPivotTable As Excel.PivotTable, ByVal TargetRange As Excel.Range)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_WindowDeactivate()\nEnd Sub
+no  C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.Control\nPrivate Sub o_Exit(ByVal Cancel As Variant)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_NewChart()\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookDeactivate(ByVal Wb As Variant)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_MouseUp(ByVal Button As Long, ByVal Shift As Long, ByVal x As Long)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetPivotTableBeforeDiscardChanges(ByVal Sh As Object, ByVal TargetPivotTable As Excel.PivotTable, ByRef ValueChangeStart As Long, ByVal ValueChangeEnd As Long)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Chart\nPrivate Sub o_BeforeDoubleClick(ByVal ElementID As Long, ByRef Arg1 As Long, ByVal Arg2 As Long, ByRef Cancel As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Worksheet\nPrivate Sub o_FollowHyperlink(ByVal Target As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_BeforeDragOver(ByVal Cancel As MSForms.ReturnBoolean, ByVal Data As MSForms.DataObject, ByVal X As Single, ByVal Y As Single, ByVal DragState As MSForms.fmDragState, ByRef Effect As MSForms.ReturnEffect, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.SpinButton\nPrivate Sub o_KeyUp(ByVal zz As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.Image\nPrivate Sub o_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal zz As Single, ByVal Y As Single)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_WorkbookPivotTableCloseConnection(ByVal Wb As Excel.Workbook, ByRef Target As Excel.PivotTable)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_KeyUp(ByVal zz As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ListBox\nPrivate Sub o_MouseMove(ByVal Button As Variant, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.OptionButton\nPrivate Sub o_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal zz As Single)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ToggleButton\nPrivate Sub o_MouseDown(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.UserForm\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal HelpContext As Long, ByVal CancelDisplay As Variant)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_Sync(ByVal SyncEventType As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_Error(ByVal Number As Integer, ByVal Description As MSForms.ReturnString, ByVal SCode As Long, ByVal Source As String, ByVal HelpFile As String, ByVal CancelDisplay As MSForms.ReturnBoolean)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetPivotTableUpdate(ByVal Target As Excel.PivotTable)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_RemoteSheetChange(ByRef Sh As Object, ByVal Target As Excel.Range)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetDeactivate(ByVal zz As Object)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.ComboBox\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger)\nEnd Sub
+yes C|Dim WithEvents o As MSForms.CheckBox\nPrivate Sub o_KeyDown(ByVal zz As MSForms.ReturnInteger, ByVal Shift As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_Zoom(ByVal Index As Long, ByVal Percent As Integer)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.TextBox\nPrivate Sub o_KeyUp(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Variant)\nEnd Sub
+no  C|Dim WithEvents o As Excel.Workbook\nPrivate Sub o_SheetCalculate(ByVal Sh As Variant)\nEnd Sub
+no  C|Dim WithEvents o As MSForms.MultiPage\nPrivate Sub o_MouseMove(ByVal Index As Long, ByVal Button As Integer, ByRef Shift As Integer, ByVal X As Single, ByVal Y As Single)\nEnd Sub
+yes C|Dim WithEvents o As Excel.Application\nPrivate Sub o_SheetBeforeRightClick(ByVal zz As Object, ByVal Target As Excel.Range, ByRef Cancel As Boolean)\nEnd Sub
+no  C|Dim WithEvents o As Range
+no  C|Dim WithEvents o As Collection
+no  C|Dim WithEvents o As Excel.Shape
+no  C|Dim WithEvents o As Excel.ListObject
+no  C|Dim WithEvents o As Excel.Font
+no  C|Dim WithEvents o As Excel.Sheets
+yes C|Dim WithEvents o As Excel.Worksheet
+yes C|Dim WithEvents o As Excel.Workbook
+no  C|Dim WithEvents o As Office.CommandBar
+no  C|Dim WithEvents o As Office.CommandBarControl
+no  C|Dim WithEvents o As Excel.AppEvents

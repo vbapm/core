@@ -1,0 +1,109 @@
+# The parts of properties, what each kind of module can declare, and `Option` lines.
+yes S|Property Get a() As Long\nEnd Property\nProperty Let a(v As Long)\nEnd Property
+no  S|Property Get a() As Long\nEnd Property\nProperty Let a(v As String)\nEnd Property
+no  S|Property Get a() As Long\nEnd Property\nProperty Let a(v)\nEnd Property
+no  S|Property Get a()\nEnd Property\nProperty Let a(v As Long)\nEnd Property
+yes S|Property Get a()\nEnd Property\nProperty Let a(v)\nEnd Property
+yes S|Property Get a() As Variant\nEnd Property\nProperty Let a(v)\nEnd Property
+yes S|Property Get a$()\nEnd Property\nProperty Let a(v As String)\nEnd Property
+yes S|Property Get a() As Object\nEnd Property\nProperty Set a(v As Object)\nEnd Property
+yes S|Property Get a() As Object\nEnd Property\nProperty Set a(v)\nEnd Property
+yes S|Property Get a()\nEnd Property\nProperty Set a(v As Object)\nEnd Property
+yes S|Property Get a() As Collection\nEnd Property\nProperty Set a(v As Object)\nEnd Property
+yes S|Property Get a() As Long\nEnd Property\nProperty Set a(v As Object)\nEnd Property
+yes S|Property Get a() As Collection\nEnd Property\nProperty Set a(v As VBA.Collection)\nEnd Property
+yes S|Property Let a(v As Long)\nEnd Property\nProperty Set a(v As Object)\nEnd Property
+no  S|Property Set a(v As Long)\nEnd Property
+no  S|Property Set a(v As String)\nEnd Property
+yes S|Property Set a(v)\nEnd Property
+yes S|Property Let a(v As Object)\nEnd Property
+no  S|Property Let a()\nEnd Property
+no  S|Property Set a()\nEnd Property
+no  S|Property Get a(i)\nEnd Property\nProperty Let a(v)\nEnd Property
+no  S|Property Get a()\nEnd Property\nProperty Let a(i, v)\nEnd Property
+yes S|Property Get a(i)\nEnd Property\nProperty Let a(i, v)\nEnd Property
+no  S|Property Get a(i)\nEnd Property\nProperty Let a(j, v)\nEnd Property
+no  S|Property Get a(i As Long)\nEnd Property\nProperty Let a(i, v)\nEnd Property
+no  S|Property Get a(i As Long)\nEnd Property\nProperty Let a(i As String, v)\nEnd Property
+no  S|Property Get a(ByVal i As Long)\nEnd Property\nProperty Let a(i As Long, v)\nEnd Property
+yes S|Property Get a(Optional i As Long)\nEnd Property\nProperty Let a(i As Long, v)\nEnd Property
+yes S|Property Get a(Optional i As Long)\nEnd Property\nProperty Let a(Optional i As Long, v)\nEnd Property
+yes S|Property Get a(Optional i As Long = 1)\nEnd Property\nProperty Let a(Optional i As Long = 2, v)\nEnd Property
+no  S|Property Get a(i() As Long)\nEnd Property\nProperty Let a(i As Long, v)\nEnd Property
+no  S|Property Let a(i, v)\nEnd Property\nProperty Set a(v)\nEnd Property
+no  S|Property Let a(i As Long, v)\nEnd Property\nProperty Set a(i As String, v)\nEnd Property
+yes S|Property Get a() As Long()\nEnd Property\nProperty Let a(v() As Long)\nEnd Property
+no  S|Property Get a() As Long()\nEnd Property\nProperty Let a(v As Long)\nEnd Property
+no  S|Property Get a() As Long()\nEnd Property\nProperty Let a(v)\nEnd Property
+no  S|Property Let a(Optional v)\nEnd Property
+no  S|Property Let a(ParamArray v())\nEnd Property
+yes S|Public Property Get a()\nEnd Property\nPrivate Property Let a(v)\nEnd Property
+no  S|Type u\nx As Long\nEnd Type\nSub P(ByVal v As u)\nEnd Sub
+yes S|Type u\nx As Long\nEnd Type\nSub P(v As u)\nEnd Sub
+no  S|Type u\nx As Long\nEnd Type\nSub P(Optional v As u)\nEnd Sub
+yes S|Type u\nx As Long\nEnd Type\nFunction P() As u\nEnd Function
+no  S|Type u\nx As Long\nEnd Type\nProperty Let P(ByVal v As u)\nEnd Property
+yes S|Type u\nx As Long\nEnd Type\nProperty Let P(v As u)\nEnd Property
+yes S|Private Type u\nx As Long\nEnd Type\nPublic Sub P(v As u)\nEnd Sub
+yes S|Private Type u\nx As Long\nEnd Type\nPublic Function P() As u\nEnd Function
+yes S|Private Type u\nx As Long\nEnd Type\nPublic v As u
+yes S|Private Type u\nx As Long\nEnd Type\nPublic Type w\nv As u\nEnd Type
+no  S|Private Enum u\nx\nEnd Enum\nPublic Sub P(v As u)\nEnd Sub
+no  S|Type w\nv As u\nEnd Type\nType u\nx As Long\nEnd Type
+no  S|Type u\nv As u\nEnd Type
+no! S|Sub P()\nDim x As u\nEnd Sub\n
+no  C|Public Const a = 1
+yes C|Const a = 1
+yes C|Private Const a = 1
+no  C|Public Type u\nx As Long\nEnd Type
+no  C|Type u\nx As Long\nEnd Type
+yes C|Private Type u\nx As Long\nEnd Type
+no  C|Private Type u\nx As Long\nEnd Type\nPublic Sub P(v As u)\nEnd Sub
+yes C|Private Type u\nx As Long\nEnd Type\nPrivate Sub P(v As u)\nEnd Sub
+yes C|Private Type u\nx As Long\nEnd Type\nFriend Sub P(v As u)\nEnd Sub
+no  C|Private Type u\nx As Long\nEnd Type\nPublic Function P() As u\nEnd Function
+no  C|Private Type u\nx As Long\nEnd Type\nPublic v As u
+yes C|Private Type u\nx As Long\nEnd Type\nDim v As u
+yes C|Public Enum u\nx\nEnd Enum
+yes C|Enum u\nx\nEnd Enum
+no  C|Private Enum u\nx\nEnd Enum\nPublic Sub P(v As u)\nEnd Sub
+no  C|Public Declare PtrSafe Sub a Lib "kernel32" ()
+no  C|Declare PtrSafe Sub a Lib "kernel32" ()
+yes C|Private Declare PtrSafe Sub a Lib "kernel32" ()
+no  C|Public a() As Long
+no  C|Public a(1) As Long
+yes C|Dim a(1) As Long
+no  C|Global a As Long
+no  C|Public a As String * 5
+yes C|Dim a As String * 5
+no  C|Global Const a = 1
+yes C|Sub P()\nDebug.Print Me Is Nothing\nEnd Sub
+no  C|Option Private Module
+no  S|Sub P()\nDebug.Print Me Is Nothing\nEnd Sub
+no  S|Event a()
+no  S|Friend Sub P()\nEnd Sub
+no  S|Implements C
+no  S|Dim WithEvents a As Collection
+no  S|Sub P()\nRaiseEvent a\nEnd Sub
+no  C|Dim WithEvents a As Object
+no  C|Dim WithEvents a As Long
+no! C|Dim WithEvents a As Collection
+yes C|Dim WithEvents a As Excel.Application
+no  C|Sub P()\nDim WithEvents a As Excel.Application\nEnd Sub
+no  C|Private Type u\nx As Long\nEnd Type\nDim WithEvents a As u
+no  C|Sub P()\nSet Me = Nothing\nEnd Sub
+no  C|Friend a As Long
+yes C|Event E(ByVal a As Long, b())
+yes C|Static Sub P()\nEnd Sub
+no  S|Sub P(a As String * 5)\nEnd Sub
+no! S|Private Declare Sub a Lib "kernel32" ()
+yes S|Private Declare PtrSafe Sub a Lib "kernel32" ()
+no  S|Option Explicit\nOption Explicit
+no  S|Option Base 1\nOption Base 1
+no  S|Option Base 0\nOption Base 1
+yes S|Option Explicit\nDim a\nOption Base 1
+no! S|DefInt A-Z\nDefLng A
+no! S|Dim a\nDefInt A-Z
+yes S|Dim a\nOption Explicit
+no! C|Implements Collection
+no! C|Implements VBA.Collection\nImplements VBA.Collection

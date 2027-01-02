@@ -3,6 +3,7 @@ import { CliError, ErrorCode, manifestOk } from "../errors";
 import { pathExists, readFile, writeFile } from "../utils/fs";
 import { join, normalize } from "../utils/path";
 import { parse as parseToml, patch as patchToml } from "../utils/toml";
+import { Declaration, formatDeclarations, parseDeclarations } from "./declaration";
 import { Dependency, formatDependencies, parseDependencies } from "./dependency";
 import { formatReferences, parseReferences, Reference } from "./reference";
 import { formatSrc, parseSrc, Source } from "./source";
@@ -74,6 +75,8 @@ export interface Manifest extends Snapshot {
 	devSrc: Source[];
 	devDependencies: Dependency[];
 	devReferences: Reference[];
+	/** The files that describe libraries for the checks of the code. */
+	declarations?: Declaration[];
 	target?: Target;
 	buildDir?: string;
 }
@@ -248,6 +251,8 @@ export function parseManifest(value: any, dir: string): Manifest {
 	const devDependencies = parseDependencies(value["dev-dependencies"] || {}, dir);
 	const devReferences = parseReferences(value["dev-references"] || {});
 
+	const declarations = value.declarations && parseDeclarations(value.declarations, dir);
+
 	return {
 		type,
 		name,
@@ -264,6 +269,7 @@ export function parseManifest(value: any, dir: string): Manifest {
 		devSrc,
 		devDependencies,
 		devReferences,
+		...(declarations ? { declarations } : {}),
 		target,
 		buildDir
 	};
@@ -440,6 +446,9 @@ export function formatManifest(manifest: Manifest, dir: string): object {
 	}
 	if (manifest.devReferences.length) {
 		value["dev-references"] = formatReferences(manifest.devReferences);
+	}
+	if (manifest.declarations?.length) {
+		value.declarations = formatDeclarations(manifest.declarations, dir);
 	}
 
 	return value;

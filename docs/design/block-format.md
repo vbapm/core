@@ -24,6 +24,7 @@ A `.block` archive contains a flat list of files (no subdirectories):
 |------|----------|-------------|
 | `vba-block.toml` | Yes | Package manifest (name, version, authors, source map, dependencies) |
 | `*.bas`, `*.cls`, `*.frm` | Yes | VBA source files declared under `[source.files]` in the manifest |
+| `*.d.vba` | No | Library declarations listed under `[declarations]` in the manifest |
 | `LICENSE` / `LICENCE` | No | License file |
 | `README.md` | No | Readme |
 | `CHANGELOG.md` / `HISTORY.md` | No | Changelog |

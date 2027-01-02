@@ -1,0 +1,350 @@
+# The other names of the classes, and the members of the ones whose interface starts with `I`
+yes S|Sub P()\nDim o As MSForms.CommandButton\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.CommandButton\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.CommandButton\nDim x\nx = o.AutoSize\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.CommandButton\nDim x\nx = o.BackColor\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.CommandButton\nDim x\nx = o.BackStyle\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.CommandButton\nDim x\nx = o.AutoSize(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.CommandButton\no.AutoSize = 1\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.CommandButton2\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Control\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Control\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Control\nDim x\nx = o.Cancel\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Control\nDim x\nx = o.ControlSource\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Control\nDim x\nx = o.ControlTipText\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.Control\nDim x\nx = o.Cancel(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Control\no.Cancel = 1\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.Control\no.Move x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.Control\no.ZOrder x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ICommandButton\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IControl\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IImage\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ILabelControl\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcCheckBox\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcCombo\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcList\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcOptionButton\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcText\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcToggleButton\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMultiPage\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IOptionFrame\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IPage\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.IReturnBoolean\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.IReturnEffect\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.IReturnInteger\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.IReturnSingle\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.IReturnString\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IScrollbar\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ISpinbutton\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ITabStrip\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLCheckbox\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLHidden\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLImage\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLOption\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLPassword\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLReset\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLSelect\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLSubmitButton\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLText\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLTextArea\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Image\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Image\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Image\nDim x\nx = o.Enabled\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Image\nDim x\nx = o.MousePointer\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Image\nDim x\nx = o.AutoSize\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.Image\nDim x\nx = o.Enabled(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Image\no.Enabled = 1\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Image2\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.MultiPage\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.MultiPage\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.MultiPage\nDim x\nx = o.BackColor\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.MultiPage\nDim x\nx = o.ForeColor\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.MultiPage\nDim x\nx = o.Font\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.MultiPage\nDim x\nx = o.BackColor(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.MultiPage\no.BackColor = 1\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.MultiPage2\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Page\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Page\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Page\nDim x\nx = o.Controls\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Page\nDim x\nx = o.Selected\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Page\nDim x\nx = o.ActiveControl\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.Page\nDim x\nx = o.Controls(1, 2, 3)\nEnd Sub
+no! S|Sub P()\nDim o As MSForms.Page\no.Controls = 1\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.Page\no.Copy x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.Page\no.Cut x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnBoolean\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnBoolean\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnBoolean\nDim x\nx = o.Value\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnBoolean\nDim x\nx = o.Value(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnBoolean\no.Value = 1\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnEffect\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnEffect\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnEffect\nDim x\nx = o.Value\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnEffect\nDim x\nx = o.Value(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnEffect\no.Value = 1\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnInteger\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnInteger\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnInteger\nDim x\nx = o.Value\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnInteger\nDim x\nx = o.Value(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnInteger\no.Value = 1\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnSingle\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnSingle\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnSingle\nDim x\nx = o.Value\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnSingle\nDim x\nx = o.Value(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnSingle\no.Value = 1\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnString\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnString\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnString\nDim x\nx = o.Value\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.ReturnString\nDim x\nx = o.Value(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ReturnString\no.Value = 1\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.TabStrip\nDim x\nx = o.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.TabStrip\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.TabStrip\nDim x\nx = o.BackColor\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.TabStrip\nDim x\nx = o.ForeColor\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.TabStrip\nDim x\nx = o.Font\nEnd Sub
+no  S|Sub P()\nDim o As MSForms.TabStrip\nDim x\nx = o.BackColor(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.TabStrip\no.BackColor = 1\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.TabStrip2\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Office.IMsoEnvelopeVB\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Office.ISensitivityLabel\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Office.SensitivityLabel\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As Office.SensitivityLabel\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As Office.SensitivityLabel\nDim x\nx = o.Application\nEnd Sub
+yes S|Sub P()\nDim o As Office.SensitivityLabel\nDim x\nx = o.Creator\nEnd Sub
+yes S|Sub P()\nDim o As Office.SensitivityLabel\nDim x\nx = o.Parent\nEnd Sub
+yes S|Sub P()\nDim o As Office.SensitivityLabel\nDim x\nx = o.Application(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As Office.SensitivityLabel\no.Application = 1\nEnd Sub
+no  S|Sub P()\nDim o As Office.SensitivityLabel\nDim x\nx = o.GetLabel(x1, x1, x1, x1, x1, x1, x1, x1, x1)\nEnd Sub
+no  S|Sub P()\nDim o As Office.SensitivityLabel\no.SetLabel x1, x1, x1, x1, x1, x1, x1, x1, x1, x1, x1\nEnd Sub
+no  S|Sub P()\nDim o As VBA.IMatch\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As VBA.IMatchCollection\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As VBA.IRegExp\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As VBA.ISubMatches\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As VBA.Match\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As VBA.Match\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As VBA.Match\nDim x\nx = o.Value\nEnd Sub
+yes S|Sub P()\nDim o As VBA.Match\nDim x\nx = o.FirstIndex\nEnd Sub
+yes S|Sub P()\nDim o As VBA.Match\nDim x\nx = o.Length\nEnd Sub
+no  S|Sub P()\nDim o As VBA.Match\nDim x\nx = o.Value(1, 2, 3)\nEnd Sub
+no  S|Sub P()\nDim o As VBA.Match\no.Value = 1\nEnd Sub
+no  S|Sub P()\nDim o As VBA.MatchCollection\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As VBA.MatchCollection\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As VBA.MatchCollection\nDim x\nx = o.Count\nEnd Sub
+no  S|Sub P()\nDim o As VBA.MatchCollection\nDim x\nx = o.Count(1, 2, 3)\nEnd Sub
+no  S|Sub P()\nDim o As VBA.MatchCollection\no.Count = 1\nEnd Sub
+no  S|Sub P()\nDim o As VBA.RegExp\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As VBA.RegExp\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As VBA.RegExp\nDim x\nx = o.Pattern\nEnd Sub
+yes S|Sub P()\nDim o As VBA.RegExp\nDim x\nx = o.IgnoreCase\nEnd Sub
+yes S|Sub P()\nDim o As VBA.RegExp\nDim x\nx = o.Global\nEnd Sub
+no  S|Sub P()\nDim o As VBA.RegExp\nDim x\nx = o.Pattern(1, 2, 3)\nEnd Sub
+yes S|Sub P()\nDim o As VBA.RegExp\no.Pattern = 1\nEnd Sub
+no  S|Sub P()\nDim o As VBA.RegExp\nDim x\nx = o.Execute(x1, x1, x1, x1, x1, x1, x1, x1, x1, x1)\nEnd Sub
+no  S|Sub P()\nDim o As VBA.RegExp\nDim x\nx = o.Test(x1, x1, x1, x1, x1, x1, x1, x1, x1, x1)\nEnd Sub
+no  S|Sub P()\nDim o As VBA.SubMatches\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim o As VBA.SubMatches\no.Zzz\nEnd Sub
+yes S|Sub P()\nDim o As VBA.SubMatches\nDim x\nx = o.Count\nEnd Sub
+no  S|Sub P()\nDim o As VBA.SubMatches\nDim x\nx = o.Count(1, 2, 3)\nEnd Sub
+no  S|Sub P()\nDim o As VBA.SubMatches\no.Count = 1\nEnd Sub
+yes S|Sub P()\nDim o As stdole.Font\nDim x\nx = o.Zzz\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New VBA.[_ErrObject]\nEnd Sub
+yes S|Sub P()\nDim o As VBA.[_ErrObject]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New VBA.[_Collection]\nEnd Sub
+yes S|Sub P()\nDim o As VBA.[_Collection]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New VBA.IRegExp\nEnd Sub
+yes S|Sub P()\nDim o As VBA.IRegExp\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New VBA.IMatch\nEnd Sub
+yes S|Sub P()\nDim o As VBA.IMatch\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New VBA.IMatchCollection\nEnd Sub
+yes S|Sub P()\nDim o As VBA.IMatchCollection\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New VBA.ISubMatches\nEnd Sub
+yes S|Sub P()\nDim o As VBA.ISubMatches\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New VBA.VBEGlobal\nEnd Sub
+yes S|Sub P()\nDim o As VBA.VBEGlobal\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New VBA.[_FormShowConstants]\nEnd Sub
+yes S|Sub P()\nDim o As VBA.[_FormShowConstants]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Excel.[_Application]\nEnd Sub
+yes S|Sub P()\nDim o As Excel.[_Application]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Excel.[_Chart]\nEnd Sub
+yes S|Sub P()\nDim o As Excel.[_Chart]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Excel.[_Worksheet]\nEnd Sub
+yes S|Sub P()\nDim o As Excel.[_Worksheet]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Excel.[_Global]\nEnd Sub
+yes S|Sub P()\nDim o As Excel.[_Global]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Excel.[_Workbook]\nEnd Sub
+yes S|Sub P()\nDim o As Excel.[_Workbook]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Excel.[_OLEObject]\nEnd Sub
+yes S|Sub P()\nDim o As Excel.[_OLEObject]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Excel.[_QueryTable]\nEnd Sub
+yes S|Sub P()\nDim o As Excel.[_QueryTable]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New stdole.Font\nEnd Sub
+yes S|Sub P()\nDim o As stdole.Font\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New stdole.IFontDisp\nEnd Sub
+yes S|Sub P()\nDim o As stdole.IFontDisp\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New stdole.Picture\nEnd Sub
+yes S|Sub P()\nDim o As stdole.Picture\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New stdole.IPictureDisp\nEnd Sub
+yes S|Sub P()\nDim o As stdole.IPictureDisp\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New stdole.IFontEventsDisp\nEnd Sub
+yes S|Sub P()\nDim o As stdole.IFontEventsDisp\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Office.[_CommandBars]\nEnd Sub
+yes S|Sub P()\nDim o As Office.[_CommandBars]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Office.[_CommandBarButton]\nEnd Sub
+yes S|Sub P()\nDim o As Office.[_CommandBarButton]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Office.[_CommandBarComboBox]\nEnd Sub
+yes S|Sub P()\nDim o As Office.[_CommandBarComboBox]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Office.[_CustomXMLSchemaCollection]\nEnd Sub
+yes S|Sub P()\nDim o As Office.[_CustomXMLSchemaCollection]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Office.[_CustomXMLPart]\nEnd Sub
+yes S|Sub P()\nDim o As Office.[_CustomXMLPart]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Office.[_CustomXMLParts]\nEnd Sub
+yes S|Sub P()\nDim o As Office.[_CustomXMLParts]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New Office.[_CustomTaskPane]\nEnd Sub
+yes S|Sub P()\nDim o As Office.[_CustomTaskPane]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.Font\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Font\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IDataAutoWrapper\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IDataAutoWrapper\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IReturnInteger\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IReturnInteger\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IReturnBoolean\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IReturnBoolean\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IReturnString\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IReturnString\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IReturnSingle\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IReturnSingle\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IReturnEffect\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IReturnEffect\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IControl\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IControl\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IOptionFrame\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IOptionFrame\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.[_UserForm]\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.[_UserForm]\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.ILabelControl\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ILabelControl\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.ICommandButton\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ICommandButton\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IMdcText\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcText\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IMdcList\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcList\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IMdcCombo\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcCombo\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IMdcCheckBox\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcCheckBox\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IMdcOptionButton\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcOptionButton\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IMdcToggleButton\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMdcToggleButton\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IScrollbar\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IScrollbar\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.ITabStrip\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ITabStrip\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.ISpinbutton\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ISpinbutton\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IImage\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IImage\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLSubmitButton\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLSubmitButton\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLImage\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLImage\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLReset\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLReset\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLCheckbox\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLCheckbox\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLOption\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLOption\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLText\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLText\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLHidden\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLHidden\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLPassword\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLPassword\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLSelect\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLSelect\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IWHTMLTextArea\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IWHTMLTextArea\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IPage\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IPage\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.IMultiPage\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.IMultiPage\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.TextBox2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.TextBox2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.CommandButton2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.CommandButton2\nEnd Sub
+yes S|Sub P()\nDim x\nSet x = New MSForms.Image2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Image2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.Label2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Label2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.ScrollBar2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ScrollBar2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.SpinButton2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.SpinButton2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.TabStrip2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.TabStrip2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.ListBox2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ListBox2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.ComboBox2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ComboBox2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.CheckBox2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.CheckBox2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.OptionButton2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.OptionButton2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.ToggleButton2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.ToggleButton2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.UserForm2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.UserForm2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.Frame2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.Frame2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.DataObject2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.DataObject2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.MultiPage2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.MultiPage2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLSubmit2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLSubmit2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLImage2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLImage2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLReset2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLReset2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLCheckbox2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLCheckbox2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLOption2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLOption2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLText2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLText2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLHidden2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLHidden2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLPassword2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLPassword2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLSelect2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLSelect2\nEnd Sub
+no  S|Sub P()\nDim x\nSet x = New MSForms.HTMLTextArea2\nEnd Sub
+yes S|Sub P()\nDim o As MSForms.HTMLTextArea2\nEnd Sub
+yes S|Sub P()\nDim p As stdole.StdPicture\nSet p = LoadPicture("")\nEnd Sub
+yes S|Sub P()\nDim p As stdole.IPictureDisp\nSet p = LoadPicture("")\nEnd Sub
+yes S|Sub P()\nDim p As stdole.StdFont\nSet p = LoadPicture("")\nEnd Sub
+yes S|Sub P()\nDim n As Long\nn = LoadPicture("")\nEnd Sub
+yes S|Sub P()\nDim x\nx = LoadPicture("").Zzz\nEnd Sub
+yes S|Sub P()\nDim x\nx = LoadPicture("").Height\nEnd Sub
+yes S|Sub P()\nDim s As String\nDim f As stdole.StdFont\ns = f\nEnd Sub
+yes S|Sub P()\nDim f As stdole.StdFont\nf = "a"\nEnd Sub
+yes S|Sub P()\nDim x\nDim f As stdole.StdFont\nx = f.Zzz\nEnd Sub
+yes S|Sub P()\nDim x\nDim f As stdole.IFontDisp\nx = f.Name\nEnd Sub
+yes S|Sub P()\nDim x\nDim f As stdole.IFontDisp\nx = f.Zzz\nEnd Sub
+no  S|Sub P()\nSavePicture 1, "a"\nEnd Sub
+yes S|Sub P()\nDim p As stdole.StdPicture\nSavePicture p, "a"\nEnd Sub
+yes S|Sub P()\nDim f As stdole.StdFont\nSavePicture f, "a"\nEnd Sub
+yes S|Sub P()\nDim b As Office.CommandBarButton\nb.Picture = LoadPicture("")\nEnd Sub
+no! S|Sub P()\nDim b As Office.CommandBarButton\nb.Picture = 1\nEnd Sub
+no! S|Sub P()\nDim b As Office.CommandBarButton\nSet b.Picture = LoadPicture("")\nEnd Sub
+yes S|Sub P()\nDim b As Office.CommandBarButton\nDim f As stdole.StdFont\nb.Picture = f\nEnd Sub
+yes S|Sub P()\nDim b As Office.CommandBarButton\nDim x\nSet x = b.Picture\nEnd Sub
+yes S|Sub P()\nDim b As Office.CommandBarButton\nDim x\nx = b.Picture.Zzz\nEnd Sub
+no  S|Sub P()\nDim x\nx = Excel.Global.Name\nEnd Sub
+no! S|Sub P()\nDim x\nx = VBA.Global.Zzz\nEnd Sub
+yes S|Sub P()\nDim x As Excel.DocEvents\nEnd Sub
+yes S|Sub P()\nDim x\nx = vbNullString\nEnd Sub
+yes S|Sub P()\nDim x As VBA.FormShowConstants\nx = FormShowConstants.vbModal\nEnd Sub
+no! S|Sub P()\nDim x\nx = VBA.[_FormShowConstants].vbModal\nEnd Sub
+yes S|Sub P()\nDim x As VBA.LONG_PTR\nEnd Sub

@@ -1,0 +1,266 @@
+no  option explicit on
+yes option explicit
+no  option base 2
+yes option base 1
+no  option base
+no  option base a
+no  option compare
+yes option compare text
+no  option compare foo
+no  option private
+yes option private module
+no  option foo
+no  option
+yes dim a
+yes static a
+yes global const a=1
+yes global a
+yes public a as new b
+yes public withevents a as b
+yes dim withevents a as b
+yes private withevents a as b,b as c
+yes private a as b,withevents b as c
+no  withevents a as b
+no  public withevents a
+no  public withevents a as new b
+yes public a%,b
+no  friend a
+yes const a=1
+yes public const a=1,b=2
+no  const public a=1
+no  friend const a=1
+yes defint a-z,b
+no  defint
+yes defint a
+no  defint a-
+no  defint ab
+no  defint a-bc
+yes defobj a
+yes deflngptr a
+yes deflnglng a
+no  defdec a
+yes defbyte a
+no  defint a b
+no  defint 1
+no  declare sub a lib b
+no  declare a lib "b"
+no  declare sub a
+no  declare sub a lib
+no  declare sub a lib "b" alias
+no  declare sub a alias "b" lib "c"
+yes declare ptrsafe sub a lib "b" (byval c as string, paramarray d())
+no  declare function a lib "b" () as long 1
+no  friend declare sub a lib "b" ()
+no  static declare sub a lib "b" ()
+yes public event a()
+yes event a
+yes event a(b as long)
+no  event a() as long
+no  event a(optional b)
+no  event a(paramarray b())
+no  private event a()
+no  friend event a()
+no  event a.b()
+yes implements a.b
+yes implements a
+no  implements a,b
+no  implements
+yes implements a.b.c
+no  public implements a
+yes type a:b as long:end type
+no  type a b
+no  type a.b
+no  type
+yes private type a
+no  friend type a
+yes global type a
+no  static type a
+no  type a%
+no  type next
+yes enum a:b:c=1:end enum
+no  enum a as long
+no  enum
+yes global enum a
+no  friend enum a
+no  enum a b
+yes sub a
+no  sub
+no  sub a()beep
+no  sub a()  beep
+yes sub a():beep:end sub
+no  sub a(b,)
+no  sub a(,b)
+no  sub a(b c)
+no  sub a(byval byref b)
+no  sub a(byval b() as long)
+yes sub a(optional b=1)
+no  sub a(b=1)
+no  sub a(paramarray b)
+yes sub a(paramarray b())
+no  sub a(paramarray b() as long)
+no  sub a(paramarray b(),c)
+yes sub a(optional byval b as long=1)
+yes sub a(byval optional b)
+no  sub a(byval paramarray b())
+no  sub a(optional paramarray b())
+no  sub a(b as new c)
+no  sub a(b as string*5)
+yes sub a(b%())
+no  sub a(b()%)
+no  sub a(b(1))
+no  sub a(b as any)
+no  sub a(b as)
+no  sub a(byval)
+no  sub a(b
+no  sub a(b)c
+no  sub a b
+no  sub a()()
+no  sub a.b()
+no  sub a(b.c)
+yes sub a(b as c.d)
+yes sub a(optional b as c.d=c.e)
+yes sub a(optional b as long=1+2)
+no  sub a(b,optional c=1,d)
+no  sub a%()
+yes function a()as long()
+no  function a() as string*5
+yes function a$()
+no  function a$() as long
+yes function a as long
+yes function a
+no  function a()as
+yes function a()as b.c
+no  function a() as new b
+no  sub a() as long
+yes static sub a()
+yes public static function a()
+yes static public sub a()
+yes global sub a()
+yes friend function a()
+yes friend static sub a()
+no  private public sub a()
+no  dim sub a()
+yes property get a()
+yes property get a
+yes property get a() as long
+no  property a()
+no  property let a
+yes property let a(b)
+no  property let a(b) as long
+yes property set a(b)
+no  property foo a()
+no  property get
+no  property get type()
+yes property get name()
+no  property get next()
+yes property get error()
+no  property get string()
+no  property get date()
+yes property get property()
+no  property get print()
+yes static property get a()
+no  sub print()
+no  sub close()
+no  sub next()
+no  sub type()
+yes sub reset()
+no  sub date()
+no  sub string()
+no  sub long()
+no  sub abs()
+no  sub len()
+no  sub debug()
+no  sub me()
+yes sub error()
+yes sub name()
+yes sub line()
+yes sub mid()
+yes sub object()
+yes sub step()
+no  sub input()
+no  sub write()
+no  sub seek()
+no  sub get()
+yes sub load()
+yes sub a() static
+yes function a() static
+yes function a() as long static
+no  sub a() static 1
+no  end sub b
+yes x=1
+yes beep
+yes if a then
+yes a:
+no  public
+no  private
+no  private a b
+no  public sub
+yes a b
+yes end
+no  end type 1
+yes public a(1 to 2) as string*5
+yes public a() as new b
+no  private static a
+no  public dim a
+no  dim public a
+yes public shared a
+yes #const a=1
+no  #const a
+no  #const a=b+
+no  #const a.b=1
+no  #const a=1 b
+yes #if a then
+no  #if a
+no  #if a then b
+no  #if
+yes #elseif a then
+no  #elseif a
+yes #else
+no  #else a
+no  #else:
+yes #end if
+no  #end if a
+yes #endif
+no  #end
+no  #foo
+yes # if a then
+yes #if a then 'x
+no  #if a then:beep
+yes #if a.b then
+yes #if a(1) then
+yes #if cint(1) then
+yes #if len("a") then
+yes #if "a"="b" then
+yes #if a is b then
+yes #if a like b then
+yes #if #1/2/2026#>1 then
+yes #if defined(a) then
+yes #const a%=1
+no  #const next=1
+no  #const a=1,b=2
+yes #if not a and(b or c)then
+no  #else if a then
+no  #if next then
+yes #if date then
+yes #if new a then
+yes #if [a] then
+yes #if a% then
+# KNOWN DIFFERENCES
+# Only valid in Access
+no! option compare database
+# Refused here because `PtrSafe` is missing, which is valid with 32 bits
+no! declare function a lib "b" (c) as long
+no! declare function a lib "b"
+no! declare sub a lib "b" alias "c"
+no! declare function a cdecl lib "b" ()
+no! declare sub a cdecl lib "b"
+no! declare function a$ lib "b" ()
+no! global declare sub a lib "b" ()
+no! declare sub ptrsafe lib "b" ()
+# Valid in files, but the editor hides these lines
+no! attribute vb_name="a"
+no! attribute a.vb_b=1
+# Rare names
+no! global withevents a as b
+no! implements [a b]
+no! sub [a b]()

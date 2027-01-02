@@ -1,6 +1,7 @@
 export { addSource } from "./actions/add-source";
 export { buildProject } from "./actions/build-project";
 export { createProject } from "./actions/create-project";
+export { declareLibraries } from "./actions/declare-libraries";
 export { exportProject, exportProject as extractProject } from "./actions/export-project";
 export { initProject } from "./actions/init-project";
 export { runMacro } from "./actions/run-macro";

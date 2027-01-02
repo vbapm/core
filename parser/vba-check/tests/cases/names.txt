@@ -1,0 +1,98 @@
+# Two declarations of the same name, labels, and names that are used above their declaration.
+yes S|Sub P()\nDim a\nEnd Sub
+no  S|Sub P()\nDim a\nDim A\nEnd Sub
+no  C|Sub P()\nDim a\nDim A\nEnd Sub
+no  S|Sub P()\nDim a, a\nEnd Sub
+no  S|Sub P(a)\nDim a\nEnd Sub
+no  S|Sub P(a, a)\nEnd Sub
+no  S|Function P()\nDim P\nEnd Function
+no  S|Function P(P)\nEnd Function
+yes S|Sub P()\nDim P\nEnd Sub
+yes S|Sub P(P)\nEnd Sub
+no  S|Property Get P()\nDim P\nEnd Property
+yes S|Property Let P(v)\nDim P\nEnd Property
+yes S|Property Let P(P)\nEnd Property
+no  S|Sub P()\nConst a = 1\nDim a\nEnd Sub
+no  S|Sub P()\nStatic a\nDim a\nEnd Sub
+yes S|Sub P()\nDim a\na:\nEnd Sub
+yes S|Sub P()\nP:\nEnd Sub
+yes S|Function P()\nP:\nEnd Function
+no  S|Sub P()\nIf 1 Then\nDim a\nElse\nDim a\nEnd If\nEnd Sub
+no  S|Sub P()\nDim a$\nDim a%\nEnd Sub
+no  S|Sub P()\nDim a\nDim [a]\nEnd Sub
+yes S|Sub P()\nReDim a(1)\nReDim a(2)\nEnd Sub
+no  S|Sub P()\nReDim a(1)\nDim a()\nEnd Sub
+yes S|Sub P()\nDim a()\nReDim a(1)\nEnd Sub
+no  S|Sub P()\na = 1\nDim a\nEnd Sub
+no  S|Option Explicit\nSub P()\na = 1\nDim a\nEnd Sub
+no  S|Option Explicit\nDim a\nSub P()\na = 1\nDim a\nEnd Sub
+no  S|Option Explicit\nConst a = 1\nSub P()\nDebug.Print a\nConst a = 2\nEnd Sub
+yes S|Dim a\nSub P()\nDim a\nEnd Sub
+no  S|Dim a\nDim a
+no  S|Dim a\nPublic a
+no  S|Dim a\nConst a = 1
+no  S|Dim a\nSub a()\nEnd Sub
+no  S|Sub a()\nEnd Sub\nSub a()\nEnd Sub
+no  S|Sub a()\nEnd Sub\nFunction A()\nEnd Function
+no  S|Private Sub a()\nEnd Sub\nPublic Sub a()\nEnd Sub
+no  S|Property Get a()\nEnd Property\nProperty Get a()\nEnd Property
+no  S|Property Get a()\nEnd Property\nSub a()\nEnd Sub
+yes S|Property Get a()\nEnd Property\nProperty Let a(v)\nEnd Property
+no  S|Property Get a()\nEnd Property\nDim x
+yes S|Type a\nx As Long\nEnd Type\nDim a
+yes S|Type a\nx As Long\nEnd Type\nSub a()\nEnd Sub
+yes S|Type a\nx As Long\nEnd Type\nConst a = 1
+no  S|Type a\nx As Long\nEnd Type\nType a\ny As Long\nEnd Type
+no  S|Type a\nx As Long\nEnd Type\nEnum a\ny\nEnd Enum
+yes S|Type a\nx As Long\nEnd Type\nEnum b\na\nEnd Enum
+no  S|Type a\nx As Long\nX As Long\nEnd Type
+yes S|Type a\na As Long\nEnd Type
+no  S|Enum a\nx\nEnd Enum\nEnum a\ny\nEnd Enum
+no  S|Enum a\nx\nX\nEnd Enum
+yes S|Enum a\na\nEnd Enum
+yes S|Enum a\nx\nEnd Enum\nEnum b\nx\nEnd Enum
+no  S|Enum a\nx\nEnd Enum\nConst x = 1
+no  S|Enum a\nx\nEnd Enum\nDim x
+no  S|Enum a\nx\nEnd Enum\nSub x()\nEnd Sub
+yes S|Enum a\nx\nEnd Enum\nDim a
+yes S|Enum a\nx\nEnd Enum\nSub a()\nEnd Sub
+no  S|Private Declare Sub a Lib "kernel32" ()\nSub a()\nEnd Sub
+no  S|Private Declare Sub a Lib "kernel32" ()\nPrivate Declare Sub a Lib "kernel32" ()
+no  S|Private Declare Sub a Lib "kernel32" ()\nDim a
+no  C|Event a()\nEvent a()
+yes C|Event a()\nSub a()\nEnd Sub
+yes C|Event a()\nDim a
+yes C|Event a()\nProperty Get a()\nEnd Property
+yes C|Event a()\nEnum a\nx\nEnd Enum
+yes C|Event a()\nPrivate Type a\nx As Long\nEnd Type
+yes C|Event a(b, b)
+no! S|Private Declare Sub a Lib "kernel32" (b, b)
+yes S|Sub T()\nEnd Sub
+yes S|Dim T
+no  S|Sub P()\nDim é\nDim É\nEnd Sub
+no  S|Sub P()\nx:\nx:\nEnd Sub
+no  S|Sub P()\nx:\nX:\nEnd Sub
+yes S|Sub P()\nx:\nEnd Sub\nSub Q()\nx:\nEnd Sub
+no  S|Sub P()\n10 Beep\n10 Beep\nEnd Sub
+no  S|Sub P()\n10 Beep\n010 Beep\nEnd Sub
+no  S|Sub P()\nGoTo x\nEnd Sub
+yes S|Sub P()\nGoTo x\nx:\nEnd Sub
+yes S|Sub P()\nGoTo X\nx:\nEnd Sub
+no  S|Sub P()\nGoTo x\nEnd Sub\nSub Q()\nx:\nEnd Sub
+no  S|Sub P()\nGoSub x\nEnd Sub
+no  S|Sub P()\nOn Error GoTo x\nEnd Sub
+yes S|Sub P()\nOn Error GoTo 0\nEnd Sub
+yes S|Sub P()\nOn Error GoTo -1\nEnd Sub
+no  S|Sub P()\nOn Error GoTo 1\nEnd Sub
+no  S|Sub P()\nResume x\nEnd Sub
+yes S|Sub P()\nResume 0\nEnd Sub
+no  S|Sub P()\nResume 1\nEnd Sub
+no  S|Sub P()\nGoTo 0\nEnd Sub
+no  S|Sub P()\nOn 1 GoTo x, y\nx:\nEnd Sub
+yes S|Sub P()\nGoTo 10\n10 Beep\nEnd Sub
+yes S|Sub P()\nGoTo 010\n10 Beep\nEnd Sub
+yes S|Sub P()\nGoTo 10\n10: Beep\nEnd Sub
+yes S|Sub P()\nIf 1 Then 10\n10 Beep\nEnd Sub
+no  S|Sub P()\nIf 1 Then 10\nEnd Sub
+yes S|Sub P()\nGoTo [x]\nx:\nEnd Sub
+yes S|Sub P()\n0 Beep\nOn Error GoTo 0\nEnd Sub
