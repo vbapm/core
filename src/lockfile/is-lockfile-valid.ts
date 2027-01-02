@@ -4,10 +4,10 @@ import {
 	Dependency,
 	isGitDependency,
 	isPathDependency,
-	isRegistryDependency
+	isRegistryDependency,
+	isSameGitDependency
 } from "../manifest/dependency";
 import { Workspace } from "../professional/workspace";
-import { has } from "../utils/has";
 import { Lockfile, LOCKFILE_VERSION, MinimalSnapshot } from "./lockfile";
 
 /**
@@ -87,11 +87,7 @@ async function isDependencySatisfied(current: Dependency, locked: Dependency): P
 		const manifest = await loadManifest(current.path);
 		return manifest.version === locked.version!;
 	} else if (isGitDependency(locked)) {
-		if (!isGitDependency(current)) return false;
-
-		if (has(current, "rev") && has(locked, "rev")) return current.rev === locked.rev;
-		if (has(current, "tag") && has(locked, "tag")) return current.tag === locked.tag;
-		if (has(current, "branch") && has(locked, "branch")) return current.branch === locked.branch;
+		return isGitDependency(current) && isSameGitDependency(current, locked);
 	}
 
 	return false;

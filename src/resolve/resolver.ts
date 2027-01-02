@@ -1,7 +1,12 @@
 import { Config } from "../config";
-import { Dependency, isRegistryDependency } from "../manifest/dependency";
+import {
+	Dependency,
+	isGitDependency,
+	isRegistryDependency,
+	isSameGitDependency
+} from "../manifest/dependency";
 import { resolve } from "../sources";
-import { Registration } from "../sources/registration";
+import { Registration, toDependency } from "../sources/registration";
 import { DependencyGraph } from "./dependency-graph";
 
 export interface Resolution {
@@ -33,7 +38,8 @@ export class Resolver implements Iterable<ResolutionGraphEntry> {
 		let resolution: Resolution | undefined = this.graph.get(name);
 
 		if (!resolution) {
-			const loading = resolve(this.config.sources, dependency);
+			const locked = this.getLocked(dependency);
+			const loading = locked ? Promise.resolve([locked]) : resolve(this.config.sources, dependency);
 			this.loading.set(name, loading);
 
 			const registered = await loading;
@@ -63,6 +69,15 @@ export class Resolver implements Iterable<ResolutionGraphEntry> {
 		if (!this.graph.has(name)) return;
 		const { registered } = this.graph.get(name)!;
 		return registered.find(registration => registration.version === version);
+	}
+
+	/** A branch or a tag can move, so the commit in the lockfile is kept until its dependency changes. */
+	private getLocked(dependency: Dependency): Registration | undefined {
+		const registration = this.preferred.get(dependency.name);
+		if (!registration || !isGitDependency(dependency)) return;
+
+		const locked = toDependency(registration);
+		if (isGitDependency(locked) && isSameGitDependency(dependency, locked)) return registration;
 	}
 
 	prefer(preferred: DependencyGraph) {

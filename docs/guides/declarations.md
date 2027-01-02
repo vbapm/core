@@ -74,6 +74,9 @@ not needed in a release, the package can be a development dependency:
 scripting-declarations = { path = "../scripting-declarations" }
 ```
 
+The package can also be in a public GitHub repository, see
+[`[dependencies]`](../../README.md#dependencies).
+
 ## Which file is used
 
 vbapm looks for a file with the GUID of the reference (`Attribute Lib_Guid`): first in the project, then

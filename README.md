@@ -696,7 +696,7 @@ The dependencies section lists the packages that your project depends on. Each d
 
 - `version`
 - `path`
-- `git` (and `branch`, `tag`, or `rev`)
+- `git` (and `branch`, `tag` or `rev`, and `directory`)
 
 ```toml
 [dependencies]
@@ -706,11 +706,15 @@ c = { version = "3" }
 
 d = { path = "./packages/d" }
 
-e = { git = "https://..." } # master
-f = { git = "https://...", branch = "dev" }
-g = { git = "https://", tag = "bugfix" }
-h = { git = "https://", rev = "abc1234" }
+e = { git = "https://github.com/owner/e" } # Default branch
+f = { git = "https://github.com/owner/f", branch = "dev" }
+g = { git = "https://github.com/owner/g", tag = "v1.0.0" }
+h = { git = "https://github.com/owner/h", rev = "abc1234" }
+
+i = { git = "https://github.com/owner/packages", tag = "v1.0.0", directory = "i" } # In a folder
 ```
+
+**Packages from GitHub:** `git` downloads a package from a public GitHub repository, which needs a `vbaproject.toml` at its root or in `directory`. The name of the dependency must be the name in this file. The commit is written in `vbaproject.lock`, so the next builds use the same code even if the branch or the tag moves. To update to the newest commit, delete `vbaproject.lock` and build again. Private repositories, other servers and packages that have `path` dependencies are not supported.
 
 ### [references]
 

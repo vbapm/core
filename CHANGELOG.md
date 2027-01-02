@@ -10,8 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `vba build` now shows a warning with the file, line and column of the code that VBA cannot compile, such as syntax errors, undeclared names and wrong arguments. It does not stop the build. ([#192])
 - A `[declarations]` section in `vbaproject.toml` lists files that describe other libraries, such as `Scripting`, for these checks. `vba declare` writes these files from the libraries installed on Windows. ([#192])
+- Dependencies from public GitHub repositories, such as `dictionary = { git = "https://github.com/owner/dictionary", tag = "v1.0.0" }`. `directory` selects a package in a folder of the repository. The commit is kept in `vbaproject.lock`. ([#197])
 
 ### Fixed
+- A package that cannot be found or downloaded now shows the reason instead of "Unable to resolve dependency graph". ([#197])
 - `vba extract` and `vba init --from` now record the VBA project name of the workbook as `codename` in `vbaproject.toml`, so the next `vba build` no longer resets it to `VBAProject`. ([#170](https://github.com/vbapm/core/issues/170))
 
 ## [0.12.0] - 2026-12-30
@@ -194,3 +196,4 @@ Note: The online registry remains the vba-blocks.com registry.
 [#189]: https://github.com/vbapm/core/pull/189
 [#176]: https://github.com/vbapm/core/pull/176
 [#192]: https://github.com/vbapm/core/pull/192
+[#197]: https://github.com/vbapm/core/pull/197

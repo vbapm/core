@@ -7,6 +7,9 @@ export async function download(url: string, dest: string): Promise<void> {
 	await ensureDir(dirname(dest));
 
 	return fetch(url).then(response => {
+		if (!response.ok) {
+			throw new Error(`${response.status} ${response.statusText} for ${url}`);
+		}
 		const body = response.body;
 		if (!body) {
 			throw new Error(`Response body is empty for ${url}`);

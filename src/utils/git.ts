@@ -52,6 +52,27 @@ export async function init(dir: string) {
 	await git.init({ fs, dir });
 }
 
+/**
+ * Find the commit of a branch or a tag without cloning the repository.
+ *
+ * @param ref - `HEAD` is the default branch.
+ * @returns `undefined` if the branch or the tag does not exist.
+ */
+export async function findCommit(
+	url: string,
+	{ branch, tag }: { branch?: string; tag?: string }
+): Promise<string | undefined> {
+	const { git, http } = await loadGit();
+	const name = tag ? `refs/tags/${tag}` : branch === "HEAD" ? "HEAD" : `refs/heads/${branch}`;
+
+	debug(`find commit: ${name} of ${url}`);
+	// The prefix also gives the names that are longer
+	const refs = await git.listServerRefs({ http, url, prefix: name, peelTags: true });
+	const ref = refs.find(({ ref }) => ref === name);
+	// An annotated tag is an object of its own, which has the commit
+	return ref && (ref.peeled ?? ref.oid);
+}
+
 export async function isGitRepository(dir: string): Promise<boolean> {
 	return await pathExists(join(dir, ".git"));
 }

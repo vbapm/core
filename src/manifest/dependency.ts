@@ -1,7 +1,7 @@
 import { manifestOk } from "../errors";
 import { has } from "../utils/has";
 import { isString } from "../utils/is";
-import { extname, join, relative, trailing } from "../utils/path";
+import { join, relative, trailing } from "../utils/path";
 import { Version } from "./version";
 
 /*
@@ -15,10 +15,10 @@ import { Version } from "./version";
     index + packages are loading in config and used for resolve and fetching
 
   - path: path
-  - git: { git, branch?, tag?, rev? }
+  - git: { git, branch?, tag?, rev?, directory? }
 
-    Where git is path to git remote and revision is pulled from
-    master, branch, tag, or rev
+    Where git is the address of a GitHub repository. Without branch, tag or rev,
+    its default branch is used. The package is in directory, or at the root
 */
 
 export interface DependencyDetails {
@@ -40,7 +40,12 @@ export interface GitDependency extends DependencyDetails {
 	tag?: string;
 	branch?: string;
 	rev?: string;
+	/** Folder of the package in the repository. */
+	directory?: string;
 }
+
+/** The branch that a locked dependency has when its manifest has no branch, tag or rev. */
+export const DEFAULT_BRANCH = "HEAD";
 
 export type Dependency = RegistryDependency | PathDependency | GitDependency;
 
@@ -54,8 +59,9 @@ const EXAMPLE = `Example vbaproject.toml:
   e = { git = "https://github.com/author/e", branch = "next" }
   f = { git = "https://github.com/author/f", tag = "v1.0.0" }
   g = { git = "https://github.com/author/g", rev = "a1b2c3d4" }
+  h = { git = "https://github.com/author/packages", tag = "v1.0.0", directory = "h" }
 
-  [dependencies.h]
+  [dependencies.i]
   version = "^2.0.0"`;
 
 export function parseDependencies(value: any, dir: string): Dependency[] {
@@ -71,8 +77,9 @@ export function parseDependency(name: string, value: Version | any, dir: string)
 		path,
 		git,
 		tag,
-		branch = "master",
-		rev
+		branch,
+		rev,
+		directory
 	}: {
 		registry?: string;
 		version?: string;
@@ -81,6 +88,7 @@ export function parseDependency(name: string, value: Version | any, dir: string)
 		tag?: string;
 		branch?: string;
 		rev?: string;
+		directory?: string;
 	} = value;
 
 	manifestOk(
@@ -93,11 +101,34 @@ export function parseDependency(name: string, value: Version | any, dir: string)
 	} else if (path) {
 		return { name, path: trailing(join(dir, path)) };
 	} else {
-		git = ensureGitUrl(git!);
+		manifestOk(
+			[branch, tag, rev].filter(Boolean).length <= 1,
+			`Invalid dependency <${name}>, only one of branch, tag and rev can be used. \n\n${EXAMPLE}`
+		);
+		manifestOk(
+			!rev || /^[0-9a-f]{7,40}$/i.test(rev),
+			`Invalid dependency <${name}>, rev must be a commit with at least 7 characters. \n\n${EXAMPLE}`
+		);
+		if (directory !== undefined) {
+			const isInside =
+				isString(directory) &&
+				/[^./\\]/.test(directory) &&
+				!/^([\\/]|[a-z]:)|(^|[\\/])\.\.([\\/]|$)/i.test(directory);
+			manifestOk(
+				isInside,
+				`Invalid dependency <${name}>, directory must be a folder of the repository. \n\n${EXAMPLE}`
+			);
+			directory = join(directory).replace(/\/$/, "");
+		}
 
-		if (rev) return { name, git, rev };
-		else if (tag) return { name, git, tag };
-		else return { name, git, branch };
+		return {
+			name,
+			git: git!,
+			...(branch && { branch }),
+			...(tag && { tag }),
+			...(rev && { rev }),
+			...(directory && { directory })
+		};
 	}
 }
 
@@ -125,19 +156,32 @@ export function formatDependencies(dependencies: Dependency[], dir: string): obj
 
 			value[name] = { path };
 		} else {
-			const { name, git, tag, branch, rev } = dependency;
-			value[name] = { name, git };
-			if (tag) value[name].tag = tag;
-			if (branch) value[name].branch = branch;
-			if (rev) value[name].rev = rev;
+			const { name, ...details } = dependency;
+			value[name] = details;
 		}
 	});
 
 	return value;
 }
 
-function ensureGitUrl(value: string): string {
-	if (extname(value!) === ".git") return value;
+/** The same address for all the ways to write it in a manifest. */
+export function normalizeGitUrl(value: string): string {
+	return value.replace(/\/+$/, "").replace(/\.git$/i, "");
+}
 
-	return `${value}.git`;
+/**
+ * Whether a dependency in a manifest can use a commit of the lockfile.
+ *
+ * @param locked - It has the commit in `rev`, next to the branch or the tag that it comes from.
+ */
+export function isSameGitDependency(current: GitDependency, locked: GitDependency): boolean {
+	const { tag, rev } = current;
+	const branch = tag || rev ? current.branch : (current.branch ?? DEFAULT_BRANCH);
+	return (
+		normalizeGitUrl(current.git).toLowerCase() === normalizeGitUrl(locked.git).toLowerCase() &&
+		current.directory === locked.directory &&
+		(!tag || tag === locked.tag) &&
+		(!branch || branch === locked.branch) &&
+		(!rev || !!locked.rev?.startsWith(rev.toLowerCase()))
+	);
 }
