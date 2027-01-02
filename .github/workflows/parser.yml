@@ -8,11 +8,13 @@ on:
     paths:
       - 'parser/**'
       - 'src/vba/libraries/**'
+      - 'src/vba/vba_syntax.wasm*'
       - '.github/workflows/parser.yml'
   pull_request:
     paths:
       - 'parser/**'
       - 'src/vba/libraries/**'
+      - 'src/vba/vba_syntax.wasm*'
       - '.github/workflows/parser.yml'
 
 permissions:
@@ -28,6 +30,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Install the version of rust-toolchain.toml
+        run: rustup toolchain install
       - name: Format Check
         run: cargo fmt --check
       - name: Lint Check
@@ -35,6 +39,8 @@ jobs:
       - name: Test
         run: cargo test --locked --release
       - name: Build for WebAssembly
+        run: node build-wasm.mjs "$RUNNER_TEMP/vba_syntax.wasm"
+      - name: Compare with the committed module
         run: |
-          rustup target add wasm32-unknown-unknown
-          node build-wasm.mjs "$RUNNER_TEMP/vba_syntax.wasm"
+          sha256sum "$RUNNER_TEMP/vba_syntax.wasm" ../src/vba/vba_syntax.wasm
+          cmp "$RUNNER_TEMP/vba_syntax.wasm" ../src/vba/vba_syntax.wasm
