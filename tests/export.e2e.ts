@@ -48,6 +48,27 @@ describe("export", () => {
 		});
 	});
 
+	timedTest("extract records the VBA project name so a rebuild keeps it", async () => {
+		await setup(standard, "extract-codename", async cwd => {
+			const manifestPath = join(cwd, "vbaproject.toml");
+			const original = await readFile(manifestPath, "utf-8");
+			const codename = 'codename = "MyProject"';
+			await writeFile(manifestPath, original.replace("[project]\n", `[project]\n${codename}\n`));
+			await execute(cwd, "build");
+
+			// Without the codename, only the workbook knows the project name
+			await writeFile(manifestPath, original);
+			await execute(cwd, "extract --target xlsm");
+			expect(await readFile(manifestPath, "utf-8")).toContain(codename);
+
+			// Rebuild from source, then recover the name from the new workbook
+			await execute(cwd, "build");
+			await writeFile(manifestPath, original);
+			await execute(cwd, "extract --target xlsm");
+			expect(await readFile(manifestPath, "utf-8")).toContain(codename);
+		});
+	});
+
 	timedTest("export to project with dependency", async () => {
 		await setup(json, "export-json", async cwd => {
 			await setup(standard, "export-standard-to-json", async built => {

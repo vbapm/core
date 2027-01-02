@@ -618,6 +618,8 @@ target = { type = "xlam", path = "targets/xlam" }
 codename = "MyCustomProject"
 ```
 
+`vba extract` updates `codename` to the VBA project name of the workbook. If the workbook has the default name, an existing `codename` is kept.
+
 
 #### [build-dir]
 `build-dir` specifies where the built `.xlsm` / `.xlam` file is written. Defaults to `"build"` when omitted. Set to `"."` to output in the project root.
