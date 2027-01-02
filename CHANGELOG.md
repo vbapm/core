@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `vba build` now shows a warning with the file, line and column of the code that VBA cannot compile, such as syntax errors, undeclared names and wrong arguments. It does not stop the build. ([#192])
 - `vba build --check` runs these checks without building the workbook or opening Excel. It fails if it finds a problem, so it can be used in CI. ([#198])
 - A `[declarations]` section in `vbaproject.toml` lists files that describe other libraries, such as `Scripting`, for these checks. `vba declare` writes these files from the libraries installed on Windows. ([#192])
+- Commands that load the project now show a warning when `codename` is set in `[package]`, where it is ignored.
 
 ### Fixed
 - `vba build` now builds a workbook module with a custom code name (e.g. `MyProjectWB`) into the workbook's document module instead of a class module, so that its event handlers run. ([#169](https://github.com/vbapm/core/issues/169))

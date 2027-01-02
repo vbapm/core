@@ -39,5 +39,6 @@ export enum Message {
 	CodeUnchecked = "code-unchecked",
 	DeclarationProblems = "declaration-problems",
 	DeclarationsMissing = "declarations-missing",
-	DeprecatedSrc = "deprecated-src"
+	DeprecatedSrc = "deprecated-src",
+	CodenameIgnored = "codename-ignored"
 }

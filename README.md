@@ -620,7 +620,7 @@ target = { type = "xlam", path = "targets/xlam" }
 
 #### codename
 
-`codename` sets the VBA project name displayed in the Visual Basic Editor (VBE). When omitted, the default `"VBAProject"` is used. Only valid for `[project]` — ignored for `[package]`.
+`codename` sets the VBA project name displayed in the Visual Basic Editor (VBE). When omitted, the default `"VBAProject"` is used. Only valid for `[project]`. It is ignored for `[package]`, with a warning.
 
 ```toml
 codename = "MyCustomProject"

@@ -48,6 +48,14 @@ export async function loadProject(dir: string = env.cwd): Promise<Project> {
 		);
 	}
 
+	// Only warn about the manifest of the user, not those of the dependencies
+	if (manifest.type === "package" && manifest.metadata.codename !== undefined) {
+		env.reporter.log(
+			Message.CodenameIgnored,
+			`Warning: "codename" is ignored in [package]. It only applies to [project].`
+		);
+	}
+
 	const config = await loadConfig();
 	const workspace = await loadWorkspace(manifest, dir);
 	const lockfile = await readLockfile(workspace.paths.root);
