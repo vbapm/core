@@ -1,5 +1,5 @@
 import dedent from "@timhall/dedent";
-import { rm } from "fs/promises";
+import { open, rm } from "fs/promises";
 import { stringify as stringifyQuery } from "querystring";
 import { env } from "../env";
 import { CliError, ErrorCode } from "../errors";
@@ -12,7 +12,7 @@ import {
 	normalizeGitUrl
 } from "../manifest/dependency";
 import { download } from "../utils/download";
-import { pathExists, readFile, tmpFile } from "../utils/fs";
+import { pathExists, tmpFile } from "../utils/fs";
 import { findCommit } from "../utils/git";
 import { join } from "../utils/path";
 import { UnzipFile } from "../utils/zip";
@@ -118,8 +118,7 @@ export class GitSource implements Source {
 		try {
 			await download(`${url}/archive/${revision}.zip`, file);
 
-			// The comment of the archive is its commit
-			const commit = (await readFile(file)).subarray(-40).toString("latin1");
+			const commit = await readArchiveCommit(file);
 			if (!COMMIT.test(commit) || !commit.startsWith(revision)) {
 				throw new Error("The downloaded archive is not the one of this commit.");
 			}
@@ -133,6 +132,19 @@ export class GitSource implements Source {
 		} finally {
 			await rm(file, { force: true }).catch(() => {});
 		}
+	}
+}
+
+/** The commit of an archive is its comment, which is at the end of the file. */
+async function readArchiveCommit(file: string): Promise<string> {
+	const handle = await open(file);
+	try {
+		const { size } = await handle.stat();
+		const buffer = Buffer.alloc(40);
+		const { bytesRead } = await handle.read(buffer, 0, 40, Math.max(0, size - 40));
+		return buffer.toString("latin1", 0, bytesRead);
+	} finally {
+		await handle.close();
 	}
 }
 
