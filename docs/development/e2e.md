@@ -21,7 +21,7 @@ From package.json:
 | `pnpm run evolution:html:serve` | generate and serve the evolution report locally |
 | `pnpm run test:e2e:multilang` | separate multilang config |
 
-Each script is prefixed with `pnpm run build:check` → `node scripts/ensure-fresh-build.ts`, which refreshes `lib/` and checks the add-in. The add-in check watches only VBA and XML inputs under `addins/`, so TypeScript changes do not trigger an Office-backed rebuild unless `--force` is passed. The `[ensure-fresh-build]` output identifies each check.
+Each `test:e2e*` script calls `node scripts/run-e2e.ts <mode>`, where the environment variables of each mode are defined. It first runs `scripts/ensure-fresh-build.ts` (the same check as `pnpm run build:check`), which refreshes `lib/` and checks the add-in. The add-in check watches only VBA and XML inputs under `addins/`, so TypeScript changes do not trigger an Office-backed rebuild unless `--force` is passed. The `[ensure-fresh-build]` output identifies each check.
 
 For Excel ownership and teardown diagnostics, set `VBA_DEBUG_INSTANCES=1`.
 Lifecycle records are written to `%TEMP%\Excel-Instances\instances.log` (or
@@ -29,6 +29,80 @@ the path in `VBA_INSTANCE_LOG`) without being mixed into test stdout/stderr.
 For per-test and per-command timing in the export suites, set `E2E_TIMING=1`.
 
 The standard background runner is serial (`--runInBand`). Set `VBA_PERSISTENT_SESSION` to a positive number to enable that many persistent PowerShell/Excel worker sessions, for example `VBA_PERSISTENT_SESSION=3` with `--maxWorkers 3`. `true` and `yes` remain equivalent to `1`.
+
+## One run at a time
+
+All worktrees share the same Excel, so only one e2e run can be active on the machine. Every `test:e2e*` script goes through `scripts/run-e2e.ts`, which takes a machine-wide lock before the build check and keeps it until Jest ends.
+
+A second run waits for the first one and shows who holds the lock:
+
+```text
+[e2e] waiting for another e2e run: e2e background in C:\...\worktrees\demo (PID 78872, started 9:40:41 PM)
+```
+
+It starts by itself when the lock is free and gives up after 10 minutes. When several runs are waiting, any of them can go next. To fail immediately instead of waiting, set `E2E_NO_WAIT`:
+
+```powershell
+$env:E2E_NO_WAIT = "1"
+pnpm run test:e2e
+$env:E2E_NO_WAIT = $null
+```
+
+The lock is a Windows named pipe (`\\.\pipe\vbapm-e2e`), not a file. Windows removes it when the run ends, even after a crash, so there is never a lock file to delete.
+
+The lock does not cover:
+
+- Jest started directly, for example with `jest --config e2e.config.mjs` or by `tests/multilang-loop.ps1`, which only runs in CI.
+- Builds started on their own, such as `pnpm run build` or `pnpm run build:addins`. Don't start one in a worktree while its e2e tests are running.
+- Branches that don't have `scripts/run-e2e.ts` yet.
+- macOS.
+
+## Getting unstuck
+
+### A run keeps waiting for the lock
+
+The run that holds the lock is still alive. A full run takes several minutes, so check its terminal first.
+
+1. Press `Ctrl+C` in the terminal of the run that holds the lock. If it doesn't stop, press it again to force quit.
+2. If you can't find that terminal, use the PID from the waiting message:
+
+   ```powershell
+   Stop-Process -Id <PID> -Force
+   ```
+
+   This also stops its Jest process and frees the lock. The waiting run starts within a few seconds.
+
+If the message says `unknown run`, the holder didn't answer. List the e2e runs to find its PID. Runs that are waiting are listed too, so look for the oldest one:
+
+```powershell
+Get-CimInstance Win32_Process -Filter "Name='node.exe'" |
+  Where-Object CommandLine -match 'run-e2e\.ts' |
+  Sort-Object CreationDate |
+  Format-List ProcessId, CreationDate, CommandLine
+```
+
+### Hidden Excel instances are left over
+
+Stopping a run early skips its cleanup, so a hidden Excel can stay open. It doesn't hold the lock and the next run normally works anyway. If tests fail or files in `tests/.tmp` stay locked, first check that no e2e run is active, then look at what is open:
+
+```powershell
+.\scripts\ps\Get-ExcelInstancesStatus.ps1
+```
+
+Then close the hidden instances and delete the temporary test folders:
+
+```powershell
+pnpm run clean:e2e
+```
+
+> **Warning:** `clean:e2e` closes **every** hidden Excel on the machine without saving, including one used by an e2e run in another worktree or by another program. It leaves visible Excel windows alone. To see what it would close, run `.\scripts\ps\Close-AllInvisibleExcelInstances.ps1 -WhatIf`.
+
+### Other messages
+
+| Message | What to do |
+|---|---|
+| `Rogue Excel instances remain alive; refusing to start e2e tests.` | A hidden Excel that isn't tracked could not be closed. Run `pnpm run clean:e2e`. If it is still there, end it in Task Manager. |
+| `Timed out after 60 seconds waiting for the Excel instance registry lock` | This is a different lock, which protects `instances.json` during short edits. Stop the e2e run or script that is stuck, then try again. |
 
 ## Evolution HTML report
 

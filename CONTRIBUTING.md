@@ -128,6 +128,10 @@ A full e2e test run takes roughly **60-90 seconds** to complete. If you're using
 
 To inspect temporary test folders after a run, set `KEEP_E2E_TMP=1` before running the tests.
 
+### One run at a time
+
+Only one e2e run can be active on the machine, across all worktrees. A second run waits for the first one to finish. If a run seems stuck, see [Getting unstuck](docs/development/e2e.md#getting-unstuck).
+
 ## Local CLI Installation with `devinstall.ps1`
 
 To test `vba` / `vbapm` as an installed command (rather than via `bin/vba`), use the local dev installer. It copies the current build artifacts into `%APPDATA%\vbapm` and adds the `bin` directory to your user `PATH`.
