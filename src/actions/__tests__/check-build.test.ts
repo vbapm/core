@@ -68,5 +68,8 @@ test("needs the files of the target", async () => {
 test("needs the type of a blank target", async () => {
 	await manifest();
 	await expect(checkBuild()).rejects.toMatchObject({ code: ErrorCode.TargetNoDefault });
+	await expect(checkBuild({ target: "docx" })).rejects.toMatchObject({
+		code: ErrorCode.AddinUnsupportedType
+	});
 	await checkBuild({ target: "xlsm" });
 });
