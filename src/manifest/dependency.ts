@@ -166,7 +166,9 @@ export function formatDependencies(dependencies: Dependency[], dir: string): obj
 
 /** The same address for all the ways to write it in a manifest. */
 export function normalizeGitUrl(value: string): string {
-	return value.replace(/\/+$/, "").replace(/\.git$/i, "");
+	let end = value.length;
+	while (value[end - 1] === "/") end--;
+	return value.slice(0, end).replace(/\.git$/i, "");
 }
 
 /**

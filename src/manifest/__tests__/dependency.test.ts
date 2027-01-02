@@ -2,6 +2,7 @@ import {
 	formatDependencies,
 	GitDependency,
 	isSameGitDependency,
+	normalizeGitUrl,
 	parseDependency
 } from "../dependency";
 
@@ -30,6 +31,13 @@ test("throws for invalid git dependencies", () => {
 	expect(parse({ directory: "./libraries//Scripting/" })).toMatchObject({
 		directory: "libraries/Scripting"
 	});
+});
+
+test("writes the address of a repository in one way", () => {
+	for (const value of [URL, `${URL}/`, `${URL}///`, `${URL}.git`, `${URL}.git/`]) {
+		expect(normalizeGitUrl(value)).toBe(URL);
+	}
+	expect(normalizeGitUrl("///")).toBe("");
 });
 
 test("compares a git dependency with the locked one", () => {
