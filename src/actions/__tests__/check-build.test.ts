@@ -60,6 +60,18 @@ test("checks development files unless it is for a release", async () => {
 	await checkBuild({ release: true });
 });
 
+test("fails if the files cannot be checked together", async () => {
+	const error = new WebAssembly.RuntimeError("unreachable");
+	jest.spyOn(TextEncoder.prototype, "encode").mockImplementationOnce(() => {
+		throw error;
+	});
+	await expect(checkBuild()).rejects.toMatchObject({
+		code: ErrorCode.BuildCheckFailed,
+		message: expect.stringContaining("could not be checked together")
+	});
+	expect(logged()).not.toContain("No problems found.");
+});
+
 test("needs the files of the target", async () => {
 	await rm(join(dir, "target"), { recursive: true });
 	await expect(checkBuild()).rejects.toMatchObject({ code: ErrorCode.TargetNotFound });

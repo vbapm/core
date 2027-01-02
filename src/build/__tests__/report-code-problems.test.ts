@@ -191,7 +191,18 @@ test("checks each file alone when the project cannot be checked", async () => {
 		return checkProject(project);
 	};
 	const graph = graphOf(module("Broken"), module("A", "Sub B()", "x =", "End Sub"));
-	await report(graph, workbook, { check });
+	expect(await report(graph, workbook, { check })).toEqual({ isValid: false, isComplete: false });
 	expect(logged().map(([id]) => id)).toEqual(["code-problems", "code-unchecked"]);
 	expect(logged()[1][1]).toContain("\n\n  src/Broken.bas\n");
+});
+
+test("says that the check is not complete even if each file is valid alone", async () => {
+	const check: typeof checkProject = project => {
+		if (project.files.length > 1) throw new WebAssembly.RuntimeError("unreachable");
+		return checkProject(project);
+	};
+	const graph = graphOf(module("A"), module("B"));
+	expect(await report(graph, workbook, { check })).toEqual({ isValid: true, isComplete: false });
+	expect(await report(graph, workbook)).toEqual({ isValid: true, isComplete: true });
+	expect(logged()).toEqual([]);
 });

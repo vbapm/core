@@ -28,12 +28,19 @@ export async function checkBuild(options: CheckBuildOptions = {}): Promise<void>
 		`\n[2/2] Checking the code of "${project.manifest.name}"...\n`
 	);
 	const graph = await loadFromProject(project, dependencies, options);
-	const isValid = await reportCodeProblems(
+	const { isValid, isComplete } = await reportCodeProblems(
 		project,
 		dependencies,
 		graph,
 		blankTarget ? undefined : target
 	);
+	if (!isComplete) {
+		throw new CliError(
+			ErrorCode.BuildCheckFailed,
+			`The files of "${project.manifest.name}" could not be checked together, so some problems may be missing. ` +
+				"Use --debug=check to see the reason."
+		);
+	}
 	if (!isValid) {
 		throw new CliError(
 			ErrorCode.BuildCheckFailed,
