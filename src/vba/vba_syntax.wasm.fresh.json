@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256",
-  "fingerprint": "sha256-ba9662c5a5415719e6b7b92909932185e607f4c05d4f221d4c6fe0ebe4176978",
+  "fingerprint": "sha256-eb1f3feb490d718b1a917fef994d589b46cf1802ea2ee0edcfe5ec3d0ef3117d",
   "inputs": [
     "parser/Cargo.lock",
     "parser/Cargo.toml",
@@ -42,5 +42,5 @@
     "parser/vba-syntax/src/token.rs",
     "parser/vba-syntax/src/tree.rs"
   ],
-  "output": "sha256-9d04511aff8e26468e998dd8f81ecf840d6e8caeab02919d47b82eae3512f63d"
+  "output": "sha256-dcacc5db1003f560a284eb61dae758475c17e1cc2e33098370e1091fb72442f1"
 }

@@ -2,7 +2,7 @@
 // Needs the target: rustup target add wasm32-unknown-unknown
 
 import { execFileSync } from "node:child_process";
-import { copyFileSync, readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 
@@ -23,13 +23,18 @@ execFileSync(
 	}
 );
 const built = `${folder}target/${target}/wasm/vba_syntax_wasm.wasm`;
-const content = readFileSync(built).toString("latin1");
+// The panic messages also have the paths of the crates, such as `vba-check\src\lib.rs` on Windows. They are
+// the only difference with the other systems
+const content = readFileSync(built)
+	.toString("latin1")
+	.replace(/vba-[a-z-]+(\\\w+)+\.rs/g, path => path.replaceAll("\\", "/"));
+const bytes = Buffer.from(content, "latin1");
 if (content.includes(homedir()) || content.includes(folder)) {
 	throw new Error("The module contains a path of this computer");
 }
 
 // The same as src/vba/check-project.ts, for a module named M
-const { exports } = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(built)));
+const { exports } = new WebAssembly.Instance(new WebAssembly.Module(bytes));
 const number = value => [value, 0, 0, 0];
 const text = value => [...number(value.length), ...new TextEncoder().encode(value)];
 // Not for a Mac, not all modules known, no name, no libraries and one file
@@ -48,5 +53,5 @@ if (mistake?.line !== 2 || mistake.column !== 9 || others.length > 0) {
 	throw new Error(`Unexpected result: ${result}`);
 }
 
-copyFileSync(built, output);
+writeFileSync(output, bytes);
 console.log(`${output}: ${Math.round(content.length / 1024)} kB`);
