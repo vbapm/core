@@ -101,6 +101,12 @@ export function parseDependency(name: string, value: Version | any, dir: string)
 	} else if (path) {
 		return { name, path: trailing(join(dir, path)) };
 	} else {
+		for (const [key, value] of Object.entries({ git, branch, tag, rev })) {
+			manifestOk(
+				value === undefined || isString(value),
+				`Invalid dependency <${name}>, ${key} must be text in quotes. \n\n${EXAMPLE}`
+			);
+		}
 		manifestOk(
 			[branch, tag, rev].filter(Boolean).length <= 1,
 			`Invalid dependency <${name}>, only one of branch, tag and rev can be used. \n\n${EXAMPLE}`

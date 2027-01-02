@@ -25,6 +25,9 @@ test("keeps git dependencies as they are in the manifest", () => {
 test("throws for invalid git dependencies", () => {
 	expect(() => parse({ tag: "v1", branch: "next" })).toThrow(/only one of/);
 	expect(() => parse({ rev: "main" })).toThrow(/rev/);
+	for (const value of [{ rev: 1234567 }, { tag: 1.5 }, { branch: true }, { git: 1 }]) {
+		expect(() => parse(value)).toThrow(/must be text/);
+	}
 	for (const directory of ["../other", "/other", "a/../../b", "C:/other", "a\\..\\..\\b", ""]) {
 		expect(() => parse({ directory })).toThrow(/directory/);
 	}
