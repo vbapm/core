@@ -156,7 +156,8 @@ function findLine(code: string, search: string): string | undefined {
 	return lines.find(line => line.startsWith(search));
 }
 
-function findBinaryPath(code: Buffer): string | undefined {
+/** The path of the .frx file of a form, from the folder of the form. */
+export function findBinaryPath(code: Buffer): string | undefined {
 	const line = findLine(code.toString(), "OleObjectBlob");
 	if (!line) return;
 

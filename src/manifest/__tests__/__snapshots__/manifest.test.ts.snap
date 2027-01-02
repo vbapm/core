@@ -96,22 +96,21 @@ Object {
       "path": "packages/d",
     },
     Object {
-      "branch": "master",
-      "git": "https://github.com/VBA-tools/VBA-Web.git",
+      "git": "https://github.com/VBA-tools/VBA-Web",
       "name": "d",
     },
     Object {
       "branch": "next",
-      "git": "https://github.com/VBA-tools/VBA-Web.git",
+      "git": "https://github.com/VBA-tools/VBA-Web",
       "name": "e",
     },
     Object {
-      "git": "https://github.com/VBA-tools/VBA-Web.git",
+      "git": "https://github.com/VBA-tools/VBA-Web",
       "name": "f",
       "tag": "v1.0.0",
     },
     Object {
-      "git": "https://github.com/VBA-tools/VBA-Web.git",
+      "git": "https://github.com/VBA-tools/VBA-Web",
       "name": "g",
       "rev": "a1b2c3d4",
     },
@@ -246,22 +245,21 @@ Object {
       "path": "packages/c",
     },
     Object {
-      "branch": "master",
-      "git": "https://github.com/VBA-tools/VBA-Web.git",
+      "git": "https://github.com/VBA-tools/VBA-Web",
       "name": "d",
     },
     Object {
       "branch": "next",
-      "git": "https://github.com/VBA-tools/VBA-Web.git",
+      "git": "https://github.com/VBA-tools/VBA-Web",
       "name": "e",
     },
     Object {
-      "git": "https://github.com/VBA-tools/VBA-Web.git",
+      "git": "https://github.com/VBA-tools/VBA-Web",
       "name": "f",
       "tag": "v1.0.0",
     },
     Object {
-      "git": "https://github.com/VBA-tools/VBA-Web.git",
+      "git": "https://github.com/VBA-tools/VBA-Web",
       "name": "g",
       "rev": "a1b2c3d4",
     },

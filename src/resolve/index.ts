@@ -28,6 +28,8 @@ export default async function resolve(
 		return await solveLatest(workspace, resolver);
 	} catch (err) {
 		debug(`solveLatest failed with ${err}`);
+		// A package that cannot be loaded is not a conflict, so the other solver cannot help
+		if (err instanceof CliError) throw err;
 		// TODO extract conflicts from latest solver error
 	}
 

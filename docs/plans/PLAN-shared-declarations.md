@@ -1,7 +1,7 @@
 # Plan: shared library declarations
 
-Status: in progress. The files are ready for the repository. The next step is support for GitHub
-dependencies.
+Status: in progress. The files are ready for the repository and GitHub dependencies work. The next step is
+to publish the packages.
 
 ## Goal
 
@@ -22,7 +22,7 @@ scripting-declarations = { git = "https://github.com/vbapm/declarations", tag = 
 
 | Question | Suggestion |
 |---|---|
-| How are the files installed? | As dependencies from GitHub, which vbapm must support first |
+| How are the files installed? | As dependencies from GitHub |
 | How does a project get a subset? | Each library is a small package in its own folder of the repository |
 | Who writes the dependency? | `vba declare Scripting`, or the user by hand |
 | What if the repository does not have the library? | `vba declare` writes the file from the installed library, as today |
@@ -31,9 +31,9 @@ scripting-declarations = { git = "https://github.com/vbapm/declarations", tag = 
 
 ## GitHub dependencies
 
-The manifest format already has `git` with `branch`, `tag` or `rev`, and the README documents it. The lockfile
-and the checks of the lockfile know it too. Only `GitSource` is missing: it always throws an error that
-mentions a Professional Edition.
+The manifest format already had `git` with `branch`, `tag` or `rev`, and the README documented it. The lockfile
+and the checks of the lockfile knew it too. Only `GitSource` was missing: it always threw an error that
+mentioned a Professional Edition. It is now implemented, as described here.
 
 This is useful for all packages and not only for declarations, since vbapm has no registry of its own yet.
 See the [registry migration](../design/registry_migration.md).
@@ -42,27 +42,30 @@ See the [registry migration](../design/registry_migration.md).
 
 1. **Find the commit.** Ask the repository which commit the `branch` or the `tag` is, with `listServerRefs` of
    `isomorphic-git`, which is already a dependency. It does not use the API of GitHub, which limits the number
-   of requests. A `rev` is a commit already.
+   of requests. A `rev` is a commit already. It can be a short one.
 2. **Download the repository at this commit,** as a zip file from GitHub, and extract it in the cache. The
    folder is named after the repository and the commit, so it never changes and several packages of the same
-   repository share it.
+   repository share it. The archive contains its commit, which is compared with the expected one.
 3. **Read the manifest** in `directory`, or at the root without it, for the version and the dependencies. The
    name must be the same as in `[dependencies]`.
 4. **Write the commit in the lockfile,** next to the branch or the tag. The next builds use the same commit,
-   without the network if it is in the cache:
+   without the network if it is in the cache. When another dependency changes, this commit is kept too. The
+   default branch is `HEAD`:
 
 ```txt
-source = "git+https://github.com/vbapm/declarations.git#tag=v1.0.0&rev=<commit>&directory=libraries%2FScripting"
+source = "git+https://github.com/vbapm/declarations#tag=v1.0.0&rev=<commit>&directory=libraries%2FScripting"
 ```
 
 ### Changes in the code
 
 | File | Change |
 |---|---|
-| `src/sources/git-source.ts` | New. Replaces the one in `src/professional`, with the same steps as `RegistrySource` to extract a package safely when several processes run |
-| `src/manifest/dependency.ts` | Add `directory`. Without `branch`, `tag` or `rev`, use the default branch of the repository instead of `master`. Stop writing the name of the dependency inside its value |
-| `src/lockfile/is-lockfile-valid.ts` | Compare `git` and `directory` too. Today, a dependency that moves to another repository with the same tag keeps the old one |
-| `src/utils/download.ts` | Check the status of the response. Today, the page of a 404 error is saved as if it was the file |
+| `src/sources/git-source.ts` | New. Replaces the one in `src/professional` |
+| `src/sources/extract-once.ts` | New. Extracts a package safely when several processes run, also for `RegistrySource` |
+| `src/manifest/dependency.ts` | Add `directory`. Without `branch`, `tag` or `rev`, use the default branch of the repository instead of `master`. Keep the address as the user wrote it, and stop writing the name of the dependency inside its value |
+| `src/lockfile/is-lockfile-valid.ts` | Compare `git` and `directory` too. A dependency that moved to another repository with the same tag kept the old one |
+| `src/resolve` | Keep the locked commits. Show why a package cannot be found, instead of a general message about conflicts |
+| `src/utils/download.ts` | Check the status of the response. The page of a 404 error was saved as if it was the file |
 | `README.md` | Document `directory` and the limits |
 
 ### Limits of the first version
@@ -71,6 +74,11 @@ source = "git+https://github.com/vbapm/declarations.git#tag=v1.0.0&rev=<commit>&
   other servers later.
 - **No `path` dependencies inside a `git` package.** They would have to stay in the repository. They give an
   error.
+- **Updates.** There is no command to move to the newest commit of a branch. Deleting `vbaproject.lock` does it
+  for all the dependencies. See the [plan for the commands](PLAN-package-commands.md).
+- **Two addresses for the same name.** The one in the project is used, without a message.
+- **Conflicts.** When the newest versions of the registry packages do not work together, the second solver
+  refuses packages that have `git` or `path` dependencies.
 
 ### Security
 
@@ -185,7 +193,7 @@ is not reported. Files for Mac could be added to the repository later.
 
 1. **Files.** Collect them with the script for the index, the checks, a license and a guide for
    contributors. Done, but not published yet.
-2. **GitHub dependencies.** Implement `GitSource` with the changes above, in its own pull request.
+2. **GitHub dependencies.** Implement `GitSource` with the changes above, in its own pull request. Done.
 3. **Packages.** Add a manifest to each library, publish the repository and create its tag `v1.0.0`.
 4. **`vba declare`.** Add the packages to the manifest, with `--local`.
 5. **Documentation.** Update the guide, the README and the message of the build.
@@ -202,11 +210,12 @@ is not reported. Files for Mac could be added to the repository later.
 - Selection in the index: same GUID with another major version, older and newer minor versions, same name with
   another GUID
 - `vba declare` without the repository, with the installed library and without it
-- An end-to-end test with a local server instead of GitHub
+- An end-to-end test with public repositories
 
 ## Open questions
 
 1. Should private repositories work, with a token such as `GITHUB_TOKEN`? Suggestion: later, since the files
    for the declarations are public.
-2. Should there be a command to add any package, such as `vba install <repository>`? `vba add` only adds source
-   files. Suggestion: yes, after step 2, since it is useful for all packages.
+2. Should there be a command to add any package, such as `vba install <url>`? `vba add` only adds source
+   files. Suggestion: yes, after step 2, since it is useful for all packages. See the
+   [plan for the commands](PLAN-package-commands.md).
